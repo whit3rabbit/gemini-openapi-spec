@@ -2,7 +2,7 @@
   "compat": {
     "gemini_only_path_count": 2,
     "generic_operation_count": 0,
-    "google_documented_operation_count": 9,
+    "google_documented_operation_count": 7,
     "upstream_only_classification_counts": {
       "documented_family_subset_gap": 10,
       "legacy_openai_generation_surface": 2,
@@ -36,19 +36,19 @@
     }
   ],
   "docs_vs_discovery": {
-    "extra_in_discovery_after_version_normalization_count": 23,
-    "missing_from_discovery_after_version_normalization_count": 70
+    "extra_in_discovery_after_version_normalization_count": 21,
+    "missing_from_discovery_after_version_normalization_count": 73
   },
   "native": {
-    "doc_operation_count": 72,
+    "doc_operation_count": 75,
     "generic_operation_count": 0,
     "guide_only_alias_count": 1,
     "guide_only_operation_count": 1,
-    "reference_only_alias_count": 1,
-    "spec_operation_count": 75
+    "reference_only_alias_count": 0,
+    "spec_operation_count": 78
   },
   "sdk_vs_native": {
-    "paths_missing_from_docs_count": 3,
-    "paths_missing_from_native_spec_count": 2
+    "paths_missing_from_docs_count": 4,
+    "paths_missing_from_native_spec_count": 4
   }
 }

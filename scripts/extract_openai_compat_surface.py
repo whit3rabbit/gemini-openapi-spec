@@ -5,25 +5,15 @@ from __future__ import annotations
 import re
 from collections import OrderedDict
 
-from _gemini_common import DOCS_DIR, REPORTS_DIR, extract_text_lines, write_json
+from _gemini_common import DOCS_DIR, REPORTS_DIR, write_json
 
 HOST_PREFIX = "https://generativelanguage.googleapis.com/v1beta/openai"
 URL_RE = re.compile(r"https://generativelanguage\.googleapis\.com/v1beta/openai(/[A-Za-z0-9_./{}:-]+)")
-
-
-def detect_method(lines: list[str], start: int) -> str:
-    for index in range(start + 1, min(start + 20, len(lines))):
-        line = lines[index]
-        if line.startswith("curl "):
-            break
-        if line.startswith("-X "):
-            return line.split()[1].upper()
-        if line in {"-d", "-F"} or line.startswith("-d ") or line.startswith("-F "):
-            return "POST"
-    return "GET"
+CURL_START_RE = re.compile(r"^\s*curl\b")
 
 
 def normalize_path(path: str) -> str:
+    path = path.rstrip("/") or path
     if path.startswith("/models/") and path != "/models":
         return "/models/{model}"
     if path.startswith("/videos/") and path != "/videos":
@@ -31,38 +21,43 @@ def normalize_path(path: str) -> str:
     return path
 
 
-def extract_url_from_curl(lines: list[str], index: int) -> str | None:
-    line = lines[index]
-    match = URL_RE.search(line)
-    if match:
-        return normalize_path(match.group(1))
-    for next_index in range(index + 1, min(index + 4, len(lines))):
-        match = URL_RE.search(lines[next_index])
-        if match:
-            return normalize_path(match.group(1))
-    return None
+def curl_commands(markdown: str) -> list[str]:
+    """Return each `curl` command in the page, joined across `\\` continuations."""
+    lines = markdown.splitlines()
+    commands: list[str] = []
+    index = 0
+    while index < len(lines):
+        if not CURL_START_RE.match(lines[index]):
+            index += 1
+            continue
+        parts = [lines[index].strip()]
+        while parts[-1].endswith("\\") and index + 1 < len(lines):
+            index += 1
+            parts.append(lines[index].strip())
+        commands.append(" ".join(part.rstrip("\\").strip() for part in parts))
+        index += 1
+    return commands
 
 
-def has_token_sequence(lines: list[str], tokens: list[str]) -> bool:
-    token_count = len(tokens)
-    for index in range(0, len(lines) - token_count + 1):
-        if lines[index : index + token_count] == tokens:
-            return True
-    return False
+def detect_method(command: str) -> str:
+    explicit = re.search(r"(?:^|\s)(?:-X|--request)\s+([A-Za-z]+)", command)
+    if explicit:
+        return explicit.group(1).upper()
+    if re.search(r"(?:^|\s)(?:-d|--data(?:-raw|-binary)?|-F|--form)(?:\s|$)", command):
+        return "POST"
+    return "GET"
 
 
 def main() -> None:
-    html = (DOCS_DIR / "openai-compat.html").read_text(encoding="utf-8")
-    lines = extract_text_lines(html)
+    markdown = (DOCS_DIR / "openai-compat.md").read_text(encoding="utf-8")
 
     explicit: OrderedDict[tuple[str, str], dict] = OrderedDict()
-    for index, line in enumerate(lines):
-        if line != "curl" and not line.startswith('curl "'):
+    for command in curl_commands(markdown):
+        match = URL_RE.search(command)
+        if not match:
             continue
-        path = extract_url_from_curl(lines, index)
-        if not path:
-            continue
-        method = detect_method(lines, index)
+        path = normalize_path(match.group(1))
+        method = detect_method(command)
         explicit[(method, path)] = {
             "method": method,
             "path": path,
@@ -71,11 +66,11 @@ def main() -> None:
 
     inferred = []
     sdk_checks = {
-        "POST /batches": ["openai_client", ".", "batches", ".", "create", "("],
-        "GET /batches/{batch_id}": ["client", ".", "batches", ".", "retrieve", "("],
+        "POST /batches": r"\bopenai_client\.batches\.create\(",
+        "GET /batches/{batch_id}": r"\bclient\.batches\.retrieve\(",
     }
-    for key, tokens in sdk_checks.items():
-        if has_token_sequence(lines, tokens):
+    for key, pattern in sdk_checks.items():
+        if re.search(pattern, markdown):
             method, path = key.split(" ", 1)
             inferred.append(
                 {

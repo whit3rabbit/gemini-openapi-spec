@@ -272,7 +272,7 @@ def main() -> None:
     discovery_version_normalized_operation_keys: set[str] = set()
     for path, path_item in discovery.get("paths", {}).items():
         normalized_path = _normalize_discovery_path(path)
-        for method in ("get", "post", "patch", "delete"):
+        for method in ("get", "post", "put", "patch", "delete"):
             if method in path_item:
                 discovery_exact_operation_keys.add(canonical_operation_key(method, path))
                 discovery_version_normalized_operation_keys.add(
@@ -427,7 +427,7 @@ def main() -> None:
                     canonical_operation_key(method, path)
                     for path, path_item in native_spec["paths"].items()
                     for method in path_item
-                    if method in {"get", "post", "patch", "delete"}
+                    if method in {"get", "post", "put", "patch", "delete"}
                 )
             ),
             "questionable_examples": batch_guide_evidence.get("questionable_examples", []),

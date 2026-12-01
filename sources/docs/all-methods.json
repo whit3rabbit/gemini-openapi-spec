@@ -1,643 +1,6 @@
 {
-  "operation_count": 72,
+  "operation_count": 75,
   "operations": [
-    {
-      "description": "Creates a token that can be used to constrain the behavior of a BidiGenerateContent session.",
-      "method": "POST",
-      "name": "create",
-      "normalized_path": "/v1beta/auth_tokens",
-      "path_parameters": [],
-      "raw_path": "/v1beta/auth_tokens",
-      "resource": "v1beta.auth_tokens"
-    },
-    {
-      "description": "Starts asynchronous cancellation on a long-running operation.",
-      "method": "POST",
-      "name": "cancel",
-      "normalized_path": "/v1beta/batches/{batch}:cancel",
-      "path_parameters": [
-        {
-          "binding_token": "name=batches/*",
-          "name": "name",
-          "openapi_name": "batch",
-          "pattern": "batches/*",
-          "segment_pattern": "batches/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=batches/*}:cancel",
-      "resource": "v1beta.batches"
-    },
-    {
-      "description": "Deletes a long-running operation.",
-      "method": "DELETE",
-      "name": "delete",
-      "normalized_path": "/v1beta/batches/{batch}",
-      "path_parameters": [
-        {
-          "binding_token": "name=batches/*",
-          "name": "name",
-          "openapi_name": "batch",
-          "pattern": "batches/*",
-          "segment_pattern": "batches/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=batches/*}",
-      "resource": "v1beta.batches"
-    },
-    {
-      "description": "Gets the latest state of a long-running operation.",
-      "method": "GET",
-      "name": "get",
-      "normalized_path": "/v1beta/batches/{batch}",
-      "path_parameters": [
-        {
-          "binding_token": "name=batches/*",
-          "name": "name",
-          "openapi_name": "batch",
-          "pattern": "batches/*",
-          "segment_pattern": "batches/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=batches/*}",
-      "resource": "v1beta.batches"
-    },
-    {
-      "description": "Lists operations that match the specified filter in the request.",
-      "method": "GET",
-      "name": "list",
-      "normalized_path": "/v1beta/batches",
-      "path_parameters": [],
-      "raw_path": "/v1beta/{name=batches}",
-      "resource": "v1beta.batches"
-    },
-    {
-      "description": "Updates a batch of EmbedContent requests for batch processing.",
-      "method": "PATCH",
-      "name": "updateEmbedContentBatch",
-      "normalized_path": "/v1beta/batches/{batch}:updateEmbedContentBatch",
-      "path_parameters": [
-        {
-          "binding_token": "embedContentBatch.name=batches/*",
-          "name": "embedContentBatch.name",
-          "openapi_name": "batch",
-          "pattern": "batches/*",
-          "segment_pattern": "batches/*"
-        }
-      ],
-      "raw_path": "/v1beta/{embedContentBatch.name=batches/*}:updateEmbedContentBatch",
-      "resource": "v1beta.batches"
-    },
-    {
-      "description": "Updates a batch of GenerateContent requests for batch processing.",
-      "method": "PATCH",
-      "name": "updateGenerateContentBatch",
-      "normalized_path": "/v1beta/batches/{batch}:updateGenerateContentBatch",
-      "path_parameters": [
-        {
-          "binding_token": "generateContentBatch.name=batches/*",
-          "name": "generateContentBatch.name",
-          "openapi_name": "batch",
-          "pattern": "batches/*",
-          "segment_pattern": "batches/*"
-        }
-      ],
-      "raw_path": "/v1beta/{generateContentBatch.name=batches/*}:updateGenerateContentBatch",
-      "resource": "v1beta.batches"
-    },
-    {
-      "description": "Creates CachedContent resource.",
-      "method": "POST",
-      "name": "create",
-      "normalized_path": "/v1beta/cachedContents",
-      "path_parameters": [],
-      "raw_path": "/v1beta/cachedContents",
-      "resource": "v1beta.cachedContents"
-    },
-    {
-      "description": "Deletes CachedContent resource.",
-      "method": "DELETE",
-      "name": "delete",
-      "normalized_path": "/v1beta/cachedContents/{cachedContent}",
-      "path_parameters": [
-        {
-          "binding_token": "name=cachedContents/*",
-          "name": "name",
-          "openapi_name": "cachedContent",
-          "pattern": "cachedContents/*",
-          "segment_pattern": "cachedContents/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=cachedContents/*}",
-      "resource": "v1beta.cachedContents"
-    },
-    {
-      "description": "Reads CachedContent resource.",
-      "method": "GET",
-      "name": "get",
-      "normalized_path": "/v1beta/cachedContents/{cachedContent}",
-      "path_parameters": [
-        {
-          "binding_token": "name=cachedContents/*",
-          "name": "name",
-          "openapi_name": "cachedContent",
-          "pattern": "cachedContents/*",
-          "segment_pattern": "cachedContents/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=cachedContents/*}",
-      "resource": "v1beta.cachedContents"
-    },
-    {
-      "description": "Lists CachedContents.",
-      "method": "GET",
-      "name": "list",
-      "normalized_path": "/v1beta/cachedContents",
-      "path_parameters": [],
-      "raw_path": "/v1beta/cachedContents",
-      "resource": "v1beta.cachedContents"
-    },
-    {
-      "description": "Updates CachedContent resource (only expiration is updatable).",
-      "method": "PATCH",
-      "name": "patch",
-      "normalized_path": "/v1beta/cachedContents/{cachedContent}",
-      "path_parameters": [
-        {
-          "binding_token": "cachedContent.name=cachedContents/*",
-          "name": "cachedContent.name",
-          "openapi_name": "cachedContent",
-          "pattern": "cachedContents/*",
-          "segment_pattern": "cachedContents/*"
-        }
-      ],
-      "raw_path": "/v1beta/{cachedContent.name=cachedContents/*}",
-      "resource": "v1beta.cachedContents"
-    },
-    {
-      "description": "Creates an empty",
-      "method": "POST",
-      "name": "create",
-      "normalized_path": "/v1beta/fileSearchStores",
-      "path_parameters": [],
-      "raw_path": "/v1beta/fileSearchStores",
-      "resource": "v1beta.fileSearchStores"
-    },
-    {
-      "description": "Deletes a",
-      "method": "DELETE",
-      "name": "delete",
-      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}",
-      "path_parameters": [
-        {
-          "binding_token": "name=fileSearchStores/*",
-          "name": "name",
-          "openapi_name": "fileSearchStore",
-          "pattern": "fileSearchStores/*",
-          "segment_pattern": "fileSearchStores/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=fileSearchStores/*}",
-      "resource": "v1beta.fileSearchStores"
-    },
-    {
-      "description": "Gets information about a specific",
-      "method": "GET",
-      "name": "get",
-      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}",
-      "path_parameters": [
-        {
-          "binding_token": "name=fileSearchStores/*",
-          "name": "name",
-          "openapi_name": "fileSearchStore",
-          "pattern": "fileSearchStores/*",
-          "segment_pattern": "fileSearchStores/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=fileSearchStores/*}",
-      "resource": "v1beta.fileSearchStores"
-    },
-    {
-      "description": "Imports a",
-      "method": "POST",
-      "name": "importFile",
-      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}:importFile",
-      "path_parameters": [
-        {
-          "binding_token": "fileSearchStoreName=fileSearchStores/*",
-          "name": "fileSearchStoreName",
-          "openapi_name": "fileSearchStore",
-          "pattern": "fileSearchStores/*",
-          "segment_pattern": "fileSearchStores/*"
-        }
-      ],
-      "raw_path": "/v1beta/{fileSearchStoreName=fileSearchStores/*}:importFile",
-      "resource": "v1beta.fileSearchStores"
-    },
-    {
-      "description": "Lists all",
-      "method": "GET",
-      "name": "list",
-      "normalized_path": "/v1beta/fileSearchStores",
-      "path_parameters": [],
-      "raw_path": "/v1beta/fileSearchStores",
-      "resource": "v1beta.fileSearchStores"
-    },
-    {
-      "description": "Deletes a",
-      "method": "DELETE",
-      "name": "delete",
-      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}",
-      "path_parameters": [
-        {
-          "binding_token": "name=fileSearchStores/*/documents/*",
-          "name": "name",
-          "openapi_name": "fileSearchStore",
-          "pattern": "fileSearchStores/*/documents/*",
-          "segment_pattern": "fileSearchStores/*"
-        },
-        {
-          "binding_token": "name=fileSearchStores/*/documents/*",
-          "name": "name",
-          "openapi_name": "document",
-          "pattern": "fileSearchStores/*/documents/*",
-          "segment_pattern": "documents/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=fileSearchStores/*/documents/*}",
-      "resource": "v1beta.fileSearchStores.documents"
-    },
-    {
-      "description": "Gets information about a specific",
-      "method": "GET",
-      "name": "get",
-      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}",
-      "path_parameters": [
-        {
-          "binding_token": "name=fileSearchStores/*/documents/*",
-          "name": "name",
-          "openapi_name": "fileSearchStore",
-          "pattern": "fileSearchStores/*/documents/*",
-          "segment_pattern": "fileSearchStores/*"
-        },
-        {
-          "binding_token": "name=fileSearchStores/*/documents/*",
-          "name": "name",
-          "openapi_name": "document",
-          "pattern": "fileSearchStores/*/documents/*",
-          "segment_pattern": "documents/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=fileSearchStores/*/documents/*}",
-      "resource": "v1beta.fileSearchStores.documents"
-    },
-    {
-      "description": "Lists all",
-      "method": "GET",
-      "name": "list",
-      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/documents",
-      "path_parameters": [
-        {
-          "binding_token": "parent=fileSearchStores/*",
-          "name": "parent",
-          "openapi_name": "fileSearchStore",
-          "pattern": "fileSearchStores/*",
-          "segment_pattern": "fileSearchStores/*"
-        }
-      ],
-      "raw_path": "/v1beta/{parent=fileSearchStores/*}/documents",
-      "resource": "v1beta.fileSearchStores.documents"
-    },
-    {
-      "description": "Gets the latest state of a long-running operation.",
-      "method": "GET",
-      "name": "get",
-      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/operations/{operation}",
-      "path_parameters": [
-        {
-          "binding_token": "name=fileSearchStores/*/operations/*",
-          "name": "name",
-          "openapi_name": "fileSearchStore",
-          "pattern": "fileSearchStores/*/operations/*",
-          "segment_pattern": "fileSearchStores/*"
-        },
-        {
-          "binding_token": "name=fileSearchStores/*/operations/*",
-          "name": "name",
-          "openapi_name": "operation",
-          "pattern": "fileSearchStores/*/operations/*",
-          "segment_pattern": "operations/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=fileSearchStores/*/operations/*}",
-      "resource": "v1beta.fileSearchStores.operations"
-    },
-    {
-      "description": "Gets the latest state of a long-running operation.",
-      "method": "GET",
-      "name": "get",
-      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/upload/operations/{operation}",
-      "path_parameters": [
-        {
-          "binding_token": "name=fileSearchStores/*/upload/operations/*",
-          "name": "name",
-          "openapi_name": "fileSearchStore",
-          "pattern": "fileSearchStores/*/upload/operations/*",
-          "segment_pattern": "fileSearchStores/*"
-        },
-        {
-          "binding_token": "name=fileSearchStores/*/upload/operations/*",
-          "name": "name",
-          "openapi_name": "operation",
-          "pattern": "fileSearchStores/*/upload/operations/*",
-          "segment_pattern": "operations/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=fileSearchStores/*/upload/operations/*}",
-      "resource": "v1beta.fileSearchStores.upload.operations"
-    },
-    {
-      "description": "Deletes the",
-      "method": "DELETE",
-      "name": "delete",
-      "normalized_path": "/v1beta/files/{file}",
-      "path_parameters": [
-        {
-          "binding_token": "name=files/*",
-          "name": "name",
-          "openapi_name": "file",
-          "pattern": "files/*",
-          "segment_pattern": "files/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=files/*}",
-      "resource": "v1beta.files"
-    },
-    {
-      "description": "Gets the metadata for the given",
-      "method": "GET",
-      "name": "get",
-      "normalized_path": "/v1beta/files/{file}",
-      "path_parameters": [
-        {
-          "binding_token": "name=files/*",
-          "name": "name",
-          "openapi_name": "file",
-          "pattern": "files/*",
-          "segment_pattern": "files/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=files/*}",
-      "resource": "v1beta.files"
-    },
-    {
-      "description": "Lists the metadata for",
-      "method": "GET",
-      "name": "list",
-      "normalized_path": "/v1beta/files",
-      "path_parameters": [],
-      "raw_path": "/v1beta/files",
-      "resource": "v1beta.files"
-    },
-    {
-      "description": "Registers a Google Cloud Storage files with FileService.",
-      "method": "POST",
-      "name": "register",
-      "normalized_path": "/v1beta/files:register",
-      "path_parameters": [],
-      "raw_path": "/v1beta/files:register",
-      "resource": "v1beta.files"
-    },
-    {
-      "description": "Retrieves file metadata or directory contents from an environment's snapshot.",
-      "method": "GET",
-      "name": "download",
-      "normalized_path": "/v1beta/environments/{environment}/files",
-      "path_parameters": [
-        {
-          "binding_token": "parent=environments/*",
-          "name": "parent",
-          "openapi_name": "environment",
-          "pattern": "environments/*",
-          "segment_pattern": "environments/*"
-        }
-      ],
-      "raw_path": "/v1beta/{parent=environments/*}/files",
-      "resource": "v1beta.files"
-    },
-    {
-      "description": "POST /upload/v1beta/files",
-      "method": "POST",
-      "name": "upload",
-      "normalized_path": "/v1beta/files",
-      "path_parameters": [],
-      "raw_path": "/v1beta/files",
-      "resource": "v1beta.files"
-    },
-    {
-      "description": "POST /upload/v1beta/{fileSearchStoreName=fileSearchStores/*}:uploadToFileSearchStore",
-      "method": "POST",
-      "name": "uploadToFileSearchStore",
-      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore",
-      "path_parameters": [
-        {
-          "binding_token": "fileSearchStoreName=fileSearchStores/*",
-          "name": "fileSearchStoreName",
-          "openapi_name": "fileSearchStore",
-          "pattern": "fileSearchStores/*",
-          "segment_pattern": "fileSearchStores/*"
-        }
-      ],
-      "raw_path": "/v1beta/{fileSearchStoreName=fileSearchStores/*}:uploadToFileSearchStore",
-      "resource": "v1beta.files"
-    },
-    {
-      "description": "Enqueues a batch of",
-      "method": "POST",
-      "name": "asyncBatchEmbedContent",
-      "normalized_path": "/v1beta/models/{model}:asyncBatchEmbedContent",
-      "path_parameters": [
-        {
-          "binding_token": "batch.model=models/*",
-          "name": "batch.model",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{batch.model=models/*}:asyncBatchEmbedContent",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Generates multiple embedding vectors from the input",
-      "method": "POST",
-      "name": "batchEmbedContents",
-      "normalized_path": "/v1beta/models/{model}:batchEmbedContents",
-      "path_parameters": [
-        {
-          "binding_token": "model=models/*",
-          "name": "model",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{model=models/*}:batchEmbedContents",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Enqueues a batch of",
-      "method": "POST",
-      "name": "batchGenerateContent",
-      "normalized_path": "/v1beta/models/{model}:batchGenerateContent",
-      "path_parameters": [
-        {
-          "binding_token": "batch.model=models/*",
-          "name": "batch.model",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{batch.model=models/*}:batchGenerateContent",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Runs a model's tokenizer on input",
-      "method": "POST",
-      "name": "countTokens",
-      "normalized_path": "/v1beta/models/{model}:countTokens",
-      "path_parameters": [
-        {
-          "binding_token": "model=models/*",
-          "name": "model",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{model=models/*}:countTokens",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Generates a text embedding vector from the input",
-      "method": "POST",
-      "name": "embedContent",
-      "normalized_path": "/v1beta/models/{model}:embedContent",
-      "path_parameters": [
-        {
-          "binding_token": "model=models/*",
-          "name": "model",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{model=models/*}:embedContent",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Generates a model response given an input",
-      "method": "POST",
-      "name": "generateContent",
-      "normalized_path": "/v1beta/models/{model}:generateContent",
-      "path_parameters": [
-        {
-          "binding_token": "model=models/*",
-          "name": "model",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{model=models/*}:generateContent",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Gets information about a specific",
-      "method": "GET",
-      "name": "get",
-      "normalized_path": "/v1beta/models/{model}",
-      "path_parameters": [
-        {
-          "binding_token": "name=models/*",
-          "name": "name",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{name=models/*}",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Lists the",
-      "method": "GET",
-      "name": "list",
-      "normalized_path": "/v1beta/models",
-      "path_parameters": [],
-      "raw_path": "/v1beta/models",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Performs a prediction request.",
-      "method": "POST",
-      "name": "predict",
-      "normalized_path": "/v1beta/models/{model}:predict",
-      "path_parameters": [
-        {
-          "binding_token": "model=models/*",
-          "name": "model",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{model=models/*}:predict",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Same as Predict but returns an LRO.",
-      "method": "POST",
-      "name": "predictLongRunning",
-      "normalized_path": "/v1beta/models/{model}:predictLongRunning",
-      "path_parameters": [
-        {
-          "binding_token": "model=models/*",
-          "name": "model",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{model=models/*}:predictLongRunning",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Generates a",
-      "method": "POST",
-      "name": "streamGenerateContent",
-      "normalized_path": "/v1beta/models/{model}:streamGenerateContent",
-      "path_parameters": [
-        {
-          "binding_token": "model=models/*",
-          "name": "model",
-          "openapi_name": "model",
-          "pattern": "models/*",
-          "segment_pattern": "models/*"
-        }
-      ],
-      "raw_path": "/v1beta/{model=models/*}:streamGenerateContent",
-      "resource": "v1beta.models"
-    },
-    {
-      "description": "Creates a credential.",
-      "method": "POST",
-      "name": "CreateCredential",
-      "normalized_path": "/v1beta/credentials",
-      "path_parameters": [],
-      "raw_path": "/v1beta/credentials",
-      "resource": "v1beta.interactions"
-    },
     {
       "description": "Creates a new interaction.",
       "method": "POST",
@@ -664,32 +27,7 @@
       "resource": "v1beta.interactions"
     },
     {
-      "description": "Lists credentials for a project.",
-      "method": "GET",
-      "name": "ListCredentials",
-      "normalized_path": "/v1beta/credentials",
-      "path_parameters": [],
-      "raw_path": "/v1beta/credentials",
-      "resource": "v1beta.interactions"
-    },
-    {
-      "description": "Gets metadata of a single credential (no secret fields).",
-      "method": "GET",
-      "name": "GetCredential",
-      "normalized_path": "/v1beta/credentials/{id}",
-      "path_parameters": [
-        {
-          "binding_token": "id",
-          "name": "id",
-          "openapi_name": "id",
-          "pattern": ""
-        }
-      ],
-      "raw_path": "/v1beta/credentials/{id}",
-      "resource": "v1beta.interactions"
-    },
-    {
-      "description": "Retrieves the full details of a single interaction based on its `Interaction.id`.",
+      "description": "Retrieves the full details of a single interaction based on its Interaction.id.",
       "method": "GET",
       "name": "getInteractionById",
       "normalized_path": "/v1beta/interactions/{id}",
@@ -702,38 +40,6 @@
         }
       ],
       "raw_path": "/v1beta/interactions/{id}",
-      "resource": "v1beta.interactions"
-    },
-    {
-      "description": "Updates a credential.",
-      "method": "PATCH",
-      "name": "UpdateCredential",
-      "normalized_path": "/v1beta/credentials/{id}",
-      "path_parameters": [
-        {
-          "binding_token": "id",
-          "name": "id",
-          "openapi_name": "id",
-          "pattern": ""
-        }
-      ],
-      "raw_path": "/v1beta/credentials/{id}",
-      "resource": "v1beta.interactions"
-    },
-    {
-      "description": "Deletes a credential.",
-      "method": "DELETE",
-      "name": "DeleteCredential",
-      "normalized_path": "/v1beta/credentials/{id}",
-      "path_parameters": [
-        {
-          "binding_token": "id",
-          "name": "id",
-          "openapi_name": "id",
-          "pattern": ""
-        }
-      ],
-      "raw_path": "/v1beta/credentials/{id}",
       "resource": "v1beta.interactions"
     },
     {
@@ -1055,6 +361,28 @@
       "resource": "v1beta.environments"
     },
     {
+      "description": "Starts a resumable upload session for a file in an environment workspace.",
+      "method": "PUT",
+      "name": "StartEnvironmentFileUpload",
+      "normalized_path": "/upload/v1beta/environments/{environment}/files/{path}",
+      "path_parameters": [
+        {
+          "binding_token": "environment",
+          "name": "environment",
+          "openapi_name": "environment",
+          "pattern": ""
+        },
+        {
+          "binding_token": "path",
+          "name": "path",
+          "openapi_name": "path",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/upload/v1beta/environments/{environment}/files/{path}",
+      "resource": "v1beta.environments"
+    },
+    {
       "description": "Deletes an environment.",
       "method": "DELETE",
       "name": "DeleteEnvironment",
@@ -1069,7 +397,709 @@
       ],
       "raw_path": "/v1beta/environments/{id}",
       "resource": "v1beta.environments"
+    },
+    {
+      "description": "Creates a custom voice from a natural-language prompt (VOICE_TYPE_PROMPTED) or from reference and consent audio recordings (VOICE_TYPE_REPLICATED).",
+      "method": "POST",
+      "name": "CreateVoice",
+      "normalized_path": "/v1beta/voices",
+      "path_parameters": [],
+      "raw_path": "/v1beta/voices",
+      "resource": "v1beta.voices"
+    },
+    {
+      "description": "Lists custom stored voices owned by the caller (ordered newest first) followed by prebuilt system voices from Google's voice catalog.",
+      "method": "GET",
+      "name": "ListVoices",
+      "normalized_path": "/v1beta/voices",
+      "path_parameters": [],
+      "raw_path": "/v1beta/voices",
+      "resource": "v1beta.voices"
+    },
+    {
+      "description": "Gets a custom stored voice (store = true) by resource name.",
+      "method": "GET",
+      "name": "GetVoice",
+      "normalized_path": "/v1beta/voices/{voicesId}",
+      "path_parameters": [
+        {
+          "binding_token": "voicesId",
+          "name": "voicesId",
+          "openapi_name": "voicesId",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/v1beta/voices/{voicesId}",
+      "resource": "v1beta.voices"
+    },
+    {
+      "description": "Deletes a custom stored voice (store = true) by resource name.",
+      "method": "DELETE",
+      "name": "DeleteVoice",
+      "normalized_path": "/v1beta/voices/{voicesId}",
+      "path_parameters": [
+        {
+          "binding_token": "voicesId",
+          "name": "voicesId",
+          "openapi_name": "voicesId",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/v1beta/voices/{voicesId}",
+      "resource": "v1beta.voices"
+    },
+    {
+      "description": "Creates a new credential.",
+      "method": "POST",
+      "name": "CreateCredential",
+      "normalized_path": "/v1beta/credentials",
+      "path_parameters": [],
+      "raw_path": "/v1beta/credentials",
+      "resource": "v1beta.interactions"
+    },
+    {
+      "description": "Lists credentials.",
+      "method": "GET",
+      "name": "ListCredentials",
+      "normalized_path": "/v1beta/credentials",
+      "path_parameters": [],
+      "raw_path": "/v1beta/credentials",
+      "resource": "v1beta.interactions"
+    },
+    {
+      "description": "Gets a credential by ID.",
+      "method": "GET",
+      "name": "GetCredential",
+      "normalized_path": "/v1beta/credentials/{id}",
+      "path_parameters": [
+        {
+          "binding_token": "id",
+          "name": "id",
+          "openapi_name": "id",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/v1beta/credentials/{id}",
+      "resource": "v1beta.interactions"
+    },
+    {
+      "description": "Updates a credential.",
+      "method": "PATCH",
+      "name": "UpdateCredential",
+      "normalized_path": "/v1beta/credentials/{id}",
+      "path_parameters": [
+        {
+          "binding_token": "id",
+          "name": "id",
+          "openapi_name": "id",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/v1beta/credentials/{id}",
+      "resource": "v1beta.interactions"
+    },
+    {
+      "description": "Deletes a credential.",
+      "method": "DELETE",
+      "name": "DeleteCredential",
+      "normalized_path": "/v1beta/credentials/{id}",
+      "path_parameters": [
+        {
+          "binding_token": "id",
+          "name": "id",
+          "openapi_name": "id",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/v1beta/credentials/{id}",
+      "resource": "v1beta.interactions"
+    },
+    {
+      "description": "Evaluates a batch of structured decision questions against a shared input.",
+      "method": "POST",
+      "name": "CreateDecision",
+      "normalized_path": "/v1beta/decisions",
+      "path_parameters": [],
+      "raw_path": "/v1beta/decisions",
+      "resource": "v1beta.decisions"
+    },
+    {
+      "description": "Generates a model response given an input GenerateContentRequest.",
+      "method": "POST",
+      "name": "generateContent",
+      "normalized_path": "/v1beta/models/{model}:generateContent",
+      "path_parameters": [
+        {
+          "binding_token": "model=models/*",
+          "name": "model",
+          "openapi_name": "model",
+          "pattern": "models/*",
+          "segment_pattern": "models/*"
+        }
+      ],
+      "raw_path": "/v1beta/{model=models/*}:generateContent",
+      "resource": "v1beta.models"
+    },
+    {
+      "description": "Generates a streamed response from the model given an input GenerateContentRequest.",
+      "method": "POST",
+      "name": "streamGenerateContent",
+      "normalized_path": "/v1beta/models/{model}:streamGenerateContent",
+      "path_parameters": [
+        {
+          "binding_token": "model=models/*",
+          "name": "model",
+          "openapi_name": "model",
+          "pattern": "models/*",
+          "segment_pattern": "models/*"
+        }
+      ],
+      "raw_path": "/v1beta/{model=models/*}:streamGenerateContent",
+      "resource": "v1beta.models"
+    },
+    {
+      "description": "Creates a token that can be used to constrain the behavior of a BidiGenerateContent session.",
+      "method": "POST",
+      "name": "create",
+      "normalized_path": "/v1beta/auth_tokens",
+      "path_parameters": [],
+      "raw_path": "/v1beta/auth_tokens",
+      "resource": "v1beta.auth_tokens"
+    },
+    {
+      "description": "Gets information about a specific Model such as its version number, token limits, parameters and other metadata.",
+      "method": "GET",
+      "name": "get",
+      "normalized_path": "/v1beta/models/{model}",
+      "path_parameters": [
+        {
+          "binding_token": "name=models/*",
+          "name": "name",
+          "openapi_name": "model",
+          "pattern": "models/*",
+          "segment_pattern": "models/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=models/*}",
+      "resource": "v1beta.models"
+    },
+    {
+      "description": "Lists the Models available through the Gemini API.",
+      "method": "GET",
+      "name": "list",
+      "normalized_path": "/v1beta/models",
+      "path_parameters": [],
+      "raw_path": "/v1beta/models",
+      "resource": "v1beta.models"
+    },
+    {
+      "description": "Enqueues a batch of GenerateContent requests for batch processing.",
+      "method": "POST",
+      "name": "batchGenerateContent",
+      "normalized_path": "/v1beta/models/{model}:batchGenerateContent",
+      "path_parameters": [
+        {
+          "binding_token": "batch.model=models/*",
+          "name": "batch.model",
+          "openapi_name": "model",
+          "pattern": "models/*",
+          "segment_pattern": "models/*"
+        }
+      ],
+      "raw_path": "/v1beta/{batch.model=models/*}:batchGenerateContent",
+      "resource": "v1beta.models"
+    },
+    {
+      "description": "Enqueues a batch of EmbedContent requests for batch processing.",
+      "method": "POST",
+      "name": "asyncBatchEmbedContent",
+      "normalized_path": "/v1beta/models/{model}:asyncBatchEmbedContent",
+      "path_parameters": [
+        {
+          "binding_token": "batch.model=models/*",
+          "name": "batch.model",
+          "openapi_name": "model",
+          "pattern": "models/*",
+          "segment_pattern": "models/*"
+        }
+      ],
+      "raw_path": "/v1beta/{batch.model=models/*}:asyncBatchEmbedContent",
+      "resource": "v1beta.models"
+    },
+    {
+      "description": "Gets the latest state of a long-running operation.",
+      "method": "GET",
+      "name": "get",
+      "normalized_path": "/v1beta/batches/{batch}",
+      "path_parameters": [
+        {
+          "binding_token": "name=batches/*",
+          "name": "name",
+          "openapi_name": "batch",
+          "pattern": "batches/*",
+          "segment_pattern": "batches/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=batches/*}",
+      "resource": "v1beta.batches"
+    },
+    {
+      "description": "Lists operations that match the specified filter in the request.",
+      "method": "GET",
+      "name": "list",
+      "normalized_path": "/v1beta/batches",
+      "path_parameters": [],
+      "raw_path": "/v1beta/{name=batches}",
+      "resource": "v1beta.batches"
+    },
+    {
+      "description": "Starts asynchronous cancellation on a long-running operation.",
+      "method": "POST",
+      "name": "cancel",
+      "normalized_path": "/v1beta/batches/{batch}:cancel",
+      "path_parameters": [
+        {
+          "binding_token": "name=batches/*",
+          "name": "name",
+          "openapi_name": "batch",
+          "pattern": "batches/*",
+          "segment_pattern": "batches/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=batches/*}:cancel",
+      "resource": "v1beta.batches"
+    },
+    {
+      "description": "Deletes a long-running operation.",
+      "method": "DELETE",
+      "name": "delete",
+      "normalized_path": "/v1beta/batches/{batch}",
+      "path_parameters": [
+        {
+          "binding_token": "name=batches/*",
+          "name": "name",
+          "openapi_name": "batch",
+          "pattern": "batches/*",
+          "segment_pattern": "batches/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=batches/*}",
+      "resource": "v1beta.batches"
+    },
+    {
+      "description": "Updates a batch of GenerateContent requests for batch processing.",
+      "method": "PATCH",
+      "name": "updateGenerateContentBatch",
+      "normalized_path": "/v1beta/batches/{batch}:updateGenerateContentBatch",
+      "path_parameters": [
+        {
+          "binding_token": "generateContentBatch.name=batches/*",
+          "name": "generateContentBatch.name",
+          "openapi_name": "batch",
+          "pattern": "batches/*",
+          "segment_pattern": "batches/*"
+        }
+      ],
+      "raw_path": "/v1beta/{generateContentBatch.name=batches/*}:updateGenerateContentBatch",
+      "resource": "v1beta.batches"
+    },
+    {
+      "description": "Updates a batch of EmbedContent requests for batch processing.",
+      "method": "PATCH",
+      "name": "updateEmbedContentBatch",
+      "normalized_path": "/v1beta/batches/{batch}:updateEmbedContentBatch",
+      "path_parameters": [
+        {
+          "binding_token": "embedContentBatch.name=batches/*",
+          "name": "embedContentBatch.name",
+          "openapi_name": "batch",
+          "pattern": "batches/*",
+          "segment_pattern": "batches/*"
+        }
+      ],
+      "raw_path": "/v1beta/{embedContentBatch.name=batches/*}:updateEmbedContentBatch",
+      "resource": "v1beta.batches"
+    },
+    {
+      "description": "Gets the metadata for the given File.",
+      "method": "GET",
+      "name": "get",
+      "normalized_path": "/v1beta/files/{file}",
+      "path_parameters": [
+        {
+          "binding_token": "name=files/*",
+          "name": "name",
+          "openapi_name": "file",
+          "pattern": "files/*",
+          "segment_pattern": "files/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=files/*}",
+      "resource": "v1beta.files"
+    },
+    {
+      "description": "Lists the metadata for Files owned by the requesting project.",
+      "method": "GET",
+      "name": "list",
+      "normalized_path": "/v1beta/files",
+      "path_parameters": [],
+      "raw_path": "/v1beta/files",
+      "resource": "v1beta.files"
+    },
+    {
+      "description": "Deletes the File.",
+      "method": "DELETE",
+      "name": "delete",
+      "normalized_path": "/v1beta/files/{file}",
+      "path_parameters": [
+        {
+          "binding_token": "name=files/*",
+          "name": "name",
+          "openapi_name": "file",
+          "pattern": "files/*",
+          "segment_pattern": "files/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=files/*}",
+      "resource": "v1beta.files"
+    },
+    {
+      "description": "Registers a Google Cloud Storage files with FileService.",
+      "method": "POST",
+      "name": "register",
+      "normalized_path": "/v1beta/files:register",
+      "path_parameters": [],
+      "raw_path": "/v1beta/files:register",
+      "resource": "v1beta.files"
+    },
+    {
+      "description": "Creates a File.",
+      "method": "POST",
+      "name": "upload",
+      "normalized_path": "/v1beta/files",
+      "path_parameters": [],
+      "raw_path": "/v1beta/files",
+      "resource": "v1beta.files"
+    },
+    {
+      "description": "Runs a model's tokenizer on input Content and returns the token count.",
+      "method": "POST",
+      "name": "countTokens",
+      "normalized_path": "/v1beta/models/{model}:countTokens",
+      "path_parameters": [
+        {
+          "binding_token": "model=models/*",
+          "name": "model",
+          "openapi_name": "model",
+          "pattern": "models/*",
+          "segment_pattern": "models/*"
+        }
+      ],
+      "raw_path": "/v1beta/{model=models/*}:countTokens",
+      "resource": "v1beta.models"
+    },
+    {
+      "description": "Creates CachedContent resource.",
+      "method": "POST",
+      "name": "create",
+      "normalized_path": "/v1beta/cachedContents",
+      "path_parameters": [],
+      "raw_path": "/v1beta/cachedContents",
+      "resource": "v1beta.cachedContents"
+    },
+    {
+      "description": "Lists CachedContents.",
+      "method": "GET",
+      "name": "list",
+      "normalized_path": "/v1beta/cachedContents",
+      "path_parameters": [],
+      "raw_path": "/v1beta/cachedContents",
+      "resource": "v1beta.cachedContents"
+    },
+    {
+      "description": "Reads CachedContent resource.",
+      "method": "GET",
+      "name": "get",
+      "normalized_path": "/v1beta/cachedContents/{cachedContent}",
+      "path_parameters": [
+        {
+          "binding_token": "name=cachedContents/*",
+          "name": "name",
+          "openapi_name": "cachedContent",
+          "pattern": "cachedContents/*",
+          "segment_pattern": "cachedContents/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=cachedContents/*}",
+      "resource": "v1beta.cachedContents"
+    },
+    {
+      "description": "Updates CachedContent resource (only expiration is updatable).",
+      "method": "PATCH",
+      "name": "patch",
+      "normalized_path": "/v1beta/cachedContents/{cachedContent}",
+      "path_parameters": [
+        {
+          "binding_token": "cachedContent.name=cachedContents/*",
+          "name": "cachedContent.name",
+          "openapi_name": "cachedContent",
+          "pattern": "cachedContents/*",
+          "segment_pattern": "cachedContents/*"
+        }
+      ],
+      "raw_path": "/v1beta/{cachedContent.name=cachedContents/*}",
+      "resource": "v1beta.cachedContents"
+    },
+    {
+      "description": "Deletes CachedContent resource.",
+      "method": "DELETE",
+      "name": "delete",
+      "normalized_path": "/v1beta/cachedContents/{cachedContent}",
+      "path_parameters": [
+        {
+          "binding_token": "name=cachedContents/*",
+          "name": "name",
+          "openapi_name": "cachedContent",
+          "pattern": "cachedContents/*",
+          "segment_pattern": "cachedContents/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=cachedContents/*}",
+      "resource": "v1beta.cachedContents"
+    },
+    {
+      "description": "Generates a text embedding vector from the input Content using the specified Gemini Embedding model.",
+      "method": "POST",
+      "name": "embedContent",
+      "normalized_path": "/v1beta/models/{model}:embedContent",
+      "path_parameters": [
+        {
+          "binding_token": "model=models/*",
+          "name": "model",
+          "openapi_name": "model",
+          "pattern": "models/*",
+          "segment_pattern": "models/*"
+        }
+      ],
+      "raw_path": "/v1beta/{model=models/*}:embedContent",
+      "resource": "v1beta.models"
+    },
+    {
+      "description": "Generates multiple embedding vectors from the input Content which consists of a batch of strings represented as EmbedContentRequest objects.",
+      "method": "POST",
+      "name": "batchEmbedContents",
+      "normalized_path": "/v1beta/models/{model}:batchEmbedContents",
+      "path_parameters": [
+        {
+          "binding_token": "model=models/*",
+          "name": "model",
+          "openapi_name": "model",
+          "pattern": "models/*",
+          "segment_pattern": "models/*"
+        }
+      ],
+      "raw_path": "/v1beta/{model=models/*}:batchEmbedContents",
+      "resource": "v1beta.models"
+    },
+    {
+      "description": "Creates an empty FileSearchStore.",
+      "method": "POST",
+      "name": "create",
+      "normalized_path": "/v1beta/fileSearchStores",
+      "path_parameters": [],
+      "raw_path": "/v1beta/fileSearchStores",
+      "resource": "v1beta.fileSearchStores"
+    },
+    {
+      "description": "Deletes a FileSearchStore.",
+      "method": "DELETE",
+      "name": "delete",
+      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}",
+      "path_parameters": [
+        {
+          "binding_token": "name=fileSearchStores/*",
+          "name": "name",
+          "openapi_name": "fileSearchStore",
+          "pattern": "fileSearchStores/*",
+          "segment_pattern": "fileSearchStores/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=fileSearchStores/*}",
+      "resource": "v1beta.fileSearchStores"
+    },
+    {
+      "description": "Gets information about a specific FileSearchStore.",
+      "method": "GET",
+      "name": "get",
+      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}",
+      "path_parameters": [
+        {
+          "binding_token": "name=fileSearchStores/*",
+          "name": "name",
+          "openapi_name": "fileSearchStore",
+          "pattern": "fileSearchStores/*",
+          "segment_pattern": "fileSearchStores/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=fileSearchStores/*}",
+      "resource": "v1beta.fileSearchStores"
+    },
+    {
+      "description": "Lists all FileSearchStores owned by the user.",
+      "method": "GET",
+      "name": "list",
+      "normalized_path": "/v1beta/fileSearchStores",
+      "path_parameters": [],
+      "raw_path": "/v1beta/fileSearchStores",
+      "resource": "v1beta.fileSearchStores"
+    },
+    {
+      "description": "Imports a File from File Service to a FileSearchStore.",
+      "method": "POST",
+      "name": "importFile",
+      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}:importFile",
+      "path_parameters": [
+        {
+          "binding_token": "fileSearchStoreName=fileSearchStores/*",
+          "name": "fileSearchStoreName",
+          "openapi_name": "fileSearchStore",
+          "pattern": "fileSearchStores/*",
+          "segment_pattern": "fileSearchStores/*"
+        }
+      ],
+      "raw_path": "/v1beta/{fileSearchStoreName=fileSearchStores/*}:importFile",
+      "resource": "v1beta.fileSearchStores"
+    },
+    {
+      "description": "Gets the latest state of a long-running operation.",
+      "method": "GET",
+      "name": "get",
+      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/operations/{operation}",
+      "path_parameters": [
+        {
+          "binding_token": "name=fileSearchStores/*/operations/*",
+          "name": "name",
+          "openapi_name": "fileSearchStore",
+          "pattern": "fileSearchStores/*/operations/*",
+          "segment_pattern": "fileSearchStores/*"
+        },
+        {
+          "binding_token": "name=fileSearchStores/*/operations/*",
+          "name": "name",
+          "openapi_name": "operation",
+          "pattern": "fileSearchStores/*/operations/*",
+          "segment_pattern": "operations/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=fileSearchStores/*/operations/*}",
+      "resource": "v1beta.fileSearchStores.operations"
+    },
+    {
+      "description": "Gets the latest state of a long-running operation.",
+      "method": "GET",
+      "name": "get",
+      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/upload/operations/{operation}",
+      "path_parameters": [
+        {
+          "binding_token": "name=fileSearchStores/*/upload/operations/*",
+          "name": "name",
+          "openapi_name": "fileSearchStore",
+          "pattern": "fileSearchStores/*/upload/operations/*",
+          "segment_pattern": "fileSearchStores/*"
+        },
+        {
+          "binding_token": "name=fileSearchStores/*/upload/operations/*",
+          "name": "name",
+          "openapi_name": "operation",
+          "pattern": "fileSearchStores/*/upload/operations/*",
+          "segment_pattern": "operations/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=fileSearchStores/*/upload/operations/*}",
+      "resource": "v1beta.fileSearchStores.upload.operations"
+    },
+    {
+      "description": "Uploads data to a FileSearchStore, preprocesses and chunks before storing it in a FileSearchStore Document.",
+      "method": "POST",
+      "name": "uploadToFileSearchStore",
+      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore",
+      "path_parameters": [
+        {
+          "binding_token": "fileSearchStoreName=fileSearchStores/*",
+          "name": "fileSearchStoreName",
+          "openapi_name": "fileSearchStore",
+          "pattern": "fileSearchStores/*",
+          "segment_pattern": "fileSearchStores/*"
+        }
+      ],
+      "raw_path": "/v1beta/{fileSearchStoreName=fileSearchStores/*}:uploadToFileSearchStore",
+      "resource": "v1beta.files"
+    },
+    {
+      "description": "Deletes a Document.",
+      "method": "DELETE",
+      "name": "delete",
+      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}",
+      "path_parameters": [
+        {
+          "binding_token": "name=fileSearchStores/*/documents/*",
+          "name": "name",
+          "openapi_name": "fileSearchStore",
+          "pattern": "fileSearchStores/*/documents/*",
+          "segment_pattern": "fileSearchStores/*"
+        },
+        {
+          "binding_token": "name=fileSearchStores/*/documents/*",
+          "name": "name",
+          "openapi_name": "document",
+          "pattern": "fileSearchStores/*/documents/*",
+          "segment_pattern": "documents/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=fileSearchStores/*/documents/*}",
+      "resource": "v1beta.fileSearchStores.documents"
+    },
+    {
+      "description": "Gets information about a specific Document.",
+      "method": "GET",
+      "name": "get",
+      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}",
+      "path_parameters": [
+        {
+          "binding_token": "name=fileSearchStores/*/documents/*",
+          "name": "name",
+          "openapi_name": "fileSearchStore",
+          "pattern": "fileSearchStores/*/documents/*",
+          "segment_pattern": "fileSearchStores/*"
+        },
+        {
+          "binding_token": "name=fileSearchStores/*/documents/*",
+          "name": "name",
+          "openapi_name": "document",
+          "pattern": "fileSearchStores/*/documents/*",
+          "segment_pattern": "documents/*"
+        }
+      ],
+      "raw_path": "/v1beta/{name=fileSearchStores/*/documents/*}",
+      "resource": "v1beta.fileSearchStores.documents"
+    },
+    {
+      "description": "Lists all Documents in a Corpus.",
+      "method": "GET",
+      "name": "list",
+      "normalized_path": "/v1beta/fileSearchStores/{fileSearchStore}/documents",
+      "path_parameters": [
+        {
+          "binding_token": "parent=fileSearchStores/*",
+          "name": "parent",
+          "openapi_name": "fileSearchStore",
+          "pattern": "fileSearchStores/*",
+          "segment_pattern": "fileSearchStores/*"
+        }
+      ],
+      "raw_path": "/v1beta/{parent=fileSearchStores/*}/documents",
+      "resource": "v1beta.fileSearchStores.documents"
     }
   ],
-  "source": "https://ai.google.dev/api/all-methods"
+  "source": "https://aistudio.google.com/api-reference/all-methods"
 }

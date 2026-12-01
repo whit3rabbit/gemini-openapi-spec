@@ -1,5 +1,5 @@
 {
-  "explicit_rest_count": 7,
+  "explicit_rest_count": 5,
   "explicit_rest_operations": [
     {
       "method": "POST",
@@ -9,16 +9,6 @@
     {
       "method": "POST",
       "path": "/images/generations",
-      "source_kind": "explicit_rest_example"
-    },
-    {
-      "method": "POST",
-      "path": "/videos",
-      "source_kind": "explicit_rest_example"
-    },
-    {
-      "method": "GET",
-      "path": "/videos/{video_id}",
       "source_kind": "explicit_rest_example"
     },
     {

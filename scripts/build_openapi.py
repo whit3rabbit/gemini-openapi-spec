@@ -176,7 +176,7 @@ def build_spec() -> dict:
         "security": [{"ApiKeyAuth": []}],
         "externalDocs": {
             "description": "Gemini API reference",
-            "url": "https://ai.google.dev/api",
+            "url": "https://aistudio.google.com/api-reference",
         },
         "paths": dict(sorted(paths.items())),
         "components": {

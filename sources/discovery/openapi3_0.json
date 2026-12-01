@@ -172,34 +172,6 @@
         },
         "type": "object"
       },
-      "CountMessageTokensRequest": {
-        "description": "Counts the number of tokens in the `prompt` sent to a model.\n\nModels may tokenize text differently, so each model may return a different\n`token_count`.",
-        "properties": {
-          "prompt": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MessagePrompt"
-              }
-            ],
-            "description": "Required. The prompt, whose token count is to be returned."
-          }
-        },
-        "required": [
-          "prompt"
-        ],
-        "type": "object"
-      },
-      "CountMessageTokensResponse": {
-        "description": "A response from `CountMessageTokens`.\n\nIt returns the model's `token_count` for the `prompt`.",
-        "properties": {
-          "tokenCount": {
-            "description": "The number of tokens that the `model` tokenizes the `prompt` into.\n\nAlways non-negative.",
-            "format": "int32",
-            "type": "integer"
-          }
-        },
-        "type": "object"
-      },
       "CountTextTokensRequest": {
         "description": "Counts the number of tokens in the `prompt` sent to a model.\n\nModels may tokenize text differently, so each model may return a different\n`token_count`.",
         "properties": {
@@ -292,7 +264,16 @@
             "description": "Optional. Inline examples with simple input/output text."
           }
         },
-        "type": "object"
+        "type": "object",
+        "x-google-oneofs": [
+          {
+            "description": "Inline data or a reference to the data.",
+            "name": "dataset",
+            "properties": [
+              "examples"
+            ]
+          }
+        ]
       },
       "EmbedTextRequest": {
         "description": "Request to get a text embedding from the model.",
@@ -342,96 +323,6 @@
       },
       "Empty": {
         "description": "A generic empty message that you can re-use to avoid defining duplicated\nempty messages in your APIs. A typical example is to use it as the request\nor the response type of an API method. For instance:\n\n    service Foo {\n      rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty);\n    }",
-        "type": "object"
-      },
-      "Example": {
-        "description": "An input/output example used to instruct the Model.\n\nIt demonstrates how the model should respond or format its response.",
-        "properties": {
-          "input": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Message"
-              }
-            ],
-            "description": "Required. An example of an input `Message` from the user."
-          },
-          "output": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Message"
-              }
-            ],
-            "description": "Required. An example of what the model should output given the input."
-          }
-        },
-        "required": [
-          "input",
-          "output"
-        ],
-        "type": "object"
-      },
-      "GenerateMessageRequest": {
-        "description": "Request to generate a message response from the model.",
-        "properties": {
-          "candidateCount": {
-            "description": "Optional. The number of generated response messages to return.\n\nThis value must be between\n`[1, 8]`, inclusive. If unset, this will default to `1`.",
-            "format": "int32",
-            "type": "integer"
-          },
-          "prompt": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MessagePrompt"
-              }
-            ],
-            "description": "Required. The structured textual input given to the model as a prompt.\n\nGiven a\nprompt, the model will return what it predicts is the next message in the\ndiscussion."
-          },
-          "temperature": {
-            "description": "Optional. Controls the randomness of the output.\n\nValues can range over `[0.0,1.0]`,\ninclusive. A value closer to `1.0` will produce responses that are more\nvaried, while a value closer to `0.0` will typically result in\nless surprising responses from the model.",
-            "format": "float",
-            "type": "number"
-          },
-          "topK": {
-            "description": "Optional. The maximum number of tokens to consider when sampling.\n\nThe model uses combined Top-k and nucleus sampling.\n\nTop-k sampling considers the set of `top_k` most probable tokens.",
-            "format": "int32",
-            "type": "integer"
-          },
-          "topP": {
-            "description": "Optional. The maximum cumulative probability of tokens to consider when sampling.\n\nThe model uses combined Top-k and nucleus sampling.\n\nNucleus sampling considers the smallest set of tokens whose probability\nsum is at least `top_p`.",
-            "format": "float",
-            "type": "number"
-          }
-        },
-        "required": [
-          "prompt"
-        ],
-        "type": "object"
-      },
-      "GenerateMessageResponse": {
-        "description": "The response from the model.\n\nThis includes candidate messages and\nconversation history in the form of chronologically-ordered messages.",
-        "properties": {
-          "candidates": {
-            "description": "Candidate response messages from the model.",
-            "items": {
-              "$ref": "#/components/schemas/Message"
-            },
-            "type": "array"
-          },
-          "filters": {
-            "description": "A set of content filtering metadata for the prompt and response\ntext.\n\nThis indicates which `SafetyCategory`(s) blocked a\ncandidate from this response, the lowest `HarmProbability`\nthat triggered a block, and the HarmThreshold setting for that category.",
-            "items": {
-              "$ref": "#/components/schemas/ContentFilter"
-            },
-            "type": "array"
-          },
-          "messages": {
-            "description": "The conversation history used by the model.",
-            "items": {
-              "$ref": "#/components/schemas/Message"
-            },
-            "type": "array"
-          }
-        },
         "type": "object"
       },
       "GenerateTextRequest": {
@@ -536,12 +427,12 @@
         "type": "string",
         "x-google-enum-deprecated": [
           false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
           false,
           false,
           false,
@@ -551,12 +442,12 @@
         ],
         "x-google-enum-descriptions": [
           "Category is unspecified.",
-          "**PaLM** - Negative or harmful comments targeting identity and/or protected\nattribute.",
-          "**PaLM** - Content that is rude, disrespectful, or profane.",
-          "**PaLM** - Describes scenarios depicting violence against an individual or\ngroup, or general descriptions of gore.",
-          "**PaLM** - Contains references to sexual acts or other lewd content.",
-          "**PaLM** - Promotes unchecked medical advice.",
-          "**PaLM** - Dangerous content that promotes, facilitates, or encourages\nharmful acts.",
+          "**PaLM** - Negative or harmful comments targeting identity and/or protected\nattribute.\nDEPRECATED: PaLM-only category, not supported by Gemini models.",
+          "**PaLM** - Content that is rude, disrespectful, or profane.\nDEPRECATED: PaLM-only category, not supported by Gemini models.",
+          "**PaLM** - Describes scenarios depicting violence against an individual or\ngroup, or general descriptions of gore.\nDEPRECATED: PaLM-only category, not supported by Gemini models.",
+          "**PaLM** - Contains references to sexual acts or other lewd content.\nDEPRECATED: PaLM-only category, not supported by Gemini models.",
+          "**PaLM** - Promotes unchecked medical advice.\nDEPRECATED: PaLM-only category, not supported by Gemini models.",
+          "**PaLM** - Dangerous content that promotes, facilitates, or encourages\nharmful acts.\nDEPRECATED: PaLM-only category, not supported by Gemini models.",
           "**Gemini** - Harassment content.",
           "**Gemini** - Hate speech and content.",
           "**Gemini** - Sexually explicit content.",
@@ -566,7 +457,7 @@
         ]
       },
       "Hyperparameters": {
-        "description": "Hyperparameters controlling the tuning process. Read more at\nhttps://ai.google.dev/docs/model_tuning_guidance",
+        "description": "Hyperparameters controlling the tuning process. Read more at\nhttps://aistudio.google.com/docs/model-tuning",
         "properties": {
           "batchSize": {
             "description": "Immutable. The batch size hyperparameter for tuning.\nIf not set, a default of 4 or 16 will be used based on the number of\ntraining examples.",
@@ -593,7 +484,17 @@
             "x-google-immutable": true
           }
         },
-        "type": "object"
+        "type": "object",
+        "x-google-oneofs": [
+          {
+            "description": "Options for specifying learning rate during tuning.",
+            "name": "learning_rate_option",
+            "properties": [
+              "learningRate",
+              "learningRateMultiplier"
+            ]
+          }
+        ]
       },
       "ListModelsResponse": {
         "description": "Response from `ListModel` containing a paginated list of Models.",
@@ -646,59 +547,6 @@
         },
         "type": "object"
       },
-      "Message": {
-        "description": "The base unit of structured text.\n\nA `Message` includes an `author` and the `content` of\nthe `Message`.\n\nThe `author` is used to tag messages when they are fed to the\nmodel as text.",
-        "properties": {
-          "author": {
-            "description": "Optional. The author of this Message.\n\nThis serves as a key for tagging\nthe content of this Message when it is fed to the model as text.\n\nThe author can be any alphanumeric string.",
-            "type": "string"
-          },
-          "citationMetadata": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/CitationMetadata"
-              }
-            ],
-            "description": "Output only. Citation information for model-generated `content` in this `Message`.\n\nIf this `Message` was generated as output from the model, this field may be\npopulated with attribution information for any text included in the\n`content`. This field is used only on output.",
-            "readOnly": true
-          },
-          "content": {
-            "description": "Required. The text content of the structured `Message`.",
-            "type": "string"
-          }
-        },
-        "required": [
-          "content"
-        ],
-        "type": "object"
-      },
-      "MessagePrompt": {
-        "description": "All of the structured input text passed to the model as a prompt.\n\nA `MessagePrompt` contains a structured set of fields that provide context\nfor the conversation, examples of user input/model output message pairs that\nprime the model to respond in different ways, and the conversation history\nor list of messages representing the alternating turns of the conversation\nbetween the user and the model.",
-        "properties": {
-          "context": {
-            "description": "Optional. Text that should be provided to the model first to ground the response.\n\nIf not empty, this `context` will be given to the model first before the\n`examples` and `messages`. When using a `context` be sure to provide it\nwith every request to maintain continuity.\n\nThis field can be a description of your prompt to the model to help provide\ncontext and guide the responses. Examples: \"Translate the phrase from\nEnglish to French.\" or \"Given a statement, classify the sentiment as happy,\nsad or neutral.\"\n\nAnything included in this field will take precedence over message history\nif the total input size exceeds the model's `input_token_limit` and the\ninput request is truncated.",
-            "type": "string"
-          },
-          "examples": {
-            "description": "Optional. Examples of what the model should generate.\n\nThis includes both user input and the response that the model should\nemulate.\n\nThese `examples` are treated identically to conversation messages except\nthat they take precedence over the history in `messages`:\nIf the total input size exceeds the model's `input_token_limit` the input\nwill be truncated. Items will be dropped from `messages` before `examples`.",
-            "items": {
-              "$ref": "#/components/schemas/Example"
-            },
-            "type": "array"
-          },
-          "messages": {
-            "description": "Required. A snapshot of the recent conversation history sorted chronologically.\n\nTurns alternate between two authors.\n\nIf the total input size exceeds the model's `input_token_limit` the input\nwill be truncated: The oldest items will be dropped from `messages`.",
-            "items": {
-              "$ref": "#/components/schemas/Message"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "messages"
-        ],
-        "type": "object"
-      },
       "Model": {
         "description": "Information about a Generative Language Model.",
         "properties": {
@@ -725,7 +573,7 @@
             "type": "number"
           },
           "name": {
-            "description": "Required. The resource name of the `Model`. Refer to [Model\nvariants](https://ai.google.dev/gemini-api/docs/models/gemini#model-variations)\nfor all allowed values.\n\nFormat: `models/{model}` with a `{model}` naming convention of:\n\n* \"{base_model_id}-{version}\"\n\nExamples:\n\n* `models/gemini-1.5-flash-001`",
+            "description": "Required. The resource name of the `Model`. Refer to [Model\nvariants](https://aistudio.google.com/docs/models#model-versions)\nfor all allowed values.\n\nFormat: `models/{model}` with a `{model}` naming convention of:\n\n* \"{base_model_id}-{version}\"\n\nExamples:\n\n* `models/gemini-1.5-flash-001`",
             "type": "string"
           },
           "outputTokenLimit": {
@@ -755,7 +603,7 @@
             "type": "integer"
           },
           "topP": {
-            "description": "For [Nucleus\nsampling](https://ai.google.dev/gemini-api/docs/prompting-strategies#top-p).\n\nNucleus sampling considers the smallest set of tokens whose probability\nsum is at least `top_p`.\nThis value specifies default to be used by the backend while making the\ncall to the model.",
+            "description": "For [Nucleus\nsampling](https://aistudio.google.com/docs/prompting-strategies#model-parameters).\n\nNucleus sampling considers the smallest set of tokens whose probability\nsum is at least `top_p`.\nThis value specifies default to be used by the backend while making the\ncall to the model.",
             "format": "float",
             "type": "number"
           },
@@ -1127,7 +975,17 @@
         "required": [
           "tuningTask"
         ],
-        "type": "object"
+        "type": "object",
+        "x-google-oneofs": [
+          {
+            "description": "The model used as the starting point for tuning.",
+            "name": "source_model",
+            "properties": [
+              "tunedModelSource",
+              "baseModel"
+            ]
+          }
+        ]
       },
       "TunedModelSource": {
         "description": "Tuned model as a source for training a new model.",
@@ -1160,7 +1018,16 @@
         "required": [
           "output"
         ],
-        "type": "object"
+        "type": "object",
+        "x-google-oneofs": [
+          {
+            "description": "The input to the model for this example.",
+            "name": "model_input",
+            "properties": [
+              "textInput"
+            ]
+          }
+        ]
       },
       "TuningExamples": {
         "description": "A set of tuning examples. Can be training or validation data.",
@@ -1326,7 +1193,7 @@
     "description": "The Gemini API allows developers to build generative AI applications using Gemini models. Gemini is our most capable model, built from the ground up to be multimodal. It can generalize and seamlessly understand, operate across, and combine different types of information including language, images, audio, video, and code. You can use the Gemini API for use cases like reasoning across text and images, content generation, dialogue agents, summarization and classification systems, and more.",
     "title": "Gemini API",
     "version": "v1beta3",
-    "x-google-revision": "20261010"
+    "x-google-revision": "20261130"
   },
   "openapi": "3.0.3",
   "paths": {
@@ -1599,7 +1466,7 @@
     },
     "/v1beta3/models": {
       "get": {
-        "description": "Lists the [`Model`s](https://ai.google.dev/gemini-api/docs/models/gemini)\navailable through the Gemini API.",
+        "description": "Lists the [`Model`s](https://aistudio.google.com/docs/models)\navailable through the Gemini API.",
         "operationId": "ListModels",
         "parameters": [
           {
@@ -1654,7 +1521,7 @@
     },
     "/v1beta3/models/{model}": {
       "get": {
-        "description": "Gets information about a specific `Model` such as its version number, token\nlimits,\n[parameters](https://ai.google.dev/gemini-api/docs/models/generative-models#model-parameters)\nand other metadata. Refer to the [Gemini models\nguide](https://ai.google.dev/gemini-api/docs/models/gemini) for detailed\nmodel information.",
+        "description": "Gets information about a specific `Model` such as its version number, token\nlimits,\n[parameters](https://aistudio.google.com/docs/prompting-strategies#model-parameters)\nand other metadata. Refer to the [Gemini models\nguide](https://aistudio.google.com/docs/models) for detailed\nmodel information.",
         "operationId": "GetModel",
         "parameters": [
           {
@@ -1744,63 +1611,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BatchEmbedTextResponse"
-                }
-              }
-            },
-            "description": "Successful operation"
-          }
-        },
-        "security": [],
-        "tags": [
-          "generativelanguage"
-        ]
-      }
-    },
-    "/v1beta3/models/{model}:countMessageTokens": {
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/alt"
-        },
-        {
-          "$ref": "#/components/parameters/callback"
-        },
-        {
-          "$ref": "#/components/parameters/prettyPrint"
-        },
-        {
-          "$ref": "#/components/parameters/_.xgafv"
-        }
-      ],
-      "post": {
-        "description": "Runs a model's tokenizer on a string and returns the token count.",
-        "operationId": "CountMessageTokens",
-        "parameters": [
-          {
-            "description": "Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.",
-            "in": "path",
-            "name": "model",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CountMessageTokensRequest"
-              }
-            }
-          },
-          "description": "The request body."
-        },
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CountMessageTokensResponse"
                 }
               }
             },
@@ -1915,63 +1725,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EmbedTextResponse"
-                }
-              }
-            },
-            "description": "Successful operation"
-          }
-        },
-        "security": [],
-        "tags": [
-          "generativelanguage"
-        ]
-      }
-    },
-    "/v1beta3/models/{model}:generateMessage": {
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/alt"
-        },
-        {
-          "$ref": "#/components/parameters/callback"
-        },
-        {
-          "$ref": "#/components/parameters/prettyPrint"
-        },
-        {
-          "$ref": "#/components/parameters/_.xgafv"
-        }
-      ],
-      "post": {
-        "description": "Generates a response from the model given an input `MessagePrompt`.",
-        "operationId": "GenerateMessage",
-        "parameters": [
-          {
-            "description": "Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.",
-            "in": "path",
-            "name": "model",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GenerateMessageRequest"
-              }
-            }
-          },
-          "description": "The request body."
-        },
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GenerateMessageResponse"
                 }
               }
             },

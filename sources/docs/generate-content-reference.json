@@ -1,8 +1,9 @@
 {
-  "last_updated": "Last updated 2026-09-23 UTC.",
-  "source": "https://ai.google.dev/api/generate-content",
+  "last_updated": null,
+  "source": "https://aistudio.google.com/api-reference/generate-content",
   "stream_generate_content": {
     "alt_sse_evidence": "alt=sse",
-    "event_stream_response_evidence": "response body contains a stream of GenerateContentResponse instances"
-  }
+    "event_stream_response_evidence": "streamGenerateContent generates a streamed response whose items carry GenerateContentResponse fields (candidates, promptFeedback)"
+  },
+  "stream_source": "https://aistudio.google.com/api-reference/generate-content/stream-generate-content"
 }

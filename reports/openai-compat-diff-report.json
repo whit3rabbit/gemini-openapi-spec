@@ -17,11 +17,8 @@
     "POST /images/generations",
     "POST /videos"
   ],
-  "google_documented_operation_count": 9,
-  "missing_from_upstream": [
-    "GET /videos/{video_id}",
-    "POST /videos"
-  ],
+  "google_documented_operation_count": 7,
+  "missing_from_upstream": [],
   "schema_count_after_pruning": 75,
   "schema_count_before_pruning": 491,
   "schemas_pruned": 416,

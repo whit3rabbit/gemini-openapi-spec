@@ -2,23 +2,23 @@
 
 ## Native
 - Native generic operations: 0
-- Live docs operations: 72
-- Native spec operations: 75
+- Live docs operations: 75
+- Native spec operations: 78
 - Guide-only aliases: 1
 - Guide-only operations: 1
-- Reference-only aliases: 1
+- Reference-only aliases: 0
 
 ## Docs vs Discovery
-- Missing from discovery after version normalization: 70
-- Extra in discovery after version normalization: 23
+- Missing from discovery after version normalization: 73
+- Extra in discovery after version normalization: 21
 
 ## SDK vs Native
-- High-confidence SDK paths missing from docs: 3
-- High-confidence SDK paths missing from native spec: 2
+- High-confidence SDK paths missing from docs: 4
+- High-confidence SDK paths missing from native spec: 4
 
 ## Compat
 - Compat generic operations: 0
-- Google-documented compat operations: 9
+- Google-documented compat operations: 7
 - Upstream OpenAI operations: 148
 - Gemini-only compat paths: 2
 - Upstream-only compat paths: 141
