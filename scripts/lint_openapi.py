@@ -37,7 +37,13 @@ def _lint(spec_path: str, skip_rules: list[str]) -> dict:
     # otherwise create spurious diffs between local rebuilds and CI.
     env = {**os.environ, "NO_COLOR": "1", "CI": "1"}
     result = subprocess.run(command, capture_output=True, text=True, env=env)
-    combined_output = (result.stdout + "\n" + result.stderr).strip()
+    # Drop npm's own notices (e.g. "npm warn deprecated ..."): they depend on
+    # the local npm cache and would make the committed report differ by host.
+    combined_output = "\n".join(
+        line
+        for line in (result.stdout + "\n" + result.stderr).strip().splitlines()
+        if not line.startswith(("npm warn", "npm notice", "npm WARN"))
+    ).strip()
     match = re.search(r"Validation failed with (\d+) errors?(?: and (\d+) warnings?)?", combined_output)
     warning_match = re.search(
         r"Validation failed with \d+ errors?(?: and (\d+) warnings?)?", combined_output
