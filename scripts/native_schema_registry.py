@@ -3256,6 +3256,314 @@ def build_native_components() -> dict:
             },
             "additionalProperties": False,
         },
+        # ------------------------------------------------------------------
+        # Voices and Decisions APIs. Added to the all-methods index in
+        # November 2026, after the docs moved to aistudio.google.com. Shapes
+        # follow the API reference pages (`/api-reference/voices`,
+        # `/api-reference/decisions`), which use snake_case JSON like the
+        # other Agent Platform resources.
+        # ------------------------------------------------------------------
+        "VoiceAudioData": {
+            "type": "object",
+            "description": "Inline audio sample.",
+            "properties": {
+                "mime_type": {
+                    "type": "string",
+                    "description": "MIME type of the audio, e.g. `audio/wav`.",
+                },
+                "data": {
+                    "type": "string",
+                    "format": "byte",
+                    "description": "Base64-encoded audio bytes.",
+                },
+            },
+            "required": ["mime_type", "data"],
+            "additionalProperties": False,
+        },
+        "ReplicatedVoice": {
+            "type": "object",
+            "description": (
+                "Input only. Parameters for replicating a voice from a reference "
+                "recording. Required when `type` is `replicated`."
+            ),
+            "properties": {
+                "source_audio": {
+                    **_ref("VoiceAudioData"),
+                    "description": "Reference audio of the voice to replicate.",
+                },
+                "consent_audio": {
+                    **_ref("VoiceAudioData"),
+                    "description": "Speaker consent recording.",
+                },
+            },
+            "required": ["source_audio", "consent_audio"],
+            "additionalProperties": False,
+        },
+        "PromptedVoice": {
+            "type": "object",
+            "description": (
+                "Parameters for generating a voice from a natural-language prompt. "
+                "Required when `type` is `prompted`."
+            ),
+            "properties": {
+                "input": {
+                    "type": "string",
+                    "description": "Natural-language description of the voice to design.",
+                },
+                "base_voice": {
+                    "type": "string",
+                    "description": (
+                        "Optional. Name of a prebuilt voice (e.g. `Puck`) or ID of a "
+                        "created voice (e.g. `voice_abc123`) to edit or remix."
+                    ),
+                },
+            },
+            "required": ["input"],
+            "additionalProperties": False,
+        },
+        "Voice": {
+            "type": "object",
+            "description": (
+                "A custom voice (replicated or prompted) or a prebuilt system "
+                "voice returned when listing voices."
+            ),
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "enum": ["replicated", "prompted", "prebuilt"],
+                    "description": (
+                        "Voice type. Must be `replicated` or `prompted` when "
+                        "creating a voice; `prebuilt` is only returned by list."
+                    ),
+                },
+                "id": {
+                    "type": "string",
+                    "readOnly": True,
+                    "description": "Output only. Unique identifier of a stored voice.",
+                },
+                "model": {
+                    "type": "string",
+                    "description": "Optional. Model used to design or replicate the voice.",
+                },
+                "key": {
+                    "type": "string",
+                    "readOnly": True,
+                    "description": (
+                        "Output only. Client-managed voice key (prefix `voicekey_`), "
+                        "returned when creating a voice with `store` set to false."
+                    ),
+                },
+                "replicated": _ref("ReplicatedVoice"),
+                "prompted": _ref("PromptedVoice"),
+                "expire_time": {
+                    "type": "string",
+                    "format": "date-time",
+                    "readOnly": True,
+                    "description": "Output only. When the stored voice or voice key expires.",
+                },
+                "display_name": {
+                    "type": "string",
+                    "description": "Optional. Display name of a stored or prebuilt voice.",
+                },
+                "language_code": {
+                    "type": "string",
+                    "description": "Optional. Primary BCP-47 language tag, e.g. `en-US`.",
+                },
+                "region_code": {
+                    "type": "string",
+                    "description": "Optional. ISO 3166-1 alpha-2 or UN M.49 region code.",
+                },
+                "accent": {
+                    "type": "string",
+                    "description": "Optional. Regional accent descriptor.",
+                },
+                "persona": {
+                    "type": "string",
+                    "description": "Optional. Intended persona or character archetype.",
+                },
+                "context": {
+                    "type": "string",
+                    "description": "Optional. Optimal usage context or domain.",
+                },
+                "gender": {
+                    "type": "string",
+                    "description": "Optional. Perceived voice gender presentation.",
+                },
+                "pitch": {
+                    "type": "string",
+                    "enum": ["low", "medium", "high"],
+                    "description": "Optional. Voice pitch classification.",
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Optional. Summary of vocal timbre, personality, and tone.",
+                },
+                "usage": {
+                    **_ref("InteractionUsage"),
+                    "description": (
+                        "Output only. Token usage for creating a prompted voice."
+                    ),
+                },
+                "sample_audio": {
+                    **_ref("VoiceAudioData"),
+                    "description": "Output only. Sample audio generated for a prompted voice.",
+                },
+            },
+            "required": ["type"],
+            "additionalProperties": False,
+        },
+        "CreateVoiceRequest": {
+            "type": "object",
+            "properties": {
+                "voice": {
+                    **_ref("Voice"),
+                    "description": "The voice to create. Output-only fields are ignored.",
+                },
+                "store": {
+                    "type": "boolean",
+                    "description": (
+                        "Optional. When true, Google stores the voice and returns "
+                        "`Voice.id`; when false (default), `Voice.key` is returned for "
+                        "client-side storage. Must be true for prompted voices."
+                    ),
+                },
+            },
+            "required": ["voice"],
+            "additionalProperties": False,
+        },
+        "ListVoicesResponse": {
+            "type": "object",
+            "properties": {
+                "voices": {"type": "array", "items": _ref("Voice")},
+                "next_page_token": {
+                    "type": "string",
+                    "description": "Token for the next page, if any.",
+                },
+            },
+            "additionalProperties": False,
+        },
+        "DecisionCriteria": {
+            "type": "object",
+            "description": "Optional descriptions of the `true` and `false` outcomes.",
+            "properties": {
+                "true_description": {"type": "string"},
+                "false_description": {"type": "string"},
+            },
+            "additionalProperties": False,
+        },
+        "DecisionInstructions": {
+            "description": "Question instructions: a string, a content part, or a list of parts.",
+            "oneOf": [
+                {"type": "string"},
+                _ref("InteractionContent"),
+                {"type": "array", "items": _ref("InteractionContent")},
+            ],
+        },
+        "DecisionQuestion": {
+            "type": "object",
+            "description": (
+                "A decision question, discriminated by `type`: `noul` (yes or no), "
+                "`choice` (pick one option), or `score` (rubric level)."
+            ),
+            "properties": {
+                "type": {"type": "string", "enum": ["noul", "choice", "score"]},
+                "instructions": _ref("DecisionInstructions"),
+                "criteria": {
+                    "description": (
+                        "`noul`: optional true/false descriptions. `choice`: map of "
+                        "option ID to description (2-255 options). `score`: list of "
+                        "rubric level descriptions (2-255 levels)."
+                    ),
+                    "oneOf": [
+                        _ref("DecisionCriteria"),
+                        {"type": "object", "additionalProperties": {"type": "string"}},
+                        {"type": "array", "items": {"type": "string"}},
+                    ],
+                },
+            },
+            "required": ["type", "instructions"],
+            "additionalProperties": False,
+        },
+        "CreateDecisionRequest": {
+            "type": "object",
+            "properties": {
+                "model": {
+                    "type": "string",
+                    "description": "Model used to evaluate the decisions.",
+                },
+                "input": {
+                    "description": "Shared input: a string, a content part, or a list of parts.",
+                    "oneOf": [
+                        {"type": "string"},
+                        _ref("InteractionContent"),
+                        {"type": "array", "items": _ref("InteractionContent")},
+                    ],
+                },
+                "questions": {
+                    "type": "object",
+                    "description": "Questions keyed by caller-defined unique IDs.",
+                    "minProperties": 1,
+                    "additionalProperties": _ref("DecisionQuestion"),
+                },
+            },
+            "required": ["model", "input", "questions"],
+            "additionalProperties": False,
+        },
+        "DecisionAnswer": {
+            "type": "object",
+            "description": (
+                "Calibrated answer, discriminated by `type`. `noul` answers carry "
+                "`noul`; `choice` answers carry `choice` and `probabilities`; "
+                "`score` answers carry `score`, `probabilities` and `legend`."
+            ),
+            "properties": {
+                "type": {"type": "string", "enum": ["noul", "choice", "score"]},
+                "confidence": {"type": "number"},
+                "noul": {
+                    "type": "number",
+                    "description": "Probability that the answer is true.",
+                },
+                "choice": {"type": "string", "description": "Selected option ID."},
+                "score": {"type": "number", "description": "Selected rubric level."},
+                "probabilities": {
+                    "type": "object",
+                    "additionalProperties": {"type": "number"},
+                    "description": "Probability per option ID or score level.",
+                },
+                "legend": {
+                    "type": "object",
+                    "additionalProperties": {"type": "string"},
+                    "description": "Rubric description per score level.",
+                },
+            },
+            "required": ["type", "confidence"],
+            "additionalProperties": False,
+        },
+        "DecisionPromptFeedback": {
+            "type": "object",
+            "description": "Feedback from input content filters.",
+            "properties": {
+                "block_reason": {
+                    "type": "string",
+                    "enum": ["safety", "other", "blocklist", "prohibited_content"],
+                },
+                "block_reason_message": {"type": "string"},
+            },
+            "additionalProperties": False,
+        },
+        "CreateDecisionResponse": {
+            "type": "object",
+            "properties": {
+                "answers": {
+                    "type": "object",
+                    "description": "Answers keyed by the question IDs from the request.",
+                    "additionalProperties": _ref("DecisionAnswer"),
+                },
+                "usage": _ref("InteractionUsage"),
+                "prompt_feedback": _ref("DecisionPromptFeedback"),
+            },
+            "additionalProperties": False,
+        },
         "EmptyObject": {
             "type": "object",
             "additionalProperties": False,
@@ -3350,6 +3658,102 @@ def _annotate_gaos_resource_id(path_item: dict, collection: str) -> None:
                 f"resource ID, not the full resource name."
             )
             break
+
+
+def _annotate_voice_id(path_item: dict) -> None:
+    for parameter in path_item.get("parameters", []):
+        if parameter.get("name") == "voicesId" and parameter.get("in") == "path":
+            parameter["description"] = (
+                "ID within the `voices` collection, e.g. `voice_abc123def456`. "
+                "Pass just the voice ID, not the full resource name."
+            )
+            break
+
+
+def _voice_list_filter_parameters() -> list[dict]:
+    """Filters for `GET /v1beta/voices`; repeat a parameter to match any value."""
+    array_filters = {
+        "accent": "Filter by accent description, e.g. `American`.",
+        "context": "Filter by intended context or domain, e.g. `News`.",
+        "gender": "Filter by gender presentation, e.g. `female`.",
+        "language_code": "Filter by BCP-47 language code, e.g. `en-US`.",
+        "persona": "Filter by vocal persona, e.g. `Warm, Friendly`.",
+        "pitch": "Filter by pitch: `low`, `medium` or `high`.",
+        "region_code": "Filter by ISO 3166-1 alpha-2 or UN M.49 region code.",
+        "type": "Filter by voice type: `prebuilt`, `replicated` or `prompted`.",
+    }
+    parameters = [
+        {
+            "name": name,
+            "in": "query",
+            "required": False,
+            "style": "form",
+            "explode": True,
+            "schema": {"type": "array", "items": {"type": "string"}},
+            "description": description,
+        }
+        for name, description in array_filters.items()
+    ]
+    parameters.append(
+        {
+            "name": "search",
+            "in": "query",
+            "required": False,
+            "schema": {"type": "string"},
+            "description": (
+                "Case-insensitive substring matched against `display_name` and "
+                "`description`."
+            ),
+        }
+    )
+    return parameters
+
+
+def _environment_file_upload_parameters() -> list[dict]:
+    return [
+        {
+            "name": "X-Goog-Upload-Protocol",
+            "in": "header",
+            "required": True,
+            "schema": {"type": "string", "enum": ["resumable"]},
+            "description": "Resumable upload protocol selector.",
+        },
+        {
+            "name": "X-Goog-Upload-Command",
+            "in": "header",
+            "required": True,
+            "schema": {"type": "string", "enum": ["start"]},
+            "description": "Command that starts the resumable upload session.",
+        },
+        {
+            "name": "X-Goog-Upload-Header-Content-Length",
+            "in": "header",
+            "required": True,
+            "schema": {"type": "integer"},
+            "description": "Total number of file bytes that will be uploaded.",
+        },
+        {
+            "name": "X-Goog-Upload-Header-Content-Type",
+            "in": "header",
+            "required": True,
+            "schema": {"type": "string"},
+            "description": "MIME type of the file that will be uploaded.",
+        },
+        {
+            "name": "extract",
+            "in": "query",
+            "required": False,
+            "schema": {"type": "boolean"},
+            "description": "If true, unpack the uploaded tar/tar.gz archive into `path`.",
+        },
+        {
+            "name": "overwrite",
+            "in": "query",
+            "required": False,
+            "schema": {"type": "boolean"},
+            "description": "Whether to overwrite the destination file if it exists.",
+        },
+    ]
 
 
 def apply_native_operation_overrides(operation, path_item: dict) -> tuple[dict, list[tuple[str, dict]]]:
@@ -3892,6 +4296,47 @@ def apply_native_operation_overrides(operation, path_item: dict) -> tuple[dict, 
         response_ref = "WebhookRotateSigningSecretResponse"
         _annotate_gaos_resource_id(path_item, collection="webhooks")
 
+    elif key == ("v1beta.voices", "ListVoices", "GET", "/v1beta/voices"):
+        response_ref = "ListVoicesResponse"
+        extra_parameters.extend(_gaos_pagination_parameters())
+        extra_parameters.extend(_voice_list_filter_parameters())
+    elif key == ("v1beta.voices", "CreateVoice", "POST", "/v1beta/voices"):
+        request_ref = "CreateVoiceRequest"
+        response_ref = "Voice"
+    elif key == ("v1beta.voices", "GetVoice", "GET", "/v1beta/voices/{voicesId}"):
+        response_ref = "Voice"
+        _annotate_voice_id(path_item)
+    elif key == ("v1beta.voices", "DeleteVoice", "DELETE", "/v1beta/voices/{voicesId}"):
+        response_ref = "EmptyObject"
+        _annotate_voice_id(path_item)
+    elif key == ("v1beta.decisions", "CreateDecision", "POST", "/v1beta/decisions"):
+        request_ref = "CreateDecisionRequest"
+        response_ref = "CreateDecisionResponse"
+    elif key == (
+        "v1beta.environments",
+        "StartEnvironmentFileUpload",
+        "PUT",
+        "/upload/v1beta/environments/{environment}/files/{path}",
+    ):
+        response_ref = "EmptyObject"
+        for parameter in path_item.get("parameters", []):
+            if parameter.get("name") == "environment":
+                parameter["description"] = (
+                    "ID within the `environments` collection. Pass just the "
+                    "resource ID, not the full resource name."
+                )
+            elif parameter.get("name") == "path":
+                parameter["description"] = (
+                    "Destination path of the file within the environment workspace."
+                )
+        extra_parameters.extend(_environment_file_upload_parameters())
+        path_item["description"] = (
+            "Starts a resumable upload session for a file in an environment "
+            "workspace. Upload the file bytes to the URL returned in the "
+            "`X-Goog-Upload-URL` response header, using the resumable upload "
+            "protocol."
+        )
+
     if request_ref:
         path_item["requestBody"] = {
             "required": operation.method in {"POST", "PATCH"},
@@ -3927,11 +4372,17 @@ def apply_native_operation_overrides(operation, path_item: dict) -> tuple[dict, 
         ),
         ("v1beta.triggers", "RunTrigger", "POST", "/v1beta/triggers/{trigger_id}/executions"),
         ("v1beta.webhooks", "PingWebhook", "POST", "/v1beta/webhooks/{id}:ping"),
+        (
+            "v1beta.environments",
+            "StartEnvironmentFileUpload",
+            "PUT",
+            "/upload/v1beta/environments/{environment}/files/{path}",
+        ),
     }:
         path_item.pop("requestBody", None)
 
     if needs_stream_generate_content_sse:
-        path_item["x-gemini-doc-source"] = "https://ai.google.dev/api/generate-content"
+        path_item["x-gemini-doc-source"] = "https://aistudio.google.com/api-reference/generate-content/stream-generate-content"
         path_item["x-gemini-stream-event-schema"] = _ref("GenerateContentResponse")
         path_item["parameters"] = [
             *path_item.get("parameters", []),
@@ -3957,7 +4408,7 @@ def apply_native_operation_overrides(operation, path_item: dict) -> tuple[dict, 
     if needs_upload_alias:
         upload_variant = deepcopy(path_item)
         upload_variant["x-google-original-path"] = "/upload/v1beta/files"
-        upload_variant["x-gemini-doc-source"] = "https://ai.google.dev/gemini-api/docs/files"
+        upload_variant["x-gemini-doc-source"] = "https://aistudio.google.com/docs/files"
         upload_variant["operationId"] = f"{upload_variant['operationId']}_mediaUpload"
         upload_variant["requestBody"] = {
             "required": False,
@@ -3983,7 +4434,7 @@ def apply_native_operation_overrides(operation, path_item: dict) -> tuple[dict, 
             "/upload/v1beta/{fileSearchStoreName=fileSearchStores/*}:uploadToFileSearchStore"
         )
         upload_variant["x-gemini-doc-source"] = (
-            "https://ai.google.dev/api/file-search/file-search-stores"
+            "https://aistudio.google.com/api-reference/file-search/file-search-stores"
         )
         upload_variant["requestBody"] = {
             "required": False,
@@ -4018,7 +4469,7 @@ def apply_native_operation_overrides(operation, path_item: dict) -> tuple[dict, 
             "guide for batch result files."
         )
         download_variant["x-google-original-path"] = "/download/v1beta/files/{file}:download"
-        download_variant["x-gemini-doc-source"] = "https://ai.google.dev/gemini-api/docs/batch-api"
+        download_variant["x-gemini-doc-source"] = "https://aistudio.google.com/docs/batch-api"
         download_variant["parameters"] = [
             *download_variant.get("parameters", []),
             {
@@ -4051,8 +4502,6 @@ def selected_native_operation_keys() -> set[tuple[str, str]]:
         ("GET", "/v1beta/models/{model}"),
         ("POST", "/v1beta/models/{model}:countTokens"),
         ("POST", "/v1beta/models/{model}:batchEmbedContents"),
-        ("POST", "/v1beta/models/{model}:predict"),
-        ("POST", "/v1beta/models/{model}:predictLongRunning"),
         ("POST", "/v1beta/models/{model}:generateContent"),
         ("POST", "/v1beta/models/{model}:streamGenerateContent"),
         ("POST", "/v1beta/models/{model}:embedContent"),
@@ -4072,7 +4521,6 @@ def selected_native_operation_keys() -> set[tuple[str, str]]:
         ("POST", "/v1beta/fileSearchStores/{fileSearchStore}:importFile"),
         ("POST", "/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore"),
         ("POST", "/upload/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore"),
-        ("GET", "/v1beta/environments/{environment}/files"),
         ("GET", "/v1beta/fileSearchStores/{fileSearchStore}/documents"),
         ("GET", "/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}"),
         ("DELETE", "/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}"),
@@ -4106,6 +4554,12 @@ def selected_native_operation_keys() -> set[tuple[str, str]]:
         ("GET", "/v1beta/environments/{id}"),
         ("DELETE", "/v1beta/environments/{id}"),
         ("GET", "/v1beta/environments/{environment}/files/{path}"),
+        ("PUT", "/upload/v1beta/environments/{environment}/files/{path}"),
+        ("GET", "/v1beta/voices"),
+        ("POST", "/v1beta/voices"),
+        ("GET", "/v1beta/voices/{voicesId}"),
+        ("DELETE", "/v1beta/voices/{voicesId}"),
+        ("POST", "/v1beta/decisions"),
         ("GET", "/v1beta/triggers"),
         ("POST", "/v1beta/triggers"),
         ("GET", "/v1beta/triggers/{id}"),

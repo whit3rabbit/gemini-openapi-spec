@@ -33,7 +33,7 @@ def main() -> None:
         canonical_operation_key(method, path)
         for path, path_item in spec["paths"].items()
         for method in path_item
-        if method in {"get", "post", "patch", "delete"}
+        if method in {"get", "post", "put", "patch", "delete"}
     }
 
     missing_from_spec = sorted(doc_keys - spec_keys)
@@ -137,7 +137,7 @@ def main() -> None:
 
     for path, path_item in spec["paths"].items():
         for method, operation in path_item.items():
-            if method not in {"get", "post", "patch", "delete"}:
+            if method not in {"get", "post", "put", "patch", "delete"}:
                 continue
             request_schemas = [
                 content.get("schema")

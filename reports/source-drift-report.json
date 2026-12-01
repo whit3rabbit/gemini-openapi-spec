@@ -31,11 +31,8 @@
       "POST /images/generations",
       "POST /videos"
     ],
-    "google_documented_operation_count": 9,
-    "missing_from_upstream": [
-      "GET /videos/{video_id}",
-      "POST /videos"
-    ],
+    "google_documented_operation_count": 7,
+    "missing_from_upstream": [],
     "upstream_only_classification_counts": {
       "documented_family_subset_gap": 10,
       "legacy_openai_generation_surface": 2,
@@ -218,11 +215,11 @@
     "upstream_operation_count": 148
   },
   "docs_vs_discovery": {
-    "discovery_exact_operation_count": 25,
-    "discovery_revision": "20261010",
+    "discovery_exact_operation_count": 23,
+    "discovery_revision": "20261130",
     "discovery_version": "v1beta3",
-    "discovery_version_normalized_operation_count": 25,
-    "doc_operation_count": 72,
+    "discovery_version_normalized_operation_count": 23,
+    "doc_operation_count": 75,
     "extra_in_discovery_after_version_normalization": [
       "DELETE /v1beta/corpora/{corpus}/permissions/{permission}",
       "DELETE /v1beta/tunedModels/{tunedModel}",
@@ -238,10 +235,8 @@
       "PATCH /v1beta/tunedModels/{tunedModel}/permissions/{permission}",
       "POST /v1beta/corpora/{corpus}/permissions",
       "POST /v1beta/models/{model}:batchEmbedText",
-      "POST /v1beta/models/{model}:countMessageTokens",
       "POST /v1beta/models/{model}:countTextTokens",
       "POST /v1beta/models/{model}:embedText",
-      "POST /v1beta/models/{model}:generateMessage",
       "POST /v1beta/models/{model}:generateText",
       "POST /v1beta/tunedModels",
       "POST /v1beta/tunedModels/{tunedModel}/permissions",
@@ -259,6 +254,7 @@
       "DELETE /v1beta/files/{file}",
       "DELETE /v1beta/interactions/{id}",
       "DELETE /v1beta/triggers/{id}",
+      "DELETE /v1beta/voices/{voicesId}",
       "DELETE /v1beta/webhooks/{id}",
       "GET /v1beta/agents",
       "GET /v1beta/agents/{id}",
@@ -269,7 +265,6 @@
       "GET /v1beta/credentials",
       "GET /v1beta/credentials/{id}",
       "GET /v1beta/environments",
-      "GET /v1beta/environments/{environment}/files",
       "GET /v1beta/environments/{environment}/files/{path}",
       "GET /v1beta/environments/{id}",
       "GET /v1beta/fileSearchStores",
@@ -284,6 +279,8 @@
       "GET /v1beta/triggers",
       "GET /v1beta/triggers/{id}",
       "GET /v1beta/triggers/{trigger_id}/executions",
+      "GET /v1beta/voices",
+      "GET /v1beta/voices/{voicesId}",
       "GET /v1beta/webhooks",
       "GET /v1beta/webhooks/{id}",
       "PATCH /v1beta/batches/{batch}:updateEmbedContentBatch",
@@ -297,6 +294,7 @@
       "POST /v1beta/batches/{batch}:cancel",
       "POST /v1beta/cachedContents",
       "POST /v1beta/credentials",
+      "POST /v1beta/decisions",
       "POST /v1beta/environments",
       "POST /v1beta/fileSearchStores",
       "POST /v1beta/fileSearchStores/{fileSearchStore}:importFile",
@@ -311,14 +309,14 @@
       "POST /v1beta/models/{model}:countTokens",
       "POST /v1beta/models/{model}:embedContent",
       "POST /v1beta/models/{model}:generateContent",
-      "POST /v1beta/models/{model}:predict",
-      "POST /v1beta/models/{model}:predictLongRunning",
       "POST /v1beta/models/{model}:streamGenerateContent",
       "POST /v1beta/triggers",
       "POST /v1beta/triggers/{trigger_id}/executions",
+      "POST /v1beta/voices",
       "POST /v1beta/webhooks",
       "POST /v1beta/webhooks/{id}:ping",
-      "POST /v1beta/webhooks/{id}:rotateSigningSecret"
+      "POST /v1beta/webhooks/{id}:rotateSigningSecret",
+      "PUT /upload/v1beta/environments/{environment}/files/{path}"
     ]
   },
   "guides_vs_native": {
@@ -339,6 +337,7 @@
       "tokens.py"
     ],
     "docs_paths_missing_from_sdk_high_confidence": [
+      "/upload/v1beta/environments/{environment}/files/{path}",
       "/v1beta/agents",
       "/v1beta/agents/{id}",
       "/v1beta/auth_tokens",
@@ -346,8 +345,8 @@
       "/v1beta/batches/{batch}:updateGenerateContentBatch",
       "/v1beta/credentials",
       "/v1beta/credentials/{id}",
+      "/v1beta/decisions",
       "/v1beta/environments",
-      "/v1beta/environments/{environment}/files",
       "/v1beta/environments/{environment}/files/{path}",
       "/v1beta/environments/{id}",
       "/v1beta/fileSearchStores/{fileSearchStore}/documents",
@@ -359,28 +358,20 @@
       "/v1beta/interactions/{id}",
       "/v1beta/interactions/{id}/cancel",
       "/v1beta/models/{model}:embedContent",
-      "/v1beta/models/{model}:predict",
       "/v1beta/triggers",
       "/v1beta/triggers/{id}",
       "/v1beta/triggers/{trigger_id}/executions",
+      "/v1beta/voices",
+      "/v1beta/voices/{voicesId}",
       "/v1beta/webhooks",
       "/v1beta/webhooks/{id}",
       "/v1beta/webhooks/{id}:ping",
       "/v1beta/webhooks/{id}:rotateSigningSecret"
     ],
-    "documented_guide_only_aliases": [
-      {
-        "docs_sources": [
-          "https://ai.google.dev/gemini-api/docs/files"
-        ],
-        "guide_evidence": "/upload/v1beta/files",
-        "path": "/upload/v1beta/files",
-        "reason": "This upload alias is documented in the official Gemini Files guide, but it does not appear as a standalone operation in the all-methods index."
-      }
-    ],
+    "documented_guide_only_aliases": [],
     "high_confidence_path_count": 23,
     "intentional_docs_first_exclusions": [],
-    "medium_confidence_path_count": 2,
+    "medium_confidence_path_count": 3,
     "mixed_surface_modules": [
       "batches.py",
       "caches.py",
@@ -394,21 +385,28 @@
       "files.py"
     ],
     "paths_missing_from_docs": [
-      "/upload/v1beta/files",
       "/v1beta/fileSearchStores/{fileSearchStore}/media/{media}",
-      "/v1beta/files/{file}:download"
+      "/v1beta/files/{file}:download",
+      "/v1beta/upload/{api_version}/files",
+      "/v1beta/upload/{{api_version}}/files"
     ],
     "paths_missing_from_docs_unclassified": [
       "/v1beta/fileSearchStores/{fileSearchStore}/media/{media}",
-      "/v1beta/files/{file}:download"
+      "/v1beta/files/{file}:download",
+      "/v1beta/upload/{api_version}/files",
+      "/v1beta/upload/{{api_version}}/files"
     ],
     "paths_missing_from_native_spec": [
       "/v1beta/fileSearchStores/{fileSearchStore}/media/{media}",
-      "/v1beta/files/{file}:download"
+      "/v1beta/files/{file}:download",
+      "/v1beta/upload/{api_version}/files",
+      "/v1beta/upload/{{api_version}}/files"
     ],
     "paths_missing_from_native_spec_unclassified": [
       "/v1beta/fileSearchStores/{fileSearchStore}/media/{media}",
-      "/v1beta/files/{file}:download"
+      "/v1beta/files/{file}:download",
+      "/v1beta/upload/{api_version}/files",
+      "/v1beta/upload/{{api_version}}/files"
     ],
     "skipped_fragments": [
       {

@@ -7,10 +7,10 @@ import re
 import subprocess
 import urllib.request
 from dataclasses import dataclass
-from html import unescape
-from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
+
+from doc_operation_identities import KNOWN_DOC_OPERATION_IDENTITIES
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_DIR = ROOT / "sources"
@@ -21,15 +21,21 @@ OPENAPI_DIR = ROOT / "openapi"
 OPENAI_DIR = SOURCES_DIR / "openai"
 
 DISCOVERY_URL = "https://generativelanguage.googleapis.com/$discovery/OPENAPI3_0"
-ALL_METHODS_URL = "https://ai.google.dev/api/all-methods"
-FILES_GUIDE_URL = "https://ai.google.dev/gemini-api/docs/files"
-BATCH_GUIDE_URL = "https://ai.google.dev/gemini-api/docs/batch-api"
-MODELS_REF_URL = "https://ai.google.dev/api/models"
-TOKENS_REF_URL = "https://ai.google.dev/api/tokens"
-GENERATE_CONTENT_REF_URL = "https://ai.google.dev/api/generate-content"
-FILE_SEARCH_STORES_REF_URL = "https://ai.google.dev/api/file-search/file-search-stores"
-FILE_SEARCH_DOCUMENTS_REF_URL = "https://ai.google.dev/api/file-search/documents"
-OPENAI_COMPAT_URL = "https://ai.google.dev/gemini-api/docs/openai"
+# The Gemini API docs moved from ai.google.dev to aistudio.google.com in
+# November 2026. Pages are fetched as Markdoc (see `fetch_text`).
+DOCS_BASE_URL = "https://aistudio.google.com"
+ALL_METHODS_URL = f"{DOCS_BASE_URL}/api-reference/all-methods"
+FILES_GUIDE_URL = f"{DOCS_BASE_URL}/docs/files"
+BATCH_GUIDE_URL = f"{DOCS_BASE_URL}/docs/batch-api"
+MODELS_REF_URL = f"{DOCS_BASE_URL}/api-reference/models"
+TOKENS_REF_URL = f"{DOCS_BASE_URL}/api-reference/tokens"
+GENERATE_CONTENT_REF_URL = f"{DOCS_BASE_URL}/api-reference/generate-content"
+STREAM_GENERATE_CONTENT_REF_URL = (
+    f"{DOCS_BASE_URL}/api-reference/generate-content/stream-generate-content"
+)
+FILE_SEARCH_STORES_REF_URL = f"{DOCS_BASE_URL}/api-reference/file-search/file-search-stores"
+FILE_SEARCH_DOCUMENTS_REF_URL = f"{DOCS_BASE_URL}/api-reference/file-search/documents"
+OPENAI_COMPAT_URL = f"{DOCS_BASE_URL}/docs/openai"
 OPENAI_UPSTREAM_SPEC_URL = (
     "https://raw.githubusercontent.com/openai/openai-openapi/manual_spec/openapi.yaml"
 )
@@ -57,24 +63,23 @@ class DocOperation:
         }
 
 
-class _TextExtractor(HTMLParser):
-    def __init__(self) -> None:
-        super().__init__()
-        self.parts: list[str] = []
-
-    def handle_data(self, data: str) -> None:
-        data = data.strip()
-        if data:
-            self.parts.append(unescape(data))
-
-
 def ensure_dirs() -> None:
     for path in (DOCS_DIR, DISCOVERY_DIR, REPORTS_DIR, OPENAPI_DIR, OPENAI_DIR):
         path.mkdir(parents=True, exist_ok=True)
 
 
-def fetch_text(url: str) -> str:
-    with urllib.request.urlopen(url) as response:
+def fetch_text(url: str, accept: str = "text/markdown") -> str:
+    """Fetch a page as text.
+
+    The docs site content-negotiates: browsers get a JavaScript app, while
+    `Accept: text/markdown` returns the page source as Markdoc, which is what
+    the docs parsers expect.
+    """
+    request = urllib.request.Request(
+        url,
+        headers={"Accept": accept, "User-Agent": "gemini-openapi-spec-sync"},
+    )
+    with urllib.request.urlopen(request) as response:
         return response.read().decode("utf-8", "replace")
 
 
@@ -187,58 +192,118 @@ def normalize_google_path(path: str) -> tuple[str, list[dict[str, str]]]:
     return normalized, parameters
 
 
-def parse_all_methods_html(html: str) -> list[DocOperation]:
-    parser = _TextExtractor()
-    parser.feed(html)
-    lines = parser.parts
+_METHOD_PATH_RE = re.compile(
+    r"`(?P<method>GET|POST|PUT|PATCH|DELETE)`.*?`(?:https://generativelanguage\.googleapis\.com)?(?P<path>/[^`\s]+)`"
+)
+_TABLE_LINK_RE = re.compile(r"^\s*\*\s+\[(?P<title>[^\]]+)\]\((?P<href>[^)\s]+)\)\s*$")
+_MARKDOC_TAG_RE = re.compile(r"\{%.*?%\}")
+_MARKDOWN_LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+_LAST_UPDATED_RE = re.compile(r"Last updated \d{4}-\d{2}-\d{2} UTC\.")
+
+
+def _strip_markdown_inline(text: str) -> str:
+    """Reduce a Markdoc/markdown fragment to its plain text."""
+    text = _MARKDOC_TAG_RE.sub("", text)
+    text = _MARKDOWN_LINK_RE.sub(r"\1", text)
+    text = text.replace("`", "").replace("**", "")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def path_shape(path: str) -> str:
+    """Replace every `{...}` path parameter with `{}` so naming does not matter."""
+    return re.sub(r"\{[^}]*\}", "{}", path)
+
+
+def _derive_resource(path: str) -> str:
+    segments = [segment for segment in path.split("/") if segment]
+    if segments and segments[0] in {"upload", "download"}:
+        segments = segments[1:]
+    version = segments[0] if segments else "v1beta"
+    collection = segments[1].split(":", 1)[0] if len(segments) > 1 else "root"
+    return f"{version}.{collection}"
+
+
+def _derive_method_name(href: str, title: str) -> str:
+    slug = href.rstrip("/").rsplit("/", 1)[-1].split("#", 1)[0]
+    words = re.findall(r"[A-Za-z0-9]+", slug) or re.findall(r"[A-Za-z0-9]+", title)
+    return "".join(word[:1].upper() + word[1:] for word in words)
+
+
+def parse_all_methods_markdown(markdown: str) -> list[DocOperation]:
+    """Parse the Markdoc all-methods page served by aistudio.google.com.
+
+    Each method is a table row: a `* [Title](/api-reference/...)` line, then a
+    line carrying the HTTP method and path in backticks, then a description
+    that runs until the `---` row separator or the end of the table.
+    """
+    lines = markdown.splitlines()
     operations: list[DocOperation] = []
-    resource: str | None = None
+    seen: set[tuple[str, str]] = set()
     index = 0
 
     while index < len(lines):
-        line = lines[index]
-        if line == "REST Resource:" and index + 1 < len(lines):
-            resource = lines[index + 1]
-            index += 2
-            if index < len(lines) and lines[index] == "Methods":
-                index += 1
+        link = _TABLE_LINK_RE.match(lines[index])
+        if not link:
+            index += 1
+            continue
+        probe = index + 1
+        while probe < len(lines) and not lines[probe].strip():
+            probe += 1
+        match = _METHOD_PATH_RE.search(lines[probe]) if probe < len(lines) else None
+        if not match:
+            index += 1
             continue
 
-        match = re.match(r"^(GET|POST|PATCH|DELETE)\s+(/\S+)$", line)
-        if resource and index >= 1 and match:
-            name = lines[index - 1]
-            raw_path = match.group(2)
-            normalized_path, parameters = normalize_google_path(raw_path)
-            description = lines[index + 1] if index + 1 < len(lines) else ""
-            operations.append(
-                DocOperation(
-                    resource=resource,
-                    name=name,
-                    method=match.group(1),
-                    raw_path=raw_path,
-                    normalized_path=normalized_path,
-                    description=description,
-                    path_parameters=parameters,
-                )
+        description_lines: list[str] = []
+        cursor = probe + 1
+        while cursor < len(lines):
+            stripped = lines[cursor].strip()
+            if stripped == "---" or stripped.startswith("{% /table") or _TABLE_LINK_RE.match(
+                lines[cursor]
+            ):
+                break
+            description_lines.append(stripped)
+            cursor += 1
+        index = cursor
+
+        method = match.group("method")
+        documented_path = match.group("path")
+        key = (method, path_shape(documented_path))
+        if key in seen:
+            # The page lists some methods under more than one heading.
+            continue
+        seen.add(key)
+
+        identity = KNOWN_DOC_OPERATION_IDENTITIES.get(key)
+        if identity:
+            resource, name, raw_path = identity
+        else:
+            resource = _derive_resource(documented_path)
+            name = _derive_method_name(link.group("href"), link.group("title"))
+            raw_path = documented_path
+        normalized_path, parameters = normalize_google_path(raw_path)
+        operations.append(
+            DocOperation(
+                resource=resource,
+                name=name,
+                method=method,
+                raw_path=raw_path,
+                normalized_path=normalized_path,
+                description=_strip_markdown_inline(" ".join(description_lines)),
+                path_parameters=parameters,
             )
-            index += 2
-            continue
-
-        index += 1
+        )
 
     return operations
 
 
-def extract_text_lines(html: str) -> list[str]:
-    parser = _TextExtractor()
-    parser.feed(html)
-    return parser.parts
+def _find_last_updated(markdown: str) -> str | None:
+    match = _LAST_UPDATED_RE.search(markdown)
+    return match.group(0) if match else None
 
 
-def parse_files_guide_html(html: str) -> dict[str, Any]:
-    lines = extract_text_lines(html)
-
-    upload_match = re.search(r"(?P<path>/upload/v1beta/files)\b", html)
+def parse_files_guide_markdown(markdown: str) -> dict[str, Any]:
+    upload_match = re.search(r"(?P<path>/upload/v1beta/files)\b", markdown)
     upload_aliases: list[dict[str, str]] = []
     if upload_match:
         upload_aliases.append(
@@ -249,7 +314,11 @@ def parse_files_guide_html(html: str) -> dict[str, Any]:
         )
 
     download_evidence = next(
-        (line for line in lines if "can't download the files" in line),
+        (
+            line.strip()
+            for line in markdown.splitlines()
+            if "can't download the files" in line
+        ),
         None,
     )
 
@@ -263,23 +332,15 @@ def parse_files_guide_html(html: str) -> dict[str, Any]:
     }
 
 
-def parse_batch_guide_html(html: str) -> dict[str, Any]:
-    lines = extract_text_lines(html)
+def parse_batch_guide_markdown(markdown: str) -> dict[str, Any]:
     documented_operations: list[dict[str, Any]] = []
 
-    download_evidence = None
-    for index in range(len(lines) - 4):
-        if (
-            lines[index] == "https://generativelanguage.googleapis.com/download/v1beta/"
-            and lines[index + 1] == "$responses_file_name"
-            and lines[index + 2] == ":download?alt"
-            and lines[index + 3] == "="
-            and lines[index + 4] == "media"
-        ):
-            download_evidence = "/download/v1beta/$responses_file_name:download?alt=media"
-            break
-
-    if download_evidence:
+    download_match = re.search(
+        r"https://generativelanguage\.googleapis\.com"
+        r"(?P<evidence>/download/v1beta/\$responses_file_name:download\?alt=media)",
+        markdown,
+    )
+    if download_match:
         documented_operations.append(
             {
                 "method": "GET",
@@ -292,7 +353,7 @@ def parse_batch_guide_html(html: str) -> dict[str, Any]:
                     }
                 ],
                 "response_content_type": "application/octet-stream",
-                "evidence": download_evidence,
+                "evidence": download_match.group("evidence"),
                 "notes": (
                     "Batch results download for generated response files. The guide uses "
                     "`$responses_file_name`, whose value is a file resource name."
@@ -300,15 +361,10 @@ def parse_batch_guide_html(html: str) -> dict[str, Any]:
             }
         )
 
-    delete_alias_evidence = None
-    for index in range(len(lines) - 2):
-        if (
-            lines[index] == "https://generativelanguage.googleapis.com/v1beta/"
-            and lines[index + 1] == "$BATCH_NAME"
-            and lines[index + 2] == ":delete"
-        ):
-            delete_alias_evidence = "/v1beta/$BATCH_NAME:delete"
-            break
+    delete_alias_match = re.search(
+        r"https://generativelanguage\.googleapis\.com(?P<evidence>/v1beta/\$BATCH_NAME:delete)",
+        markdown,
+    )
 
     return {
         "source": BATCH_GUIDE_URL,
@@ -317,64 +373,75 @@ def parse_batch_guide_html(html: str) -> dict[str, Any]:
             [
                 {
                     "kind": "batch_delete_alias",
-                    "evidence": delete_alias_evidence,
+                    "evidence": delete_alias_match.group("evidence"),
                     "notes": (
                         "The Batch guide shows a `:delete` REST example, while the API "
                         "reference lists `DELETE /v1beta/batches/{batch}`."
                     ),
                 }
             ]
-            if delete_alias_evidence
+            if delete_alias_match
             else []
         ),
     }
 
 
-def parse_models_reference_html(html: str) -> dict[str, Any]:
-    lines = extract_text_lines(html)
-    last_updated = next(
-        (line for line in lines if line.startswith("Last updated ")),
-        None,
-    )
+def parse_models_reference_markdown(markdown: str) -> dict[str, Any]:
     return {
         "source": MODELS_REF_URL,
-        "last_updated": last_updated,
+        "last_updated": _find_last_updated(markdown),
     }
 
 
-def parse_tokens_reference_html(html: str) -> dict[str, Any]:
-    lines = extract_text_lines(html)
-    last_updated = next(
-        (line for line in lines if line.startswith("Last updated ")),
-        None,
-    )
+def parse_tokens_reference_markdown(markdown: str) -> dict[str, Any]:
     return {
         "source": TOKENS_REF_URL,
-        "last_updated": last_updated,
+        "last_updated": _find_last_updated(markdown),
     }
 
 
-def parse_generate_content_reference_html(html: str) -> dict[str, Any]:
-    lines = extract_text_lines(html)
-    last_updated = next(
-        (line for line in lines if line.startswith("Last updated ")),
-        None,
-    )
+def _markdown_section(markdown: str, heading: str) -> str:
+    """Return the text under a `## heading` up to the next `## ` heading."""
+    match = re.search(rf"^## {re.escape(heading)}\b.*$", markdown, flags=re.MULTILINE)
+    if not match:
+        return ""
+    rest = markdown[match.end():]
+    next_heading = re.search(r"^## ", rest, flags=re.MULTILINE)
+    return rest[: next_heading.start()] if next_heading else rest
+
+
+def parse_generate_content_reference_markdown(
+    index_markdown: str, stream_markdown: str
+) -> dict[str, Any]:
+    """Collect streaming evidence from the Generate Content reference pages.
+
+    The method details for `streamGenerateContent` live on their own page:
+    its intro says it generates a streamed response, its Response section
+    lists the `GenerateContentResponse` fields, and its REST examples call
+    `streamGenerateContent?alt=sse`.
+    """
     stream_response_evidence = None
-    stream_response_html_marker = "response body contains a stream of"
-    stream_response_html_index = html.find(stream_response_html_marker)
-    if stream_response_html_index != -1 and "GenerateContentResponse" in html[
-        stream_response_html_index : stream_response_html_index + 400
-    ]:
-        stream_response_evidence = "response body contains a stream of GenerateContentResponse instances"
+    intro = _strip_markdown_inline(stream_markdown.split("## Parameters", 1)[0])
+    response_section = _markdown_section(stream_markdown, "Response")
+    if (
+        "Generates a streamed response" in intro
+        and "**candidates**" in response_section
+        and "**promptFeedback**" in response_section
+    ):
+        stream_response_evidence = (
+            "streamGenerateContent generates a streamed response whose items carry "
+            "GenerateContentResponse fields (candidates, promptFeedback)"
+        )
     alt_sse_evidence = (
         "alt=sse"
-        if "streamGenerateContent?alt=sse" in html
+        if "streamGenerateContent?alt=sse" in stream_markdown
+        or "streamGenerateContent?alt=sse" in index_markdown
         else None
     )
     return {
         "source": GENERATE_CONTENT_REF_URL,
-        "last_updated": last_updated,
+        "stream_source": STREAM_GENERATE_CONTENT_REF_URL,
+        "last_updated": _find_last_updated(index_markdown),
         "stream_generate_content": {
             "event_stream_response_evidence": stream_response_evidence,
             "alt_sse_evidence": alt_sse_evidence,
@@ -382,15 +449,20 @@ def parse_generate_content_reference_html(html: str) -> dict[str, Any]:
     }
 
 
-def parse_file_search_stores_reference_html(html: str) -> dict[str, Any]:
+def parse_file_search_stores_reference_markdown(markdown: str) -> dict[str, Any]:
     upload_aliases: list[dict[str, str]] = []
-    if "/api/rest/v1beta/media/uploadToFileSearchStore" in html:
+    match = re.search(
+        r"/upload/v1beta/fileSearchStores/\{[^}]+\}:uploadToFileSearchStore"
+        r"|/api/rest/v1beta/media/uploadToFileSearchStore",
+        markdown,
+    )
+    if match:
         upload_aliases.append(
             {
                 "raw_path": "/upload/v1beta/{fileSearchStoreName=fileSearchStores/*}:uploadToFileSearchStore",
                 "normalized_path": "/upload/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore",
                 "method": "POST",
-                "evidence": "/api/rest/v1beta/media/uploadToFileSearchStore",
+                "evidence": match.group(0),
             }
         )
 
@@ -400,20 +472,12 @@ def parse_file_search_stores_reference_html(html: str) -> dict[str, Any]:
     }
 
 
-def parse_file_search_documents_reference_html(html: str) -> dict[str, Any]:
-    lines = extract_text_lines(html)
-    last_updated = next(
-        (line for line in lines if line.startswith("Last updated ")),
-        None,
-    )
-
+def parse_file_search_documents_reference_markdown(markdown: str) -> dict[str, Any]:
     return {
         "source": FILE_SEARCH_DOCUMENTS_REF_URL,
         "documented_aliases": [],
-        "last_updated": last_updated,
+        "last_updated": _find_last_updated(markdown),
     }
-
-
 
 
 def load_doc_operations() -> list[DocOperation]:

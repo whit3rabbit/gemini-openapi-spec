@@ -15,8 +15,8 @@ Both are OpenAPI 3.1 JSON files. Download them directly or point your tooling at
 
 Google's API surface is spread across four source categories that do not fully agree:
 
-1. **All-methods index** -- the current `v1beta` surface at [ai.google.dev/api/all-methods](https://ai.google.dev/api/all-methods) (38 operations)
-2. **Guide/reference pages** -- official guides (Files, Batch, File Search Stores) that document routes not listed in the all-methods index (3 operations)
+1. **All-methods index** -- the current `v1beta` surface at [aistudio.google.com/api-reference/all-methods](https://aistudio.google.com/api-reference/all-methods) (75 operations), fetched as Markdoc with `Accept: text/markdown`
+2. **Guide/reference pages** -- official guides (Files, Batch, File Search Stores) that document routes not listed in the all-methods index
 3. **Discovery export** -- machine-readable but reports an older `v1beta3` surface (used for cross-referencing)
 4. **Python SDK** -- the [`google-genai`](https://github.com/googleapis/python-genai) package (used for drift analysis)
 
@@ -109,7 +109,8 @@ pytest
 ```
 openapi/                              # generated specs (committed, diffed in CI)
 scripts/
-  _gemini_common.py                   # shared utilities, constants, HTML parsers, loaders
+  _gemini_common.py                   # shared utilities, constants, docs parsers, loaders
+  doc_operation_identities.py         # stable resource/method identities for all-methods entries
   native_schema_registry.py           # schema definitions for the native spec
   refresh_sources.py                  # fetch and cache upstream sources
   build_openapi.py                    # assemble native spec
@@ -124,7 +125,7 @@ scripts/
   update-all.sh                       # orchestration script
 sources/
   discovery/                          # raw Google Discovery export
-  docs/                               # cached HTML snapshots + JSON extracts
+  docs/                               # cached Markdoc snapshots + JSON extracts
   openai/                             # upstream OpenAI spec snapshot
 reports/                              # generated validation, drift, lint outputs
 reference/python-genai/               # SDK submodule (googleapis/python-genai)

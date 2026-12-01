@@ -1,49 +1,60 @@
-"""Tests for HTML parsing functions in _gemini_common."""
+"""Tests for the Markdoc docs parsers in _gemini_common."""
 
 from _gemini_common import (
     DocOperation,
-    extract_text_lines,
-    parse_all_methods_html,
-    parse_files_guide_html,
-    parse_batch_guide_html,
+    parse_all_methods_markdown,
+    parse_batch_guide_markdown,
+    parse_file_search_stores_reference_markdown,
+    parse_files_guide_markdown,
+    parse_generate_content_reference_markdown,
+    path_shape,
     slugify_resource,
     build_operation_id,
     canonical_operation_key,
 )
 
 
-class TestTextExtractor:
-    def test_strips_tags(self):
-        lines = extract_text_lines("<p>Hello <b>world</b></p>")
-        assert "Hello" in lines
-        assert "world" in lines
-
-    def test_unescapes_entities(self):
-        lines = extract_text_lines("<p>foo &amp; bar</p>")
-        assert "foo & bar" in lines
-
-    def test_empty_html(self):
-        assert extract_text_lines("") == []
-
-    def test_whitespace_only_skipped(self):
-        lines = extract_text_lines("<p>   </p><p>data</p>")
-        assert lines == ["data"]
-
-
-class TestParseAllMethodsHtml:
-    """Minimal HTML fixture that mimics the all-methods page structure."""
-
-    FIXTURE = (
-        "<p>REST Resource:</p>"
-        "<p>v1beta.models</p>"
-        "<p>Methods</p>"
-        "<p>generateContent</p>"
-        "<p>POST /v1beta/{model=models/*}:generateContent</p>"
-        "<p>Generates a model response.</p>"
+def _row(title: str, href: str, method: str, path: str, description: str) -> str:
+    css = {"GET": "http-get", "POST": "http-post", "PUT": "http-put"}.get(method, "http-x")
+    return (
+        f"  * [{title}]({href})\n"
+        f'  *     {{% mark class="{css}" %}}{{% icon name="north_east" /%}}`{method}`'
+        f"{{% /mark %}} `{path}`\n"
+        "\n"
+        f"    {description}\n"
+        "\n"
+        "\n"
+        "  ---\n"
+        "\n"
     )
 
-    def test_parses_single_operation(self):
-        ops = parse_all_methods_html(self.FIXTURE)
+
+def _table(*rows: str) -> str:
+    return (
+        "## Section  {% id=\"section\" %}\n\n{% table %}\n  * Method\n  * HTTP request\n\n  ---\n\n"
+        + "".join(rows)
+        + "{% /table %}\n"
+    )
+
+
+class TestPathShape:
+    def test_ignores_parameter_names(self):
+        assert path_shape("/v1beta/batches/{generateContentBatch}:cancel") == "/v1beta/batches/{}:cancel"
+        assert path_shape("/v1beta/batches/{batch}:cancel") == "/v1beta/batches/{}:cancel"
+
+
+class TestParseAllMethodsMarkdown:
+    def test_known_operation_keeps_canonical_identity(self):
+        md = _table(
+            _row(
+                "Generating content",
+                "/api-reference/generate-content/generate-content",
+                "POST",
+                "/v1beta/models/{model}:generateContent",
+                "Generates a model response given an input\n    [`GenerateContentRequest`](/x#y).",
+            )
+        )
+        ops = parse_all_methods_markdown(md)
         assert len(ops) == 1
         op = ops[0]
         assert op.resource == "v1beta.models"
@@ -51,81 +62,124 @@ class TestParseAllMethodsHtml:
         assert op.method == "POST"
         assert op.raw_path == "/v1beta/{model=models/*}:generateContent"
         assert op.normalized_path == "/v1beta/models/{model}:generateContent"
-        assert op.description == "Generates a model response."
+        assert op.description == "Generates a model response given an input GenerateContentRequest."
 
-    def test_multiple_operations(self):
-        html = (
-            "<p>REST Resource:</p>"
-            "<p>v1beta.models</p>"
-            "<p>Methods</p>"
-            "<p>list</p>"
-            "<p>GET /v1beta/models</p>"
-            "<p>Lists available models.</p>"
-            "<p>get</p>"
-            "<p>GET /v1beta/{name=models/*}</p>"
-            "<p>Gets a model.</p>"
+    def test_known_operation_with_renamed_parameter(self):
+        md = _table(
+            _row(
+                "Cancelling a batch",
+                "/api-reference/batch-api/cancel",
+                "POST",
+                "/v1beta/batches/{generateContentBatch}:cancel",
+                "Starts asynchronous cancellation.",
+            )
         )
-        ops = parse_all_methods_html(html)
-        assert len(ops) == 2
-        assert ops[0].name == "list"
-        assert ops[1].name == "get"
+        (op,) = parse_all_methods_markdown(md)
+        assert (op.resource, op.name) == ("v1beta.batches", "cancel")
+        assert op.normalized_path == "/v1beta/batches/{batch}:cancel"
 
-    def test_multiple_resources(self):
-        html = (
-            "<p>REST Resource:</p>"
-            "<p>v1beta.models</p>"
-            "<p>Methods</p>"
-            "<p>list</p>"
-            "<p>GET /v1beta/models</p>"
-            "<p>Lists models.</p>"
-            "<p>REST Resource:</p>"
-            "<p>v1beta.files</p>"
-            "<p>Methods</p>"
-            "<p>delete</p>"
-            "<p>DELETE /v1beta/{name=files/*}</p>"
-            "<p>Deletes a file.</p>"
+    def test_new_operation_derives_identity(self):
+        md = _table(
+            _row("Creating a voice", "/api-reference/voices/create-voice", "POST", "/v1beta/voices", "Creates a voice."),
+            _row(
+                "Uploading an environment file",
+                "/api-reference/environments/start-environment-file-upload",
+                "PUT",
+                "/upload/v1beta/environments/{environment}/files/{path}",
+                "Starts an upload.",
+            ),
         )
-        ops = parse_all_methods_html(html)
-        assert len(ops) == 2
-        assert ops[0].resource == "v1beta.models"
-        assert ops[1].resource == "v1beta.files"
+        voice, upload = parse_all_methods_markdown(md)
+        assert (voice.resource, voice.name, voice.raw_path) == ("v1beta.voices", "CreateVoice", "/v1beta/voices")
+        assert (upload.resource, upload.name, upload.method) == (
+            "v1beta.environments",
+            "StartEnvironmentFileUpload",
+            "PUT",
+        )
+
+    def test_duplicate_listing_is_deduplicated(self):
+        row = _row(
+            "Async batch embedding",
+            "/api-reference/embeddings/async-batch-embed-content",
+            "POST",
+            "/v1beta/models/{model}:asyncBatchEmbedContent",
+            "Enqueues a batch.",
+        )
+        assert len(parse_all_methods_markdown(_table(row) + _table(row))) == 1
+
+    def test_no_table_rows(self):
+        assert parse_all_methods_markdown("# All methods\n\nNothing here.") == []
 
 
-class TestParseFilesGuideHtml:
+class TestParseFilesGuideMarkdown:
     def test_detects_upload_alias(self):
-        html = '<p>POST /upload/v1beta/files with metadata</p>'
-        result = parse_files_guide_html(html)
+        md = '  curl "https://generativelanguage.googleapis.com/upload/v1beta/files" \\\n'
+        result = parse_files_guide_markdown(md)
         assert len(result["documented_aliases"]) == 1
         assert result["documented_aliases"][0]["path"] == "/upload/v1beta/files"
 
     def test_no_upload_alias(self):
-        result = parse_files_guide_html("<p>No upload info here</p>")
+        result = parse_files_guide_markdown("No upload info here")
         assert result["documented_aliases"] == []
 
     def test_download_policy(self):
-        html = "<p>Note: you can't download the files using the API.</p>"
-        result = parse_files_guide_html(html)
+        result = parse_files_guide_markdown("Note: you can't download the files using the API.")
         assert result["download_policy"]["download_allowed"] is False
 
 
-class TestParseBatchGuideHtml:
+class TestParseBatchGuideMarkdown:
     def test_detects_download_route(self):
-        html = (
-            "<p>https://generativelanguage.googleapis.com/download/v1beta/</p>"
-            "<p>$responses_file_name</p>"
-            "<p>:download?alt</p>"
-            "<p>=</p>"
-            "<p>media</p>"
+        md = (
+            "  curl https://generativelanguage.googleapis.com/download/v1beta/"
+            "$responses_file_name:download?alt=media \\\n"
         )
-        result = parse_batch_guide_html(html)
+        result = parse_batch_guide_markdown(md)
         assert len(result["documented_operations"]) == 1
         op = result["documented_operations"][0]
         assert op["method"] == "GET"
-        assert "download" in op["normalized_path"]
+        assert op["normalized_path"] == "/download/v1beta/files/{file}:download"
 
     def test_no_download_route(self):
-        result = parse_batch_guide_html("<p>Some batch info</p>")
+        result = parse_batch_guide_markdown("Some batch info")
         assert result["documented_operations"] == []
+        assert result["questionable_examples"] == []
+
+    def test_delete_alias(self):
+        md = "curl https://generativelanguage.googleapis.com/v1beta/$BATCH_NAME:delete"
+        result = parse_batch_guide_markdown(md)
+        assert result["questionable_examples"][0]["kind"] == "batch_delete_alias"
+
+
+class TestParseGenerateContentReferenceMarkdown:
+    STREAM_PAGE = (
+        "# Streaming generated content\n\nGenerates a [streamed\nresponse](/docs/x)\nfrom the model.\n\n"
+        "## Parameters  {% id=\"parameters\" %}\n\n"
+        'curl "https://x/v1beta/models/m:streamGenerateContent?alt=sse&key=K"\n\n'
+        "## Response  {% id=\"response\" %}\n\n"
+        "  **candidates**: `array`\n\n  **promptFeedback**: `PromptFeedback`\n"
+    )
+
+    def test_stream_evidence(self):
+        result = parse_generate_content_reference_markdown("", self.STREAM_PAGE)
+        evidence = result["stream_generate_content"]
+        assert evidence["alt_sse_evidence"] == "alt=sse"
+        assert evidence["event_stream_response_evidence"]
+
+    def test_missing_stream_evidence(self):
+        result = parse_generate_content_reference_markdown("", "# Streaming\n")
+        evidence = result["stream_generate_content"]
+        assert evidence["alt_sse_evidence"] is None
+        assert evidence["event_stream_response_evidence"] is None
+
+
+class TestParseFileSearchStoresReferenceMarkdown:
+    def test_upload_alias(self):
+        md = "POST https://generativelanguage.googleapis.com/upload/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore"
+        result = parse_file_search_stores_reference_markdown(md)
+        assert result["documented_aliases"][0]["method"] == "POST"
+
+    def test_no_upload_alias(self):
+        assert parse_file_search_stores_reference_markdown("")["documented_aliases"] == []
 
 
 class TestHelperFunctions:

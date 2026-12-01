@@ -17,15 +17,12 @@
     "POST /videos",
     "GET /videos/{video_id}"
   ],
-  "google_documented_operation_count": 9,
+  "google_documented_operation_count": 7,
   "invalid_extension_schemas": [],
-  "missing_from_upstream": [
-    "GET /videos/{video_id}",
-    "POST /videos"
-  ],
+  "missing_from_upstream": [],
   "missing_required_operations": [],
   "missing_video_operation_bindings": [],
-  "required_operation_count": 9,
+  "required_operation_count": 7,
   "spec_operation_count": 9,
   "upstream_only_classification_counts": {
     "documented_family_subset_gap": 10,

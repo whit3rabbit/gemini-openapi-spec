@@ -985,6 +985,65 @@
         ],
         "type": "object"
       },
+      "CreateDecisionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "description": "Shared input: a string, a content part, or a list of parts.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/components/schemas/InteractionContent"
+              },
+              {
+                "items": {
+                  "$ref": "#/components/schemas/InteractionContent"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "model": {
+            "description": "Model used to evaluate the decisions.",
+            "type": "string"
+          },
+          "questions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DecisionQuestion"
+            },
+            "description": "Questions keyed by caller-defined unique IDs.",
+            "minProperties": 1,
+            "type": "object"
+          }
+        },
+        "required": [
+          "model",
+          "input",
+          "questions"
+        ],
+        "type": "object"
+      },
+      "CreateDecisionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DecisionAnswer"
+            },
+            "description": "Answers keyed by the question IDs from the request.",
+            "type": "object"
+          },
+          "prompt_feedback": {
+            "$ref": "#/components/schemas/DecisionPromptFeedback"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/InteractionUsage"
+          }
+        },
+        "type": "object"
+      },
       "CreateEnvironmentRequest": {
         "additionalProperties": false,
         "description": "Request for creating an environment.",
@@ -1154,6 +1213,23 @@
         ],
         "type": "object"
       },
+      "CreateVoiceRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "store": {
+            "description": "Optional. When true, Google stores the voice and returns `Voice.id`; when false (default), `Voice.key` is returned for client-side storage. Must be true for prompted voices.",
+            "type": "boolean"
+          },
+          "voice": {
+            "$ref": "#/components/schemas/Voice",
+            "description": "The voice to create. Output-only fields are ignored."
+          }
+        },
+        "required": [
+          "voice"
+        ],
+        "type": "object"
+      },
       "Credential": {
         "additionalProperties": false,
         "description": "Server-managed credential resource stored in Secret Manager. Fields are snake_case, matching the python-genai GAOS wire format. Secret values are input-only and never returned.",
@@ -1232,6 +1308,145 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "DecisionAnswer": {
+        "additionalProperties": false,
+        "description": "Calibrated answer, discriminated by `type`. `noul` answers carry `noul`; `choice` answers carry `choice` and `probabilities`; `score` answers carry `score`, `probabilities` and `legend`.",
+        "properties": {
+          "choice": {
+            "description": "Selected option ID.",
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "legend": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Rubric description per score level.",
+            "type": "object"
+          },
+          "noul": {
+            "description": "Probability that the answer is true.",
+            "type": "number"
+          },
+          "probabilities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Probability per option ID or score level.",
+            "type": "object"
+          },
+          "score": {
+            "description": "Selected rubric level.",
+            "type": "number"
+          },
+          "type": {
+            "enum": [
+              "noul",
+              "choice",
+              "score"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "confidence"
+        ],
+        "type": "object"
+      },
+      "DecisionCriteria": {
+        "additionalProperties": false,
+        "description": "Optional descriptions of the `true` and `false` outcomes.",
+        "properties": {
+          "false_description": {
+            "type": "string"
+          },
+          "true_description": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DecisionInstructions": {
+        "description": "Question instructions: a string, a content part, or a list of parts.",
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/components/schemas/InteractionContent"
+          },
+          {
+            "items": {
+              "$ref": "#/components/schemas/InteractionContent"
+            },
+            "type": "array"
+          }
+        ]
+      },
+      "DecisionPromptFeedback": {
+        "additionalProperties": false,
+        "description": "Feedback from input content filters.",
+        "properties": {
+          "block_reason": {
+            "enum": [
+              "safety",
+              "other",
+              "blocklist",
+              "prohibited_content"
+            ],
+            "type": "string"
+          },
+          "block_reason_message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DecisionQuestion": {
+        "additionalProperties": false,
+        "description": "A decision question, discriminated by `type`: `noul` (yes or no), `choice` (pick one option), or `score` (rubric level).",
+        "properties": {
+          "criteria": {
+            "description": "`noul`: optional true/false descriptions. `choice`: map of option ID to description (2-255 options). `score`: list of rubric level descriptions (2-255 levels).",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DecisionCriteria"
+              },
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "instructions": {
+            "$ref": "#/components/schemas/DecisionInstructions"
+          },
+          "type": {
+            "enum": [
+              "noul",
+              "choice",
+              "score"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "instructions"
+        ],
         "type": "object"
       },
       "Document": {
@@ -3408,6 +3623,22 @@
         },
         "type": "object"
       },
+      "ListVoicesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "next_page_token": {
+            "description": "Token for the next page, if any.",
+            "type": "string"
+          },
+          "voices": {
+            "items": {
+              "$ref": "#/components/schemas/Voice"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "ListWebhooksResponse": {
         "additionalProperties": false,
         "description": "Response for listing webhooks.",
@@ -3767,6 +3998,24 @@
         },
         "type": "object"
       },
+      "PromptedVoice": {
+        "additionalProperties": false,
+        "description": "Parameters for generating a voice from a natural-language prompt. Required when `type` is `prompted`.",
+        "properties": {
+          "base_voice": {
+            "description": "Optional. Name of a prebuilt voice (e.g. `Puck`) or ID of a created voice (e.g. `voice_abc123`) to edit or remix.",
+            "type": "string"
+          },
+          "input": {
+            "description": "Natural-language description of the voice to design.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
       "RagChunk": {
         "additionalProperties": false,
         "properties": {
@@ -3816,6 +4065,25 @@
             "type": "array"
           }
         },
+        "type": "object"
+      },
+      "ReplicatedVoice": {
+        "additionalProperties": false,
+        "description": "Input only. Parameters for replicating a voice from a reference recording. Required when `type` is `replicated`.",
+        "properties": {
+          "consent_audio": {
+            "$ref": "#/components/schemas/VoiceAudioData",
+            "description": "Speaker consent recording."
+          },
+          "source_audio": {
+            "$ref": "#/components/schemas/VoiceAudioData",
+            "description": "Reference audio of the voice to replicate."
+          }
+        },
+        "required": [
+          "source_audio",
+          "consent_audio"
+        ],
         "type": "object"
       },
       "Retrieval": {
@@ -4366,6 +4634,120 @@
         },
         "type": "object"
       },
+      "Voice": {
+        "additionalProperties": false,
+        "description": "A custom voice (replicated or prompted) or a prebuilt system voice returned when listing voices.",
+        "properties": {
+          "accent": {
+            "description": "Optional. Regional accent descriptor.",
+            "type": "string"
+          },
+          "context": {
+            "description": "Optional. Optimal usage context or domain.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Optional. Summary of vocal timbre, personality, and tone.",
+            "type": "string"
+          },
+          "display_name": {
+            "description": "Optional. Display name of a stored or prebuilt voice.",
+            "type": "string"
+          },
+          "expire_time": {
+            "description": "Output only. When the stored voice or voice key expires.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "gender": {
+            "description": "Optional. Perceived voice gender presentation.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Output only. Unique identifier of a stored voice.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "key": {
+            "description": "Output only. Client-managed voice key (prefix `voicekey_`), returned when creating a voice with `store` set to false.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "language_code": {
+            "description": "Optional. Primary BCP-47 language tag, e.g. `en-US`.",
+            "type": "string"
+          },
+          "model": {
+            "description": "Optional. Model used to design or replicate the voice.",
+            "type": "string"
+          },
+          "persona": {
+            "description": "Optional. Intended persona or character archetype.",
+            "type": "string"
+          },
+          "pitch": {
+            "description": "Optional. Voice pitch classification.",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "type": "string"
+          },
+          "prompted": {
+            "$ref": "#/components/schemas/PromptedVoice"
+          },
+          "region_code": {
+            "description": "Optional. ISO 3166-1 alpha-2 or UN M.49 region code.",
+            "type": "string"
+          },
+          "replicated": {
+            "$ref": "#/components/schemas/ReplicatedVoice"
+          },
+          "sample_audio": {
+            "$ref": "#/components/schemas/VoiceAudioData",
+            "description": "Output only. Sample audio generated for a prompted voice."
+          },
+          "type": {
+            "description": "Voice type. Must be `replicated` or `prompted` when creating a voice; `prebuilt` is only returned by list.",
+            "enum": [
+              "replicated",
+              "prompted",
+              "prebuilt"
+            ],
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/InteractionUsage",
+            "description": "Output only. Token usage for creating a prompted voice."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "VoiceAudioData": {
+        "additionalProperties": false,
+        "description": "Inline audio sample.",
+        "properties": {
+          "data": {
+            "description": "Base64-encoded audio bytes.",
+            "format": "byte",
+            "type": "string"
+          },
+          "mime_type": {
+            "description": "MIME type of the audio, e.g. `audio/wav`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mime_type",
+          "data"
+        ],
+        "type": "object"
+      },
       "Webhook": {
         "additionalProperties": false,
         "description": "A webhook resource delivering event notifications. Fields are snake_case, matching the python-genai GAOS wire format.",
@@ -4552,13 +4934,13 @@
   },
   "externalDocs": {
     "description": "Gemini API reference",
-    "url": "https://ai.google.dev/api"
+    "url": "https://aistudio.google.com/api-reference"
   },
   "info": {
     "description": "Generated working OpenAPI spec for the documented Gemini Developer API surface. Path and method coverage come primarily from the live `all-methods` docs, with guide-documented extras added from their dedicated reference pages.",
     "title": "Gemini Developer API",
     "version": "v1beta",
-    "x-upstream-discovery-revision": "20261010",
+    "x-upstream-discovery-revision": "20261130",
     "x-upstream-discovery-version": "v1beta3"
   },
   "openapi": "3.1.0",
@@ -4612,13 +4994,121 @@
         "tags": [
           "v1beta.files"
         ],
-        "x-gemini-doc-source": "https://ai.google.dev/gemini-api/docs/batch-api",
+        "x-gemini-doc-source": "https://aistudio.google.com/docs/batch-api",
         "x-google-original-path": "/download/v1beta/files/{file}:download"
+      }
+    },
+    "/upload/v1beta/environments/{environment}/files/{path}": {
+      "put": {
+        "description": "Starts a resumable upload session for a file in an environment workspace. Upload the file bytes to the URL returned in the `X-Goog-Upload-URL` response header, using the resumable upload protocol.",
+        "operationId": "v1beta_environments_StartEnvironmentFileUpload",
+        "parameters": [
+          {
+            "description": "ID within the `environments` collection. Pass just the resource ID, not the full resource name.",
+            "in": "path",
+            "name": "environment",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Destination path of the file within the environment workspace.",
+            "in": "path",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Resumable upload protocol selector.",
+            "in": "header",
+            "name": "X-Goog-Upload-Protocol",
+            "required": true,
+            "schema": {
+              "enum": [
+                "resumable"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Command that starts the resumable upload session.",
+            "in": "header",
+            "name": "X-Goog-Upload-Command",
+            "required": true,
+            "schema": {
+              "enum": [
+                "start"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Total number of file bytes that will be uploaded.",
+            "in": "header",
+            "name": "X-Goog-Upload-Header-Content-Length",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "MIME type of the file that will be uploaded.",
+            "in": "header",
+            "name": "X-Goog-Upload-Header-Content-Type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "If true, unpack the uploaded tar/tar.gz archive into `path`.",
+            "in": "query",
+            "name": "extract",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Whether to overwrite the destination file if it exists.",
+            "in": "query",
+            "name": "overwrite",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmptyObject"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "StartEnvironmentFileUpload",
+        "tags": [
+          "v1beta.environments"
+        ],
+        "x-google-original-path": "/upload/v1beta/environments/{environment}/files/{path}"
       }
     },
     "/upload/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore": {
       "post": {
-        "description": "POST /upload/v1beta/{fileSearchStoreName=fileSearchStores/*}:uploadToFileSearchStore",
+        "description": "Uploads data to a FileSearchStore, preprocesses and chunks before storing it in a FileSearchStore Document.",
         "operationId": "v1beta_files_uploadToFileSearchStore_mediaUpload",
         "parameters": [
           {
@@ -4669,13 +5159,13 @@
         "tags": [
           "v1beta.files"
         ],
-        "x-gemini-doc-source": "https://ai.google.dev/api/file-search/file-search-stores",
+        "x-gemini-doc-source": "https://aistudio.google.com/api-reference/file-search/file-search-stores",
         "x-google-original-path": "/upload/v1beta/{fileSearchStoreName=fileSearchStores/*}:uploadToFileSearchStore"
       }
     },
     "/upload/v1beta/files": {
       "post": {
-        "description": "POST /upload/v1beta/files",
+        "description": "Creates a File.",
         "operationId": "v1beta_files_upload_mediaUpload",
         "parameters": [],
         "requestBody": {
@@ -4716,7 +5206,7 @@
         "tags": [
           "v1beta.files"
         ],
-        "x-gemini-doc-source": "https://ai.google.dev/gemini-api/docs/files",
+        "x-gemini-doc-source": "https://aistudio.google.com/docs/files",
         "x-google-original-path": "/upload/v1beta/files"
       }
     },
@@ -5427,7 +5917,7 @@
     },
     "/v1beta/credentials": {
       "get": {
-        "description": "Lists credentials for a project.",
+        "description": "Lists credentials.",
         "operationId": "v1beta_interactions_ListCredentials",
         "parameters": [
           {
@@ -5473,7 +5963,7 @@
         "x-google-original-path": "/v1beta/credentials"
       },
       "post": {
-        "description": "Creates a credential.",
+        "description": "Creates a new credential.",
         "operationId": "v1beta_interactions_CreateCredential",
         "parameters": [],
         "requestBody": {
@@ -5549,7 +6039,7 @@
         "x-google-original-path": "/v1beta/credentials/{id}"
       },
       "get": {
-        "description": "Gets metadata of a single credential (no secret fields).",
+        "description": "Gets a credential by ID.",
         "operationId": "v1beta_interactions_GetCredential",
         "parameters": [
           {
@@ -5631,6 +6121,45 @@
           "v1beta.interactions"
         ],
         "x-google-original-path": "/v1beta/credentials/{id}"
+      }
+    },
+    "/v1beta/decisions": {
+      "post": {
+        "description": "Evaluates a batch of structured decision questions against a shared input.",
+        "operationId": "v1beta_decisions_CreateDecision",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateDecisionResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CreateDecision",
+        "tags": [
+          "v1beta.decisions"
+        ],
+        "x-google-original-path": "/v1beta/decisions"
       }
     },
     "/v1beta/environments": {
@@ -5716,72 +6245,6 @@
           "v1beta.environments"
         ],
         "x-google-original-path": "/v1beta/environments"
-      }
-    },
-    "/v1beta/environments/{environment}/files": {
-      "get": {
-        "description": "Retrieves a file or directory from a Code Execution environment snapshot. Google SDKs address a specific file by appending its relative path as a trailing path segment (`/v1beta/environments/{environment}/files/{path}`); the all-methods reference documents the collection URL only.",
-        "operationId": "v1beta_files_download",
-        "parameters": [
-          {
-            "description": "ID within the `environments` collection. Pass just the resource ID, not the full path. Original parameter name: `parent`. Original binding token: `{parent=environments/*}`",
-            "in": "path",
-            "name": "environment",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Maximum number of entries to return per page (for directory listing).",
-            "in": "query",
-            "name": "page_size",
-            "required": false,
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "description": "Pagination token for directory listing.",
-            "in": "query",
-            "name": "page_token",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "If true and the path is a directory, recursively lists all files.",
-            "in": "query",
-            "name": "recursive",
-            "required": false,
-            "schema": {
-              "type": "boolean"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetEnvironmentFilesResponse"
-                }
-              }
-            },
-            "description": "Successful response"
-          }
-        },
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "summary": "download",
-        "tags": [
-          "v1beta.files"
-        ],
-        "x-google-original-path": "/v1beta/{parent=environments/*}/files"
       }
     },
     "/v1beta/environments/{environment}/files/{path}": {
@@ -5937,7 +6400,7 @@
     },
     "/v1beta/fileSearchStores": {
       "get": {
-        "description": "Lists all",
+        "description": "Lists all FileSearchStores owned by the user.",
         "operationId": "v1beta_fileSearchStores_list",
         "parameters": [
           {
@@ -5981,7 +6444,7 @@
         "x-google-original-path": "/v1beta/fileSearchStores"
       },
       "post": {
-        "description": "Creates an empty",
+        "description": "Creates an empty FileSearchStore.",
         "operationId": "v1beta_fileSearchStores_create",
         "parameters": [],
         "requestBody": {
@@ -6020,7 +6483,7 @@
     },
     "/v1beta/fileSearchStores/{fileSearchStore}": {
       "delete": {
-        "description": "Deletes a",
+        "description": "Deletes a FileSearchStore.",
         "operationId": "v1beta_fileSearchStores_delete",
         "parameters": [
           {
@@ -6065,7 +6528,7 @@
         "x-google-original-path": "/v1beta/{name=fileSearchStores/*}"
       },
       "get": {
-        "description": "Gets information about a specific",
+        "description": "Gets information about a specific FileSearchStore.",
         "operationId": "v1beta_fileSearchStores_get",
         "parameters": [
           {
@@ -6104,7 +6567,7 @@
     },
     "/v1beta/fileSearchStores/{fileSearchStore}/documents": {
       "get": {
-        "description": "Lists all",
+        "description": "Lists all Documents in a Corpus.",
         "operationId": "v1beta_fileSearchStores_documents_list",
         "parameters": [
           {
@@ -6159,7 +6622,7 @@
     },
     "/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}": {
       "delete": {
-        "description": "Deletes a",
+        "description": "Deletes a Document.",
         "operationId": "v1beta_fileSearchStores_documents_delete",
         "parameters": [
           {
@@ -6213,7 +6676,7 @@
         "x-google-original-path": "/v1beta/{name=fileSearchStores/*/documents/*}"
       },
       "get": {
-        "description": "Gets information about a specific",
+        "description": "Gets information about a specific Document.",
         "operationId": "v1beta_fileSearchStores_documents_get",
         "parameters": [
           {
@@ -6357,7 +6820,7 @@
     },
     "/v1beta/fileSearchStores/{fileSearchStore}:importFile": {
       "post": {
-        "description": "Imports a",
+        "description": "Imports a File from File Service to a FileSearchStore.",
         "operationId": "v1beta_fileSearchStores_importFile",
         "parameters": [
           {
@@ -6406,7 +6869,7 @@
     },
     "/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore": {
       "post": {
-        "description": "POST /upload/v1beta/{fileSearchStoreName=fileSearchStores/*}:uploadToFileSearchStore",
+        "description": "Uploads data to a FileSearchStore, preprocesses and chunks before storing it in a FileSearchStore Document.",
         "operationId": "v1beta_files_uploadToFileSearchStore",
         "parameters": [
           {
@@ -6455,7 +6918,7 @@
     },
     "/v1beta/files": {
       "get": {
-        "description": "Lists the metadata for",
+        "description": "Lists the metadata for Files owned by the requesting project.",
         "operationId": "v1beta_files_list",
         "parameters": [
           {
@@ -6499,7 +6962,7 @@
         "x-google-original-path": "/v1beta/files"
       },
       "post": {
-        "description": "POST /upload/v1beta/files",
+        "description": "Creates a File.",
         "operationId": "v1beta_files_upload",
         "parameters": [],
         "requestBody": {
@@ -6538,7 +7001,7 @@
     },
     "/v1beta/files/{file}": {
       "delete": {
-        "description": "Deletes the",
+        "description": "Deletes the File.",
         "operationId": "v1beta_files_delete",
         "parameters": [
           {
@@ -6575,7 +7038,7 @@
         "x-google-original-path": "/v1beta/{name=files/*}"
       },
       "get": {
-        "description": "Gets the metadata for the given",
+        "description": "Gets the metadata for the given File.",
         "operationId": "v1beta_files_get",
         "parameters": [
           {
@@ -6729,7 +7192,7 @@
         "x-google-original-path": "/v1beta/interactions/{id}"
       },
       "get": {
-        "description": "Retrieves the full details of a single interaction based on its `Interaction.id`.",
+        "description": "Retrieves the full details of a single interaction based on its Interaction.id.",
         "operationId": "v1beta_interactions_getInteractionById",
         "parameters": [
           {
@@ -6807,7 +7270,7 @@
     },
     "/v1beta/models": {
       "get": {
-        "description": "Lists the",
+        "description": "Lists the Models available through the Gemini API.",
         "operationId": "v1beta_models_list",
         "parameters": [
           {
@@ -6853,7 +7316,7 @@
     },
     "/v1beta/models/{model}": {
       "get": {
-        "description": "Gets information about a specific",
+        "description": "Gets information about a specific Model such as its version number, token limits, parameters and other metadata.",
         "operationId": "v1beta_models_get",
         "parameters": [
           {
@@ -6892,7 +7355,7 @@
     },
     "/v1beta/models/{model}:asyncBatchEmbedContent": {
       "post": {
-        "description": "Enqueues a batch of",
+        "description": "Enqueues a batch of EmbedContent requests for batch processing.",
         "operationId": "v1beta_models_asyncBatchEmbedContent",
         "parameters": [
           {
@@ -6941,7 +7404,7 @@
     },
     "/v1beta/models/{model}:batchEmbedContents": {
       "post": {
-        "description": "Generates multiple embedding vectors from the input",
+        "description": "Generates multiple embedding vectors from the input Content which consists of a batch of strings represented as EmbedContentRequest objects.",
         "operationId": "v1beta_models_batchEmbedContents",
         "parameters": [
           {
@@ -6990,7 +7453,7 @@
     },
     "/v1beta/models/{model}:batchGenerateContent": {
       "post": {
-        "description": "Enqueues a batch of",
+        "description": "Enqueues a batch of GenerateContent requests for batch processing.",
         "operationId": "v1beta_models_batchGenerateContent",
         "parameters": [
           {
@@ -7039,7 +7502,7 @@
     },
     "/v1beta/models/{model}:countTokens": {
       "post": {
-        "description": "Runs a model's tokenizer on input",
+        "description": "Runs a model's tokenizer on input Content and returns the token count.",
         "operationId": "v1beta_models_countTokens",
         "parameters": [
           {
@@ -7088,7 +7551,7 @@
     },
     "/v1beta/models/{model}:embedContent": {
       "post": {
-        "description": "Generates a text embedding vector from the input",
+        "description": "Generates a text embedding vector from the input Content using the specified Gemini Embedding model.",
         "operationId": "v1beta_models_embedContent",
         "parameters": [
           {
@@ -7137,7 +7600,7 @@
     },
     "/v1beta/models/{model}:generateContent": {
       "post": {
-        "description": "Generates a model response given an input",
+        "description": "Generates a model response given an input GenerateContentRequest.",
         "operationId": "v1beta_models_generateContent",
         "parameters": [
           {
@@ -7184,107 +7647,9 @@
         "x-google-original-path": "/v1beta/{model=models/*}:generateContent"
       }
     },
-    "/v1beta/models/{model}:predict": {
-      "post": {
-        "description": "Performs a prediction request.",
-        "operationId": "v1beta_models_predict",
-        "parameters": [
-          {
-            "description": "ID within the `models` collection. Pass just the resource ID, not the full path. Original binding token: `{model=models/*}`",
-            "in": "path",
-            "name": "model",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PredictRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PredictResponse"
-                }
-              }
-            },
-            "description": "Successful response"
-          }
-        },
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "summary": "predict",
-        "tags": [
-          "v1beta.models"
-        ],
-        "x-google-original-path": "/v1beta/{model=models/*}:predict"
-      }
-    },
-    "/v1beta/models/{model}:predictLongRunning": {
-      "post": {
-        "description": "Same as Predict but returns an LRO.",
-        "operationId": "v1beta_models_predictLongRunning",
-        "parameters": [
-          {
-            "description": "ID within the `models` collection. Pass just the resource ID, not the full path. Original binding token: `{model=models/*}`",
-            "in": "path",
-            "name": "model",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PredictRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LongRunningOperation"
-                }
-              }
-            },
-            "description": "Successful response"
-          }
-        },
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
-        "summary": "predictLongRunning",
-        "tags": [
-          "v1beta.models"
-        ],
-        "x-google-original-path": "/v1beta/{model=models/*}:predictLongRunning"
-      }
-    },
     "/v1beta/models/{model}:streamGenerateContent": {
       "post": {
-        "description": "Generates a",
+        "description": "Generates a streamed response from the model given an input GenerateContentRequest.",
         "operationId": "v1beta_models_streamGenerateContent",
         "parameters": [
           {
@@ -7340,7 +7705,7 @@
         "tags": [
           "v1beta.models"
         ],
-        "x-gemini-doc-source": "https://ai.google.dev/api/generate-content",
+        "x-gemini-doc-source": "https://aistudio.google.com/api-reference/generate-content/stream-generate-content",
         "x-gemini-stream-event-schema": {
           "$ref": "#/components/schemas/GenerateContentResponse"
         },
@@ -7665,6 +8030,288 @@
           "v1beta.triggers"
         ],
         "x-google-original-path": "/v1beta/triggers/{trigger_id}/executions"
+      }
+    },
+    "/v1beta/voices": {
+      "get": {
+        "description": "Lists custom stored voices owned by the caller (ordered newest first) followed by prebuilt system voices from Google's voice catalog.",
+        "operationId": "v1beta_voices_ListVoices",
+        "parameters": [
+          {
+            "description": "Maximum number of items to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Pagination token from a previous list call.",
+            "in": "query",
+            "name": "page_token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by accent description, e.g. `American`.",
+            "explode": true,
+            "in": "query",
+            "name": "accent",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Filter by intended context or domain, e.g. `News`.",
+            "explode": true,
+            "in": "query",
+            "name": "context",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Filter by gender presentation, e.g. `female`.",
+            "explode": true,
+            "in": "query",
+            "name": "gender",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Filter by BCP-47 language code, e.g. `en-US`.",
+            "explode": true,
+            "in": "query",
+            "name": "language_code",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Filter by vocal persona, e.g. `Warm, Friendly`.",
+            "explode": true,
+            "in": "query",
+            "name": "persona",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Filter by pitch: `low`, `medium` or `high`.",
+            "explode": true,
+            "in": "query",
+            "name": "pitch",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Filter by ISO 3166-1 alpha-2 or UN M.49 region code.",
+            "explode": true,
+            "in": "query",
+            "name": "region_code",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Filter by voice type: `prebuilt`, `replicated` or `prompted`.",
+            "explode": true,
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "description": "Case-insensitive substring matched against `display_name` and `description`.",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListVoicesResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "ListVoices",
+        "tags": [
+          "v1beta.voices"
+        ],
+        "x-google-original-path": "/v1beta/voices"
+      },
+      "post": {
+        "description": "Creates a custom voice from a natural-language prompt (VOICE_TYPE_PROMPTED) or from reference and consent audio recordings (VOICE_TYPE_REPLICATED).",
+        "operationId": "v1beta_voices_CreateVoice",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVoiceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Voice"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CreateVoice",
+        "tags": [
+          "v1beta.voices"
+        ],
+        "x-google-original-path": "/v1beta/voices"
+      }
+    },
+    "/v1beta/voices/{voicesId}": {
+      "delete": {
+        "description": "Deletes a custom stored voice (store = true) by resource name.",
+        "operationId": "v1beta_voices_DeleteVoice",
+        "parameters": [
+          {
+            "description": "ID within the `voices` collection, e.g. `voice_abc123def456`. Pass just the voice ID, not the full resource name.",
+            "in": "path",
+            "name": "voicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmptyObject"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "DeleteVoice",
+        "tags": [
+          "v1beta.voices"
+        ],
+        "x-google-original-path": "/v1beta/voices/{voicesId}"
+      },
+      "get": {
+        "description": "Gets a custom stored voice (store = true) by resource name.",
+        "operationId": "v1beta_voices_GetVoice",
+        "parameters": [
+          {
+            "description": "ID within the `voices` collection, e.g. `voice_abc123def456`. Pass just the voice ID, not the full resource name.",
+            "in": "path",
+            "name": "voicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Voice"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "GetVoice",
+        "tags": [
+          "v1beta.voices"
+        ],
+        "x-google-original-path": "/v1beta/voices/{voicesId}"
       }
     },
     "/v1beta/webhooks": {
