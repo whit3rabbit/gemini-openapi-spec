@@ -2,6 +2,7 @@
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # OpenAI compatibility
 
@@ -120,7 +121,7 @@ If no `reasoning_effort` is specified, Gemini uses the model's
 default [level or budget](/docs/thinking#thinking-levels).
 
 If you want to disable thinking, you can set `reasoning_effort` to `"none"` for
-2.5 models. Reasoning cannot be turned off for Gemini 2.5 Pro, Gemini 3, or Gemini 4 models.
+2.5 models. Reasoning cannot be turned off for Gemini 3 or Gemini 4 models.
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}

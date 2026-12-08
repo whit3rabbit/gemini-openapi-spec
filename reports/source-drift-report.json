@@ -216,7 +216,7 @@
   },
   "docs_vs_discovery": {
     "discovery_exact_operation_count": 23,
-    "discovery_revision": "20261130",
+    "discovery_revision": "20261207",
     "discovery_version": "v1beta3",
     "discovery_version_normalized_operation_count": 23,
     "doc_operation_count": 75,
