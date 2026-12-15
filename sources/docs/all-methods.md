@@ -9,764 +9,1542 @@
 Every REST method in the Gemini API, grouped by reference page.
 All paths below are relative to `https://generativelanguage.googleapis.com`.
 
-## Gemini Interactions API  {% id="interactions-api" %}
+## Gemini Interactions API {#interactions-api}
 
 See the [Gemini Interactions API reference](/api-reference/interactions-api) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating an interaction](/api-reference/interactions-api/create-interaction)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/interactions`
+</th>
+<th>
 
-    Creates a new interaction.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating an interaction](/api-reference/interactions-api/create-interaction)
 
-  * [Canceling an interaction](/api-reference/interactions-api/cancel-interaction-by-id)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/interactions/{id}/cancel`
+</th>
+<th>
 
-    Cancels an interaction by id.
+`POST` `/v1beta/interactions`
 
+Creates a new interaction.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting an interaction](/api-reference/interactions-api/get-interaction-by-id)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/interactions/{id}`
+[Canceling an interaction](/api-reference/interactions-api/cancel-interaction-by-id)
 
-    Retrieves the full details of a single interaction based on its `Interaction.id`.
+</td>
+<td>
 
+`POST` `/v1beta/interactions/{id}/cancel`
 
-  ---
+Cancels an interaction by id.
 
-  * [Deleting an interaction](/api-reference/interactions-api/delete-interaction)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/interactions/{id}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Deletes the interaction by id.
+[Getting an interaction](/api-reference/interactions-api/get-interaction-by-id)
 
-{% /table %}
+</td>
+<td>
 
-## Gemini Agents API  {% id="agents" %}
+`GET` `/v1beta/interactions/{id}`
+
+Retrieves the full details of a single interaction based on its `Interaction.id`.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting an interaction](/api-reference/interactions-api/delete-interaction)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/interactions/{id}`
+
+Deletes the interaction by id.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini Agents API {#agents}
 
 See the [Gemini Agents API reference](/api-reference/agents) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating an agent](/api-reference/agents/create-agent)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/agents`
+</th>
+<th>
 
-    Creates a new Agent (Typed version for SDK).
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating an agent](/api-reference/agents/create-agent)
 
-  * [Listing agents](/api-reference/agents/list-agents)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents`
+</th>
+<th>
 
-    Lists all Agents.
+`POST` `/v1beta/agents`
 
+Creates a new Agent (Typed version for SDK).
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting an agent](/api-reference/agents/get-agent)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/agents/{agentsId}`
+[Creating an agent template](/api-reference/agents/create-agent-template)
 
-    Gets a specific Agent.
+</td>
+<td>
 
+`POST` `/v1beta/agents/templates`
 
-  ---
+Creates a new AgentTemplate.
 
-  * [Deleting an agent](/api-reference/agents/delete-agent)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/agents/{agentsId}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Deletes an Agent.
+[Listing agents](/api-reference/agents/list-agents)
 
-{% /table %}
+</td>
+<td>
 
-## Gemini Webhooks API  {% id="webhooks" %}
+`GET` `/v1beta/agents`
+
+Lists all Agents.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Listing agent templates](/api-reference/agents/list-agent-templates)
+
+</td>
+<td>
+
+`GET` `/v1beta/agents/templates`
+
+Lists all AgentTemplates.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Getting an agent template](/api-reference/agents/get-agent-template)
+
+</td>
+<td>
+
+`GET` `/v1beta/agents/templates/{templatesId}`
+
+Gets a specific AgentTemplate.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Getting an agent](/api-reference/agents/get-agent)
+
+</td>
+<td>
+
+`GET` `/v1beta/agents/{agentsId}`
+
+Gets a specific Agent.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Updating an agent template](/api-reference/agents/update-agent-template)
+
+</td>
+<td>
+
+`PATCH` `/v1beta/agents/templates/{templatesId}`
+
+Updates an existing AgentTemplate by creating a new immutable version.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Updating an agent](/api-reference/agents/update-agent)
+
+</td>
+<td>
+
+`PATCH` `/v1beta/agents/{agentsId}`
+
+Updates an existing Agent.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting an agent template](/api-reference/agents/delete-agent-template)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/agents/templates/{templatesId}`
+
+Deletes an AgentTemplate and all its versions.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting an agent](/api-reference/agents/delete-agent)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/agents/{agentsId}`
+
+Deletes an Agent.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini Webhooks API {#webhooks}
 
 See the [Gemini Webhooks API reference](/api-reference/webhooks) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a webhook](/api-reference/webhooks/create-webhook)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/webhooks`
+</th>
+<th>
 
-    Creates a new Webhook.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a webhook](/api-reference/webhooks/create-webhook)
 
-  * [Pinging a webhook](/api-reference/webhooks/ping-webhook)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/webhooks/{id}:ping`
+</th>
+<th>
 
-    Sends a ping event to a Webhook.
+`POST` `/v1beta/webhooks`
 
+Creates a new Webhook.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Rotating a webhook signing secret](/api-reference/webhooks/rotate-signing-secret)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/webhooks/{id}:rotateSigningSecret`
+[Pinging a webhook](/api-reference/webhooks/ping-webhook)
 
-    Generates a new signing secret for a Webhook.
+</td>
+<td>
 
+`POST` `/v1beta/webhooks/{id}:ping`
 
-  ---
+Sends a ping event to a Webhook.
 
-  * [Listing webhooks](/api-reference/webhooks/list-webhooks)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/webhooks`
+</td>
+</tr>
+<tr>
+<td>
 
-    Lists all Webhooks.
+[Rotating a webhook signing secret](/api-reference/webhooks/rotate-signing-secret)
 
+</td>
+<td>
 
-  ---
+`POST` `/v1beta/webhooks/{id}:rotateSigningSecret`
 
-  * [Getting a webhook](/api-reference/webhooks/get-webhook)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/webhooks/{id}`
+Generates a new signing secret for a Webhook.
 
-    Gets a specific Webhook.
+</td>
+</tr>
+<tr>
+<td>
 
+[Listing webhooks](/api-reference/webhooks/list-webhooks)
 
-  ---
+</td>
+<td>
 
-  * [Updating a webhook](/api-reference/webhooks/update-webhook)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/webhooks/{id}`
+`GET` `/v1beta/webhooks`
 
-    Updates an existing Webhook.
+Lists all Webhooks.
 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Getting a webhook](/api-reference/webhooks/get-webhook)
 
-  * [Deleting a webhook](/api-reference/webhooks/delete-webhook)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/webhooks/{id}`
+</td>
+<td>
 
-    Deletes a Webhook.
+`GET` `/v1beta/webhooks/{id}`
 
-{% /table %}
+Gets a specific Webhook.
 
-## Gemini Triggers API  {% id="triggers" %}
+</td>
+</tr>
+<tr>
+<td>
+
+[Updating a webhook](/api-reference/webhooks/update-webhook)
+
+</td>
+<td>
+
+`PATCH` `/v1beta/webhooks/{id}`
+
+Updates an existing Webhook.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting a webhook](/api-reference/webhooks/delete-webhook)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/webhooks/{id}`
+
+Deletes a Webhook.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini Triggers API {#triggers}
 
 See the [Gemini Triggers API reference](/api-reference/triggers) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a trigger](/api-reference/triggers/create-trigger)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/triggers`
+</th>
+<th>
 
-    Creates a new trigger that will invoke the specified agent on the given cron schedule.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a trigger](/api-reference/triggers/create-trigger)
 
-  * [Running a trigger](/api-reference/triggers/run-trigger)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/triggers/{triggerId}/executions`
+</th>
+<th>
 
-    Runs a trigger immediately.
+`POST` `/v1beta/triggers`
 
+Creates a new trigger that will invoke the specified agent on the given cron schedule.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Listing triggers](/api-reference/triggers/list-triggers)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/triggers`
+[Running a trigger](/api-reference/triggers/run-trigger)
 
-    Lists triggers for a project.
+</td>
+<td>
 
+`POST` `/v1beta/triggers/{triggerId}/executions`
 
-  ---
+Runs a trigger immediately.
 
-  * [Getting a trigger](/api-reference/triggers/get-trigger)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/triggers/{id}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Gets details of a single trigger.
+[Listing triggers](/api-reference/triggers/list-triggers)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/triggers`
 
-  * [Listing trigger executions](/api-reference/triggers/list-trigger-executions)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/triggers/{triggerId}/executions`
+Lists triggers for a project.
 
-    Lists executions for a trigger.
+</td>
+</tr>
+<tr>
+<td>
 
+[Getting a trigger](/api-reference/triggers/get-trigger)
 
-  ---
+</td>
+<td>
 
-  * [Updating a trigger](/api-reference/triggers/update-trigger)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/triggers/{id}`
+`GET` `/v1beta/triggers/{id}`
 
-    Updates a trigger.
+Gets details of a single trigger.
 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Listing trigger executions](/api-reference/triggers/list-trigger-executions)
 
-  * [Deleting a trigger](/api-reference/triggers/delete-trigger)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/triggers/{id}`
+</td>
+<td>
 
-    Deletes a trigger.
+`GET` `/v1beta/triggers/{triggerId}/executions`
 
-{% /table %}
+Lists executions for a trigger.
 
-## Gemini Environments API  {% id="environments" %}
+</td>
+</tr>
+<tr>
+<td>
+
+[Updating a trigger](/api-reference/triggers/update-trigger)
+
+</td>
+<td>
+
+`PATCH` `/v1beta/triggers/{id}`
+
+Updates a trigger.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting a trigger](/api-reference/triggers/delete-trigger)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/triggers/{id}`
+
+Deletes a trigger.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini Environments API {#environments}
 
 See the [Gemini Environments API reference](/api-reference/environments) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating an environment](/api-reference/environments/create-environment)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/environments`
+</th>
+<th>
 
-    Creates an environment.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating an environment](/api-reference/environments/create-environment)
 
-  * [Listing environments](/api-reference/environments/list-environments)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/environments`
+</th>
+<th>
 
-    Lists environments.
+`POST` `/v1beta/environments`
 
+Creates an environment.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting environment files](/api-reference/environments/get-environment-files)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/environments/{environment}/files/{path}`
+[Listing environments](/api-reference/environments/list-environments)
 
-    Retrieves file metadata or directory contents from an environment's snapshot.
+</td>
+<td>
 
+`GET` `/v1beta/environments`
 
-  ---
+Lists environments.
 
-  * [Getting an environment](/api-reference/environments/get-environment)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/environments/{id}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Gets an environment.
+[Getting environment files](/api-reference/environments/get-environment-files)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/environments/{environment}/files/{path}`
 
-  * [Uploading an environment file](/api-reference/environments/start-environment-file-upload)
-  *     {% mark class="http-put" %}{% icon name="north_east" /%}`PUT`{% /mark %} `/upload/v1beta/environments/{environment}/files/{path}`
+Retrieves file metadata or directory contents from an environment's snapshot.
 
-    Starts a resumable upload session for a file in an environment workspace.
+</td>
+</tr>
+<tr>
+<td>
 
+[Getting an environment](/api-reference/environments/get-environment)
 
-  ---
+</td>
+<td>
 
-  * [Deleting an environment](/api-reference/environments/delete-environment)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/environments/{id}`
+`GET` `/v1beta/environments/{id}`
 
-    Deletes an environment.
+Gets an environment.
 
-{% /table %}
+</td>
+</tr>
+<tr>
+<td>
 
-## Gemini Voices API  {% id="voices" %}
+[Uploading an environment file](/api-reference/environments/start-environment-file-upload)
+
+</td>
+<td>
+
+`PUT` `/upload/v1beta/environments/{environment}/files/{path}`
+
+Starts a resumable upload session for a file in an environment workspace.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting an environment](/api-reference/environments/delete-environment)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/environments/{id}`
+
+Deletes an environment.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini Voices API {#voices}
 
 See the [Gemini Voices API reference](/api-reference/voices) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a voice](/api-reference/voices/create-voice)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/voices`
+</th>
+<th>
 
-    Creates a custom voice from a natural-language prompt (`VOICE_TYPE_PROMPTED`) or from reference and consent audio recordings (`VOICE_TYPE_REPLICATED`).
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a voice](/api-reference/voices/create-voice)
 
-  * [Listing voices](/api-reference/voices/list-voices)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/voices`
+</th>
+<th>
 
-    Lists custom stored voices owned by the caller (ordered newest first) followed by prebuilt system voices from Google's voice catalog.
+`POST` `/v1beta/voices`
 
+Creates a custom voice from a natural-language prompt (`VOICE_TYPE_PROMPTED`) or from reference and consent audio recordings (`VOICE_TYPE_REPLICATED`).
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting a voice](/api-reference/voices/get-voice)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/voices/{voicesId}`
+[Listing voices](/api-reference/voices/list-voices)
 
-    Gets a custom stored voice (`store = true`) by resource name.
+</td>
+<td>
 
+`GET` `/v1beta/voices`
 
-  ---
+Lists custom stored voices owned by the caller (ordered newest first) followed by prebuilt system voices from Google's voice catalog.
 
-  * [Deleting a voice](/api-reference/voices/delete-voice)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/voices/{voicesId}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Deletes a custom stored voice (`store = true`) by resource name.
+[Getting a voice](/api-reference/voices/get-voice)
 
-{% /table %}
+</td>
+<td>
 
-## Gemini Credentials API  {% id="credentials" %}
+`GET` `/v1beta/voices/{voicesId}`
+
+Gets a custom stored voice (`store = true`) by resource name.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting a voice](/api-reference/voices/delete-voice)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/voices/{voicesId}`
+
+Deletes a custom stored voice (`store = true`) by resource name.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini Credentials API {#credentials}
 
 See the [Gemini Credentials API reference](/api-reference/credentials) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a credential](/api-reference/credentials/create-credential)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/credentials`
+</th>
+<th>
 
-    Creates a new credential.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a credential](/api-reference/credentials/create-credential)
 
-  * [Listing credentials](/api-reference/credentials/list-credentials)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/credentials`
+</th>
+<th>
 
-    Lists credentials.
+`POST` `/v1beta/credentials`
 
+Creates a new credential.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting a credential](/api-reference/credentials/get-credential)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/credentials/{id}`
+[Listing credentials](/api-reference/credentials/list-credentials)
 
-    Gets a credential by ID.
+</td>
+<td>
 
+`GET` `/v1beta/credentials`
 
-  ---
+Lists credentials.
 
-  * [Updating a credential](/api-reference/credentials/update-credential)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/credentials/{id}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Updates a credential.
+[Getting a credential](/api-reference/credentials/get-credential)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/credentials/{id}`
 
-  * [Deleting a credential](/api-reference/credentials/delete-credential)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/credentials/{id}`
+Gets a credential by ID.
 
-    Deletes a credential.
+</td>
+</tr>
+<tr>
+<td>
 
-{% /table %}
+[Updating a credential](/api-reference/credentials/update-credential)
 
-## Gemini Decisions API  {% id="decisions" %}
+</td>
+<td>
+
+`PATCH` `/v1beta/credentials/{id}`
+
+Updates a credential.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting a credential](/api-reference/credentials/delete-credential)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/credentials/{id}`
+
+Deletes a credential.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Gemini Decisions API {#decisions}
 
 See the [Gemini Decisions API reference](/api-reference/decisions) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a decision](/api-reference/decisions/create-decision)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/decisions`
+</th>
+<th>
 
-    Evaluates a batch of structured decision questions against a shared input.
+HTTP request
 
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-## Generating content  {% id="generate-content" %}
+[Creating a decision](/api-reference/decisions/create-decision)
+
+</th>
+<th>
+
+`POST` `/v1beta/decisions`
+
+Evaluates a batch of structured decision questions against a shared input.
+
+</th>
+</tr>
+</tbody>
+</table>
+
+## Generating content {#generate-content}
 
 See the [Generating content reference](/api-reference/generate-content) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Generating content](/api-reference/generate-content/generate-content)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:generateContent`
+</th>
+<th>
 
-    Generates a model response given an input `GenerateContentRequest`.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Generating content](/api-reference/generate-content/generate-content)
 
-  * [Streaming generated content](/api-reference/generate-content/stream-generate-content)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:streamGenerateContent`
+</th>
+<th>
 
-    Generates a [streamed response](/docs/text-generation#streaming-responses) from the model given an input `GenerateContentRequest`.
+`POST` `/v1beta/models/{model}:generateContent`
 
+Generates a model response given an input `GenerateContentRequest`.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Creating an ephemeral auth token](/api-reference/generate-content/create-token)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/auth_tokens`
+[Streaming generated content](/api-reference/generate-content/stream-generate-content)
 
-    Creates a token that can be used to constrain the behavior of a BidiGenerateContent session.
+</td>
+<td>
 
-{% /table %}
+`POST` `/v1beta/models/{model}:streamGenerateContent`
 
-## Models  {% id="models" %}
+Generates a [streamed response](/docs/text-generation#streaming-responses) from the model given an input `GenerateContentRequest`.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Creating an ephemeral auth token](/api-reference/generate-content/create-token)
+
+</td>
+<td>
+
+`POST` `/v1beta/auth_tokens`
+
+Creates a token that can be used to constrain the behavior of a BidiGenerateContent session.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Models {#models}
 
 See the [Models reference](/api-reference/models) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Getting a model](/api-reference/models/get-model)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/models/{model}`
+</th>
+<th>
 
-    Gets information about a specific `Model` such as its version number, token limits, [parameters](/docs/prompting-strategies#model-parameters) and other metadata.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Getting a model](/api-reference/models/get-model)
 
-  * [Listing models](/api-reference/models/list-models)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/models`
+</th>
+<th>
 
-    Lists the [`Model`s](/docs/models) available through the Gemini API.
+`GET` `/v1beta/models/{model}`
 
-{% /table %}
+Gets information about a specific `Model` such as its version number, token limits, [parameters](/docs/prompting-strategies#model-parameters) and other metadata.
 
-## Batch API  {% id="batch-api" %}
+</th>
+</tr>
+<tr>
+<td>
+
+[Listing models](/api-reference/models/list-models)
+
+</td>
+<td>
+
+`GET` `/v1beta/models`
+
+Lists the [`Model`s](/docs/models) available through the Gemini API.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Batch API {#batch-api}
 
 See the [Batch API reference](/api-reference/batch-api) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a content generation batch](/api-reference/batch-api/batch-generate-content)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:batchGenerateContent`
+</th>
+<th>
 
-    Enqueues a batch of `GenerateContent` requests for batch processing.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a content generation batch](/api-reference/batch-api/batch-generate-content)
 
-  * [Creating an embedding batch](/api-reference/batch-api/async-batch-embed-content)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:asyncBatchEmbedContent`
+</th>
+<th>
 
-    Enqueues a batch of `EmbedContent` requests for batch processing.
+`POST` `/v1beta/models/{model}:batchGenerateContent`
 
+Enqueues a batch of `GenerateContent` requests for batch processing.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting a batch](/api-reference/batch-api/get-batch)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/batches/{generateContentBatch}`
+[Creating an embedding batch](/api-reference/batch-api/async-batch-embed-content)
 
-    Gets the latest state of a long-running operation.
+</td>
+<td>
 
+`POST` `/v1beta/models/{model}:asyncBatchEmbedContent`
 
-  ---
+Enqueues a batch of `EmbedContent` requests for batch processing.
 
-  * [Listing batches](/api-reference/batch-api/list-batches)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/batches`
+</td>
+</tr>
+<tr>
+<td>
 
-    Lists operations that match the specified filter in the request.
+[Getting a batch](/api-reference/batch-api/get-batch)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/batches/{generateContentBatch}`
 
-  * [Cancelling a batch](/api-reference/batch-api/cancel-batch)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/batches/{generateContentBatch}:cancel`
+Gets the latest state of a long-running operation.
 
-    Starts asynchronous cancellation on a long-running operation.
+</td>
+</tr>
+<tr>
+<td>
 
+[Listing batches](/api-reference/batch-api/list-batches)
 
-  ---
+</td>
+<td>
 
-  * [Deleting a batch](/api-reference/batch-api/delete-batch)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/batches/{generateContentBatch}`
+`GET` `/v1beta/batches`
 
-    Deletes a long-running operation.
+Lists operations that match the specified filter in the request.
 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Cancelling a batch](/api-reference/batch-api/cancel-batch)
 
-  * [Updating a content generation batch](/api-reference/batch-api/update-generate-content-batch)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/batches/{generateContentBatch}:updateGenerateContentBatch`
+</td>
+<td>
 
-    Updates a batch of GenerateContent requests for batch processing.
+`POST` `/v1beta/batches/{generateContentBatch}:cancel`
 
+Starts asynchronous cancellation on a long-running operation.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * [Updating an embedding batch](/api-reference/batch-api/update-embed-content-batch)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/batches/{generateContentBatch}:updateEmbedContentBatch`
+[Deleting a batch](/api-reference/batch-api/delete-batch)
 
-    Updates a batch of EmbedContent requests for batch processing.
+</td>
+<td>
 
-{% /table %}
+`DELETE` `/v1beta/batches/{generateContentBatch}`
 
-## Using files  {% id="files" %}
+Deletes a long-running operation.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Updating a content generation batch](/api-reference/batch-api/update-generate-content-batch)
+
+</td>
+<td>
+
+`PATCH` `/v1beta/batches/{generateContentBatch}:updateGenerateContentBatch`
+
+Updates a batch of GenerateContent requests for batch processing.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Updating an embedding batch](/api-reference/batch-api/update-embed-content-batch)
+
+</td>
+<td>
+
+`PATCH` `/v1beta/batches/{generateContentBatch}:updateEmbedContentBatch`
+
+Updates a batch of EmbedContent requests for batch processing.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Using files {#files}
 
 See the [Using files reference](/api-reference/files) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Getting a file](/api-reference/files/get-file)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/files/{file}`
+</th>
+<th>
 
-    Gets the metadata for the given `File`.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Getting a file](/api-reference/files/get-file)
 
-  * [Listing files](/api-reference/files/list-files)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/files`
+</th>
+<th>
 
-    Lists the metadata for `File`s owned by the requesting project.
+`GET` `/v1beta/files/{file}`
 
+Gets the metadata for the given `File`.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Deleting a file](/api-reference/files/delete-file)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/files/{file}`
+[Listing files](/api-reference/files/list-files)
 
-    Deletes the `File`.
+</td>
+<td>
 
+`GET` `/v1beta/files`
 
-  ---
+Lists the metadata for `File`s owned by the requesting project.
 
-  * [Registering files](/api-reference/files/register-files)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/files:register`
+</td>
+</tr>
+<tr>
+<td>
 
-    Registers a Google Cloud Storage files with FileService.
+[Deleting a file](/api-reference/files/delete-file)
 
+</td>
+<td>
 
-  ---
+`DELETE` `/v1beta/files/{file}`
 
-  * [Creating a file](/api-reference/files/create-file)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/files`
+Deletes the `File`.
 
-    Creates a `File`.
+</td>
+</tr>
+<tr>
+<td>
 
-{% /table %}
+[Registering files](/api-reference/files/register-files)
 
-## Counting tokens  {% id="tokens" %}
+</td>
+<td>
+
+`POST` `/v1beta/files:register`
+
+Registers a Google Cloud Storage files with FileService.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Creating a file](/api-reference/files/create-file)
+
+</td>
+<td>
+
+`POST` `/v1beta/files`
+
+Creates a `File`.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Counting tokens {#tokens}
 
 See the [Counting tokens reference](/api-reference/tokens) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Counting tokens](/api-reference/tokens/count-tokens)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:countTokens`
+</th>
+<th>
 
-    Runs a model's tokenizer on input `Content` and returns the token count.
+HTTP request
 
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-## Caching  {% id="caching" %}
+[Counting tokens](/api-reference/tokens/count-tokens)
+
+</th>
+<th>
+
+`POST` `/v1beta/models/{model}:countTokens`
+
+Runs a model's tokenizer on input `Content` and returns the token count.
+
+</th>
+</tr>
+</tbody>
+</table>
+
+## Caching {#caching}
 
 See the [Caching reference](/api-reference/caching) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating cached content](/api-reference/caching/create-cached-content)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/cachedContents`
+</th>
+<th>
 
-    Creates CachedContent resource.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating cached content](/api-reference/caching/create-cached-content)
 
-  * [Listing cached content](/api-reference/caching/list-cached-contents)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/cachedContents`
+</th>
+<th>
 
-    Lists CachedContents.
+`POST` `/v1beta/cachedContents`
 
+Creates CachedContent resource.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting cached content](/api-reference/caching/get-cached-content)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/cachedContents/{id}`
+[Listing cached content](/api-reference/caching/list-cached-contents)
 
-    Reads CachedContent resource.
+</td>
+<td>
 
+`GET` `/v1beta/cachedContents`
 
-  ---
+Lists CachedContents.
 
-  * [Updating cached content](/api-reference/caching/update-cached-content)
-  *     {% mark class="http-patch" %}{% icon name="north_east" /%}`PATCH`{% /mark %} `/v1beta/cachedContents/{id}`
+</td>
+</tr>
+<tr>
+<td>
 
-    Updates CachedContent resource (only expiration is updatable).
+[Getting cached content](/api-reference/caching/get-cached-content)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/cachedContents/{id}`
 
-  * [Deleting cached content](/api-reference/caching/delete-cached-content)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/cachedContents/{id}`
+Reads CachedContent resource.
 
-    Deletes CachedContent resource.
+</td>
+</tr>
+<tr>
+<td>
 
-{% /table %}
+[Updating cached content](/api-reference/caching/update-cached-content)
 
-## Embeddings  {% id="embeddings" %}
+</td>
+<td>
+
+`PATCH` `/v1beta/cachedContents/{id}`
+
+Updates CachedContent resource (only expiration is updatable).
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Deleting cached content](/api-reference/caching/delete-cached-content)
+
+</td>
+<td>
+
+`DELETE` `/v1beta/cachedContents/{id}`
+
+Deletes CachedContent resource.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Embeddings {#embeddings}
 
 See the [Embeddings reference](/api-reference/embeddings) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Embedding content](/api-reference/embeddings/embed-content)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:embedContent`
+</th>
+<th>
 
-    Generates a text embedding vector from the input `Content` using the specified [Gemini Embedding model](/docs/models#specialized-task-models).
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Embedding content](/api-reference/embeddings/embed-content)
 
-  * [Embedding a batch of contents](/api-reference/embeddings/batch-embed-contents)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:batchEmbedContents`
+</th>
+<th>
 
-    Generates multiple embedding vectors from the input `Content` which consists of a batch of strings represented as `EmbedContentRequest` objects.
+`POST` `/v1beta/models/{model}:embedContent`
 
+Generates a text embedding vector from the input `Content` using the specified [Gemini Embedding model](/docs/models#specialized-task-models).
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Creating an embedding batch](/api-reference/embeddings/async-batch-embed-content)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:asyncBatchEmbedContent`
+[Embedding a batch of contents](/api-reference/embeddings/batch-embed-contents)
 
-    Enqueues a batch of `EmbedContent` requests for batch processing.
+</td>
+<td>
 
-{% /table %}
+`POST` `/v1beta/models/{model}:batchEmbedContents`
 
-## File Search Stores  {% id="file-search-file-search-stores" %}
+Generates multiple embedding vectors from the input `Content` which consists of a batch of strings represented as `EmbedContentRequest` objects.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Creating an embedding batch](/api-reference/embeddings/async-batch-embed-content)
+
+</td>
+<td>
+
+`POST` `/v1beta/models/{model}:asyncBatchEmbedContent`
+
+Enqueues a batch of `EmbedContent` requests for batch processing.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## File Search Stores {#file-search-file-search-stores}
 
 See the [File Search Stores reference](/api-reference/file-search/file-search-stores) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a file search store](/api-reference/file-search/file-search-stores/create-file-search-store)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/fileSearchStores`
+</th>
+<th>
 
-    Creates an empty `FileSearchStore`.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a file search store](/api-reference/file-search/file-search-stores/create-file-search-store)
 
-  * [Deleting a file search store](/api-reference/file-search/file-search-stores/delete-file-search-store)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}`
+</th>
+<th>
 
-    Deletes a `FileSearchStore`.
+`POST` `/v1beta/fileSearchStores`
 
+Creates an empty `FileSearchStore`.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting a file search store](/api-reference/file-search/file-search-stores/get-file-search-store)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}`
+[Deleting a file search store](/api-reference/file-search/file-search-stores/delete-file-search-store)
 
-    Gets information about a specific `FileSearchStore`.
+</td>
+<td>
 
+`DELETE` `/v1beta/fileSearchStores/{fileSearchStore}`
 
-  ---
+Deletes a `FileSearchStore`.
 
-  * [Listing file search stores](/api-reference/file-search/file-search-stores/list-file-search-stores)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores`
+</td>
+</tr>
+<tr>
+<td>
 
-    Lists all `FileSearchStores` owned by the user.
+[Getting a file search store](/api-reference/file-search/file-search-stores/get-file-search-store)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/fileSearchStores/{fileSearchStore}`
 
-  * [Importing a file](/api-reference/file-search/file-search-stores/import-file)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}:importFile`
+Gets information about a specific `FileSearchStore`.
 
-    Imports a `File` from File Service to a `FileSearchStore`.
+</td>
+</tr>
+<tr>
+<td>
 
+[Listing file search stores](/api-reference/file-search/file-search-stores/list-file-search-stores)
 
-  ---
+</td>
+<td>
 
-  * [Getting an operation](/api-reference/file-search/file-search-stores/get-file-search-store-operation)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}/operations/{operation}`
+`GET` `/v1beta/fileSearchStores`
 
-    Gets the latest state of a long-running operation.
+Lists all `FileSearchStores` owned by the user.
 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Importing a file](/api-reference/file-search/file-search-stores/import-file)
 
-  * [Getting an upload operation](/api-reference/file-search/file-search-stores/get-file-search-store-upload-operation)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStoresId}/upload/operations/{operationsId}`
+</td>
+<td>
 
-    Gets the latest state of a long-running operation.
+`POST` `/v1beta/fileSearchStores/{fileSearchStore}:importFile`
 
+Imports a `File` from File Service to a `FileSearchStore`.
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * [Uploading to a file search store](/api-reference/file-search/file-search-stores/upload-to-file-search-store)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore`
+[Getting an operation](/api-reference/file-search/file-search-stores/get-file-search-store-operation)
 
-    Uploads data to a FileSearchStore, preprocesses and chunks before storing it in a FileSearchStore Document.
+</td>
+<td>
 
-{% /table %}
+`GET` `/v1beta/fileSearchStores/{fileSearchStore}/operations/{operation}`
 
-## Documents  {% id="file-search-documents" %}
+Gets the latest state of a long-running operation.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Getting an upload operation](/api-reference/file-search/file-search-stores/get-file-search-store-upload-operation)
+
+</td>
+<td>
+
+`GET` `/v1beta/fileSearchStores/{fileSearchStoresId}/upload/operations/{operationsId}`
+
+Gets the latest state of a long-running operation.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Uploading to a file search store](/api-reference/file-search/file-search-stores/upload-to-file-search-store)
+
+</td>
+<td>
+
+`POST` `/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore`
+
+Uploads data to a FileSearchStore, preprocesses and chunks before storing it in a FileSearchStore Document.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Documents {#file-search-documents}
 
 See the [Documents reference](/api-reference/file-search/documents) for request and response details.
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Deleting a document](/api-reference/file-search/documents/delete-document)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}`
+</th>
+<th>
 
-    Deletes a `Document`.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Deleting a document](/api-reference/file-search/documents/delete-document)
 
-  * [Getting a document](/api-reference/file-search/documents/get-document)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}`
+</th>
+<th>
 
-    Gets information about a specific `Document`.
+`DELETE` `/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}`
 
+Deletes a `Document`.
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Listing documents](/api-reference/file-search/documents/list-documents)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}/documents`
+[Getting a document](/api-reference/file-search/documents/get-document)
 
-    Lists all `Document`s in a `Corpus`.
+</td>
+<td>
 
-{% /table %}
+`GET` `/v1beta/fileSearchStores/{fileSearchStore}/documents/{document}`
+
+Gets information about a specific `Document`.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Listing documents](/api-reference/file-search/documents/list-documents)
+
+</td>
+<td>
+
+`GET` `/v1beta/fileSearchStores/{fileSearchStore}/documents`
+
+Lists all `Document`s in a `Corpus`.
+
+</td>
+</tr>
+</tbody>
+</table>
 

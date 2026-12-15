@@ -1,5 +1,5 @@
 {
-  "operation_count": 75,
+  "operation_count": 81,
   "operations": [
     {
       "description": "Creates a new interaction.",
@@ -68,12 +68,46 @@
       "resource": "v1beta.agents"
     },
     {
+      "description": "Creates a new AgentTemplate.",
+      "method": "POST",
+      "name": "CreateAgentTemplate",
+      "normalized_path": "/v1beta/agents/templates",
+      "path_parameters": [],
+      "raw_path": "/v1beta/agents/templates",
+      "resource": "v1beta.agents"
+    },
+    {
       "description": "Lists all Agents.",
       "method": "GET",
       "name": "ListAgents",
       "normalized_path": "/v1beta/agents",
       "path_parameters": [],
       "raw_path": "/v1beta/agents",
+      "resource": "v1beta.agents"
+    },
+    {
+      "description": "Lists all AgentTemplates.",
+      "method": "GET",
+      "name": "ListAgentTemplates",
+      "normalized_path": "/v1beta/agents/templates",
+      "path_parameters": [],
+      "raw_path": "/v1beta/agents/templates",
+      "resource": "v1beta.agents"
+    },
+    {
+      "description": "Gets a specific AgentTemplate.",
+      "method": "GET",
+      "name": "GetAgentTemplate",
+      "normalized_path": "/v1beta/agents/templates/{id}",
+      "path_parameters": [
+        {
+          "binding_token": "id",
+          "name": "id",
+          "openapi_name": "id",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/v1beta/agents/templates/{id}",
       "resource": "v1beta.agents"
     },
     {
@@ -90,6 +124,54 @@
         }
       ],
       "raw_path": "/v1beta/agents/{id}",
+      "resource": "v1beta.agents"
+    },
+    {
+      "description": "Updates an existing AgentTemplate by creating a new immutable version.",
+      "method": "PATCH",
+      "name": "UpdateAgentTemplate",
+      "normalized_path": "/v1beta/agents/templates/{id}",
+      "path_parameters": [
+        {
+          "binding_token": "id",
+          "name": "id",
+          "openapi_name": "id",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/v1beta/agents/templates/{id}",
+      "resource": "v1beta.agents"
+    },
+    {
+      "description": "Updates an existing Agent.",
+      "method": "PATCH",
+      "name": "UpdateAgent",
+      "normalized_path": "/v1beta/agents/{id}",
+      "path_parameters": [
+        {
+          "binding_token": "id",
+          "name": "id",
+          "openapi_name": "id",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/v1beta/agents/{id}",
+      "resource": "v1beta.agents"
+    },
+    {
+      "description": "Deletes an AgentTemplate and all its versions.",
+      "method": "DELETE",
+      "name": "DeleteAgentTemplate",
+      "normalized_path": "/v1beta/agents/templates/{id}",
+      "path_parameters": [
+        {
+          "binding_token": "id",
+          "name": "id",
+          "openapi_name": "id",
+          "pattern": ""
+        }
+      ],
+      "raw_path": "/v1beta/agents/templates/{id}",
       "resource": "v1beta.agents"
     },
     {

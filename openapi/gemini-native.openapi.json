@@ -27,12 +27,33 @@
             "description": "Agent description for developers to quickly read and understand.",
             "type": "string"
           },
+          "environment": {
+            "description": "Input only. The environment to provision for the agent on create: either an environment definition or the ID of an existing environment to copy. Not returned; read `environment_id` instead. Cannot be changed after create.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InteractionEnvironment"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "writeOnly": true
+          },
+          "environment_id": {
+            "description": "Output only. ID of the environment provisioned for this agent at create time. Interactions with the agent run in this environment.",
+            "readOnly": true,
+            "type": "string"
+          },
           "id": {
             "description": "The unique identifier for the agent.",
             "type": "string"
           },
           "system_instruction": {
             "description": "System instruction for the agent.",
+            "type": "string"
+          },
+          "template": {
+            "description": "Optional template version the agent is instantiated from, e.g. `video-agent@v1` or `video-agent@latest`.",
             "type": "string"
           },
           "tools": {
@@ -152,6 +173,80 @@
         ],
         "type": "object"
       },
+      "AgentTemplate": {
+        "additionalProperties": false,
+        "description": "Reusable, versioned definition of an agent.",
+        "properties": {
+          "agent_config": {
+            "$ref": "#/components/schemas/AntigravityAgentConfig"
+          },
+          "base_agent": {
+            "description": "The base agent to extend.",
+            "type": "string"
+          },
+          "create_time": {
+            "description": "Output only. Timestamp when this template version was created.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "description": {
+            "description": "Template description for developers.",
+            "type": "string"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/InteractionEnvironment"
+          },
+          "id": {
+            "description": "User-provided ID on create (e.g. `video-agent`); returned with a version suffix (e.g. `video-agent@v1`).",
+            "type": "string"
+          },
+          "system_instruction": {
+            "description": "System instruction for the agent template.",
+            "type": "string"
+          },
+          "tools": {
+            "description": "The tools available to agents created from this template.",
+            "items": {
+              "$ref": "#/components/schemas/AgentTool"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AgentTemplateUpdate": {
+        "additionalProperties": false,
+        "description": "The fields of an AgentTemplate that can be updated. An update creates a new immutable template version.",
+        "properties": {
+          "agent_config": {
+            "$ref": "#/components/schemas/AntigravityAgentConfig"
+          },
+          "base_agent": {
+            "description": "The base agent to extend.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Template description for developers.",
+            "type": "string"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/InteractionEnvironment"
+          },
+          "system_instruction": {
+            "description": "System instruction for the agent template.",
+            "type": "string"
+          },
+          "tools": {
+            "description": "The tools available to agents created from this template.",
+            "items": {
+              "$ref": "#/components/schemas/AgentTool"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "AgentTool": {
         "description": "A tool available to an agent. Discriminated by its `type` field.",
         "oneOf": [
@@ -171,6 +266,50 @@
             "$ref": "#/components/schemas/AgentMcpServerTool"
           }
         ]
+      },
+      "AgentUpdate": {
+        "additionalProperties": false,
+        "description": "The fields of an Agent that can be updated.",
+        "properties": {
+          "agent_config": {
+            "$ref": "#/components/schemas/AntigravityAgentConfig"
+          },
+          "base_agent": {
+            "description": "The base agent to extend.",
+            "type": "string"
+          },
+          "base_environment": {
+            "description": "The environment configuration for the agent: either an inline remote-environment object or an environment ID.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InteractionEnvironment"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "description": {
+            "description": "Agent description for developers to quickly read and understand.",
+            "type": "string"
+          },
+          "system_instruction": {
+            "description": "System instruction for the agent.",
+            "type": "string"
+          },
+          "template": {
+            "description": "Optional template version the agent is instantiated from, e.g. `video-agent@v1` or `video-agent@latest`.",
+            "type": "string"
+          },
+          "tools": {
+            "description": "The tools available to the agent.",
+            "items": {
+              "$ref": "#/components/schemas/AgentTool"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
       },
       "AgentUrlContextTool": {
         "additionalProperties": false,
@@ -937,6 +1076,46 @@
         ],
         "type": "object"
       },
+      "CreateAgentTemplateRequest": {
+        "additionalProperties": false,
+        "description": "Parameters for creating an agent template.",
+        "properties": {
+          "agent_config": {
+            "$ref": "#/components/schemas/AntigravityAgentConfig"
+          },
+          "base_agent": {
+            "description": "The base agent to extend.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Template description for developers.",
+            "type": "string"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/InteractionEnvironment"
+          },
+          "from_agent": {
+            "description": "Input only. ID of an existing agent to create the template from. The new version snapshots the agent's `base_agent`, `agent_config`, `system_instruction`, `tools` and `.agents/` directory, but not `/workspace` or credentials. Returns NOT_FOUND if the agent does not exist.",
+            "type": "string"
+          },
+          "id": {
+            "description": "User-provided template ID (e.g. `video-agent`). The response returns it with a version suffix.",
+            "type": "string"
+          },
+          "system_instruction": {
+            "description": "System instruction for the agent template.",
+            "type": "string"
+          },
+          "tools": {
+            "description": "The tools available to agents created from this template.",
+            "items": {
+              "$ref": "#/components/schemas/AgentTool"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "CreateAuthTokenRequest": {
         "additionalProperties": false,
         "description": "Request for `auth_tokens.create`. Field names follow the python-genai SDK wire format.",
@@ -1124,6 +1303,9 @@
           "background": {
             "description": "Run the interaction in the background.",
             "type": "boolean"
+          },
+          "cache_control": {
+            "$ref": "#/components/schemas/InteractionCacheControl"
           },
           "cached_content": {
             "type": "string"
@@ -2973,6 +3155,9 @@
             "description": "Agent configuration for this interaction.",
             "type": "object"
           },
+          "cache_control": {
+            "$ref": "#/components/schemas/InteractionCacheControl"
+          },
           "cached_content": {
             "description": "Cached content resource for model interactions.",
             "type": "string"
@@ -3116,6 +3301,33 @@
           "status"
         ],
         "type": "object"
+      },
+      "InteractionCacheControl": {
+        "description": "Input only. Request-level prefix caching controls for this turn. When omitted, the project or platform default applies. Not stored or inherited across `previous_interaction_id` turns.",
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "mode": {
+                "description": "Request-level prefix caching mode.",
+                "enum": [
+                  "off"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "type": "object"
+          },
+          {
+            "enum": [
+              "off"
+            ],
+            "type": "string"
+          }
+        ]
       },
       "InteractionContent": {
         "additionalProperties": true,
@@ -3441,6 +3653,24 @@
           },
           "longitude": {
             "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "ListAgentTemplatesResponse": {
+        "additionalProperties": false,
+        "description": "Response for listing agent templates.",
+        "properties": {
+          "agent_templates": {
+            "description": "The agent templates, each populated with its latest version.",
+            "items": {
+              "$ref": "#/components/schemas/AgentTemplate"
+            },
+            "type": "array"
+          },
+          "next_page_token": {
+            "description": "A token to retrieve the next page of results.",
+            "type": "string"
           }
         },
         "type": "object"
@@ -4940,7 +5170,7 @@
     "description": "Generated working OpenAPI spec for the documented Gemini Developer API surface. Path and method coverage come primarily from the live `all-methods` docs, with guide-documented extras added from their dedicated reference pages.",
     "title": "Gemini Developer API",
     "version": "v1beta",
-    "x-upstream-discovery-revision": "20261207",
+    "x-upstream-discovery-revision": "20261214",
     "x-upstream-discovery-version": "v1beta3"
   },
   "openapi": "3.1.0",
@@ -5232,6 +5462,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Restricts results to agents instantiated from this template. `{id}` matches any version, `{id}@v{version}` matches agents pinned to a version, and `{id}@latest` matches agents that follow the latest version.",
+            "in": "query",
+            "name": "template",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -5293,6 +5532,223 @@
           "v1beta.agents"
         ],
         "x-google-original-path": "/v1beta/agents"
+      }
+    },
+    "/v1beta/agents/templates": {
+      "get": {
+        "description": "Lists all AgentTemplates.",
+        "operationId": "v1beta_agents_ListAgentTemplates",
+        "parameters": [
+          {
+            "description": "Maximum number of items to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Pagination token from a previous list call.",
+            "in": "query",
+            "name": "page_token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAgentTemplatesResponse"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "ListAgentTemplates",
+        "tags": [
+          "v1beta.agents"
+        ],
+        "x-google-original-path": "/v1beta/agents/templates"
+      },
+      "post": {
+        "description": "Creates a new AgentTemplate.",
+        "operationId": "v1beta_agents_CreateAgentTemplate",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAgentTemplateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentTemplate"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "CreateAgentTemplate",
+        "tags": [
+          "v1beta.agents"
+        ],
+        "x-google-original-path": "/v1beta/agents/templates"
+      }
+    },
+    "/v1beta/agents/templates/{id}": {
+      "delete": {
+        "description": "Deletes an AgentTemplate and all its versions.",
+        "operationId": "v1beta_agents_DeleteAgentTemplate",
+        "parameters": [
+          {
+            "description": "ID within the `agents/templates` collection. Pass just the resource ID, not the full resource name.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmptyObject"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "DeleteAgentTemplate",
+        "tags": [
+          "v1beta.agents"
+        ],
+        "x-google-original-path": "/v1beta/agents/templates/{id}"
+      },
+      "get": {
+        "description": "Gets a specific AgentTemplate.",
+        "operationId": "v1beta_agents_GetAgentTemplate",
+        "parameters": [
+          {
+            "description": "ID within the `agents/templates` collection. Pass just the resource ID, not the full resource name.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentTemplate"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "GetAgentTemplate",
+        "tags": [
+          "v1beta.agents"
+        ],
+        "x-google-original-path": "/v1beta/agents/templates/{id}"
+      },
+      "patch": {
+        "description": "Updates an existing AgentTemplate by creating a new immutable version.",
+        "operationId": "v1beta_agents_UpdateAgentTemplate",
+        "parameters": [
+          {
+            "description": "ID within the `agents/templates` collection. Pass just the resource ID, not the full resource name.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional list of fields to update.",
+            "in": "query",
+            "name": "update_mask",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentTemplateUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentTemplate"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "UpdateAgentTemplate",
+        "tags": [
+          "v1beta.agents"
+        ],
+        "x-google-original-path": "/v1beta/agents/templates/{id}"
       }
     },
     "/v1beta/agents/{id}": {
@@ -5365,6 +5821,62 @@
           }
         ],
         "summary": "GetAgent",
+        "tags": [
+          "v1beta.agents"
+        ],
+        "x-google-original-path": "/v1beta/agents/{id}"
+      },
+      "patch": {
+        "description": "Updates an existing Agent.",
+        "operationId": "v1beta_agents_UpdateAgent",
+        "parameters": [
+          {
+            "description": "ID within the `agents` collection. Pass just the resource ID, not the full resource name.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional list of fields to update.",
+            "in": "query",
+            "name": "update_mask",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Agent"
+                }
+              }
+            },
+            "description": "Successful response"
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "UpdateAgent",
         "tags": [
           "v1beta.agents"
         ],

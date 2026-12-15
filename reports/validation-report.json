@@ -1,14 +1,14 @@
 {
   "coverage_summary": {
-    "all_methods_covered": 75,
-    "all_methods_operations": 75,
+    "all_methods_covered": 81,
+    "all_methods_operations": 81,
     "coverage_percent": 100.0,
     "guide_covered": 2,
     "guide_operations": 2,
-    "total_documented_operations": 77,
-    "total_spec_operations": 78
+    "total_documented_operations": 83,
+    "total_spec_operations": 84
   },
-  "doc_operation_count": 75,
+  "doc_operation_count": 81,
   "documented_guide_only_aliases": [
     {
       "docs_sources": [
@@ -36,7 +36,7 @@
   "missing_from_spec": [],
   "native_generic_operation_count": 0,
   "native_generic_operations": [],
-  "spec_operation_count": 78,
+  "spec_operation_count": 84,
   "unconcretized_selected_operations": [],
   "undocumented_in_docs": [
     "GET /download/v1beta/files/{file}:download",

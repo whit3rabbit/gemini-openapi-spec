@@ -37,15 +37,15 @@
   ],
   "docs_vs_discovery": {
     "extra_in_discovery_after_version_normalization_count": 21,
-    "missing_from_discovery_after_version_normalization_count": 73
+    "missing_from_discovery_after_version_normalization_count": 79
   },
   "native": {
-    "doc_operation_count": 75,
+    "doc_operation_count": 81,
     "generic_operation_count": 0,
     "guide_only_alias_count": 1,
     "guide_only_operation_count": 1,
     "reference_only_alias_count": 0,
-    "spec_operation_count": 78
+    "spec_operation_count": 84
   },
   "sdk_vs_native": {
     "paths_missing_from_docs_count": 4,
