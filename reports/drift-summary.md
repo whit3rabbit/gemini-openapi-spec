@@ -2,14 +2,14 @@
 
 ## Native
 - Native generic operations: 0
-- Live docs operations: 75
-- Native spec operations: 78
+- Live docs operations: 81
+- Native spec operations: 84
 - Guide-only aliases: 1
 - Guide-only operations: 1
 - Reference-only aliases: 0
 
 ## Docs vs Discovery
-- Missing from discovery after version normalization: 73
+- Missing from discovery after version normalization: 79
 - Extra in discovery after version normalization: 21
 
 ## SDK vs Native

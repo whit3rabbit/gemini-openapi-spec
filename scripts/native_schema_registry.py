@@ -1780,6 +1780,229 @@ def build_native_components() -> dict:
                     "items": _ref("AgentTool"),
                     "description": "The tools available to the agent.",
                 },
+                "environment": {
+                    "oneOf": [
+                        _ref("InteractionEnvironment"),
+                        {"type": "string"},
+                    ],
+                    "writeOnly": True,
+                    "description": (
+                        "Input only. The environment to provision for the agent "
+                        "on create: either an environment definition or the ID "
+                        "of an existing environment to copy. Not returned; read "
+                        "`environment_id` instead. Cannot be changed after create."
+                    ),
+                },
+                "environment_id": {
+                    "type": "string",
+                    "readOnly": True,
+                    "description": (
+                        "Output only. ID of the environment provisioned for this "
+                        "agent at create time. Interactions with the agent run in "
+                        "this environment."
+                    ),
+                },
+                "template": {
+                    "type": "string",
+                    "description": (
+                        "Optional template version the agent is instantiated "
+                        "from, e.g. `video-agent@v1` or `video-agent@latest`."
+                    ),
+                },
+            },
+            "additionalProperties": False,
+        },
+        # Agent update and agent templates (python-genai 3.9.0
+        # `_gaos/types/agents`): agentupdate, agenttemplate,
+        # agenttemplatecreateparams, agenttemplateupdate,
+        # agenttemplatelistresponse.
+        "AgentUpdate": {
+            "type": "object",
+            "description": "The fields of an Agent that can be updated.",
+            "properties": {
+                "base_agent": {
+                    "type": "string",
+                    "description": "The base agent to extend.",
+                },
+                "system_instruction": {
+                    "type": "string",
+                    "description": "System instruction for the agent.",
+                },
+                "description": {
+                    "type": "string",
+                    "description": (
+                        "Agent description for developers to quickly read and "
+                        "understand."
+                    ),
+                },
+                "agent_config": _ref("AntigravityAgentConfig"),
+                "base_environment": {
+                    "oneOf": [
+                        _ref("InteractionEnvironment"),
+                        {"type": "string"},
+                    ],
+                    "description": (
+                        "The environment configuration for the agent: either an "
+                        "inline remote-environment object or an environment ID."
+                    ),
+                },
+                "template": {
+                    "type": "string",
+                    "description": (
+                        "Optional template version the agent is instantiated "
+                        "from, e.g. `video-agent@v1` or `video-agent@latest`."
+                    ),
+                },
+                "tools": {
+                    "type": "array",
+                    "items": _ref("AgentTool"),
+                    "description": "The tools available to the agent.",
+                },
+            },
+            "additionalProperties": False,
+        },
+        "AgentTemplate": {
+            "type": "object",
+            "description": "Reusable, versioned definition of an agent.",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": (
+                        "User-provided ID on create (e.g. `video-agent`); "
+                        "returned with a version suffix (e.g. `video-agent@v1`)."
+                    ),
+                },
+                "create_time": {
+                    "type": "string",
+                    "format": "date-time",
+                    "readOnly": True,
+                    "description": (
+                        "Output only. Timestamp when this template version was "
+                        "created."
+                    ),
+                },
+                "base_agent": {
+                    "type": "string",
+                    "description": "The base agent to extend.",
+                },
+                "system_instruction": {
+                    "type": "string",
+                    "description": "System instruction for the agent template.",
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Template description for developers.",
+                },
+                "agent_config": _ref("AntigravityAgentConfig"),
+                "environment": _ref("InteractionEnvironment"),
+                "tools": {
+                    "type": "array",
+                    "items": _ref("AgentTool"),
+                    "description": (
+                        "The tools available to agents created from this "
+                        "template."
+                    ),
+                },
+            },
+            "additionalProperties": False,
+        },
+        "CreateAgentTemplateRequest": {
+            "type": "object",
+            "description": "Parameters for creating an agent template.",
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": (
+                        "User-provided template ID (e.g. `video-agent`). The "
+                        "response returns it with a version suffix."
+                    ),
+                },
+                "from_agent": {
+                    "type": "string",
+                    "description": (
+                        "Input only. ID of an existing agent to create the "
+                        "template from. The new version snapshots the agent's "
+                        "`base_agent`, `agent_config`, `system_instruction`, "
+                        "`tools` and `.agents/` directory, but not `/workspace` "
+                        "or credentials. Returns NOT_FOUND if the agent does "
+                        "not exist."
+                    ),
+                },
+                "base_agent": {
+                    "type": "string",
+                    "description": "The base agent to extend.",
+                },
+                "system_instruction": {
+                    "type": "string",
+                    "description": "System instruction for the agent template.",
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Template description for developers.",
+                },
+                "agent_config": _ref("AntigravityAgentConfig"),
+                "environment": _ref("InteractionEnvironment"),
+                "tools": {
+                    "type": "array",
+                    "items": _ref("AgentTool"),
+                    "description": (
+                        "The tools available to agents created from this "
+                        "template."
+                    ),
+                },
+            },
+            "additionalProperties": False,
+        },
+        "AgentTemplateUpdate": {
+            "type": "object",
+            "description": (
+                "The fields of an AgentTemplate that can be updated. An update "
+                "creates a new immutable template version."
+            ),
+            "properties": {
+                "base_agent": {
+                    "type": "string",
+                    "description": "The base agent to extend.",
+                },
+                "system_instruction": {
+                    "type": "string",
+                    "description": "System instruction for the agent template.",
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Template description for developers.",
+                },
+                "agent_config": _ref("AntigravityAgentConfig"),
+                "environment": _ref("InteractionEnvironment"),
+                "tools": {
+                    "type": "array",
+                    "items": _ref("AgentTool"),
+                    "description": (
+                        "The tools available to agents created from this "
+                        "template."
+                    ),
+                },
+            },
+            "additionalProperties": False,
+        },
+        "ListAgentTemplatesResponse": {
+            "type": "object",
+            "description": "Response for listing agent templates.",
+            "properties": {
+                "agent_templates": {
+                    "type": "array",
+                    "items": _ref("AgentTemplate"),
+                    "description": (
+                        "The agent templates, each populated with its latest "
+                        "version."
+                    ),
+                },
+                "next_page_token": {
+                    "type": "string",
+                    "description": (
+                        "A token to retrieve the next page of results."
+                    ),
+                },
             },
             "additionalProperties": False,
         },
@@ -1916,6 +2139,31 @@ def build_native_components() -> dict:
             },
             "additionalProperties": False,
         },
+        # Request-level prefix caching (python-genai 3.9.0
+        # `_gaos/types/interactions/requestcachecontrol.py`). The SDK accepts
+        # either the object form or the bare `"off"` shorthand.
+        "InteractionCacheControl": {
+            "description": (
+                "Input only. Request-level prefix caching controls for this "
+                "turn. When omitted, the project or platform default applies. "
+                "Not stored or inherited across `previous_interaction_id` turns."
+            ),
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "mode": {
+                            "type": "string",
+                            "enum": ["off"],
+                            "description": "Request-level prefix caching mode.",
+                        },
+                    },
+                    "required": ["mode"],
+                    "additionalProperties": False,
+                },
+                {"type": "string", "enum": ["off"]},
+            ],
+        },
         "Interaction": {
             "type": "object",
             "description": (
@@ -1972,6 +2220,7 @@ def build_native_components() -> dict:
                     "additionalProperties": True,
                 },
                 "generation_config": _ref("InteractionGenerationConfig"),
+                "cache_control": _ref("InteractionCacheControl"),
                 "cached_content": {
                     "type": "string",
                     "description": "Cached content resource for model interactions.",
@@ -2364,6 +2613,7 @@ def build_native_components() -> dict:
                     "type": "boolean",
                     "description": "Run the interaction in the background.",
                 },
+                "cache_control": _ref("InteractionCacheControl"),
                 "cached_content": {"type": "string"},
                 "environment": _ref("InteractionEnvironment"),
                 "generation_config": _ref("InteractionGenerationConfig"),
@@ -4145,6 +4395,20 @@ def apply_native_operation_overrides(operation, path_item: dict) -> tuple[dict, 
     elif key == ("v1beta.agents", "ListAgents", "GET", "/v1beta/agents"):
         response_ref = "ListAgentsResponse"
         extra_parameters.extend(_gaos_pagination_parameters())
+        extra_parameters.append(
+            {
+                "name": "template",
+                "in": "query",
+                "required": False,
+                "schema": {"type": "string"},
+                "description": (
+                    "Restricts results to agents instantiated from this "
+                    "template. `{id}` matches any version, `{id}@v{version}` "
+                    "matches agents pinned to a version, and `{id}@latest` "
+                    "matches agents that follow the latest version."
+                ),
+            }
+        )
     elif key == ("v1beta.agents", "CreateAgent", "POST", "/v1beta/agents"):
         request_ref = "Agent"
         response_ref = "Agent"
@@ -4154,6 +4418,28 @@ def apply_native_operation_overrides(operation, path_item: dict) -> tuple[dict, 
     elif key == ("v1beta.agents", "DeleteAgent", "DELETE", "/v1beta/agents/{id}"):
         response_ref = "EmptyObject"
         _annotate_gaos_resource_id(path_item, collection="agents")
+    elif key == ("v1beta.agents", "UpdateAgent", "PATCH", "/v1beta/agents/{id}"):
+        request_ref = "AgentUpdate"
+        response_ref = "Agent"
+        _annotate_gaos_resource_id(path_item, collection="agents")
+        extra_parameters.append(_gaos_update_mask_parameter())
+    elif key == ("v1beta.agents", "ListAgentTemplates", "GET", "/v1beta/agents/templates"):
+        response_ref = "ListAgentTemplatesResponse"
+        extra_parameters.extend(_gaos_pagination_parameters())
+    elif key == ("v1beta.agents", "CreateAgentTemplate", "POST", "/v1beta/agents/templates"):
+        request_ref = "CreateAgentTemplateRequest"
+        response_ref = "AgentTemplate"
+    elif key == ("v1beta.agents", "GetAgentTemplate", "GET", "/v1beta/agents/templates/{id}"):
+        response_ref = "AgentTemplate"
+        _annotate_gaos_resource_id(path_item, collection="agents/templates")
+    elif key == ("v1beta.agents", "UpdateAgentTemplate", "PATCH", "/v1beta/agents/templates/{id}"):
+        request_ref = "AgentTemplateUpdate"
+        response_ref = "AgentTemplate"
+        _annotate_gaos_resource_id(path_item, collection="agents/templates")
+        extra_parameters.append(_gaos_update_mask_parameter())
+    elif key == ("v1beta.agents", "DeleteAgentTemplate", "DELETE", "/v1beta/agents/templates/{id}"):
+        response_ref = "EmptyObject"
+        _annotate_gaos_resource_id(path_item, collection="agents/templates")
     elif key == ("v1beta.interactions", "CreateInteraction", "POST", "/v1beta/interactions"):
         request_ref = "CreateInteractionRequest"
         response_ref = "Interaction"
@@ -4540,6 +4826,12 @@ def selected_native_operation_keys() -> set[tuple[str, str]]:
         ("POST", "/v1beta/agents"),
         ("GET", "/v1beta/agents/{id}"),
         ("DELETE", "/v1beta/agents/{id}"),
+        ("PATCH", "/v1beta/agents/{id}"),
+        ("GET", "/v1beta/agents/templates"),
+        ("POST", "/v1beta/agents/templates"),
+        ("GET", "/v1beta/agents/templates/{id}"),
+        ("PATCH", "/v1beta/agents/templates/{id}"),
+        ("DELETE", "/v1beta/agents/templates/{id}"),
         ("POST", "/v1beta/interactions"),
         ("GET", "/v1beta/interactions/{id}"),
         ("DELETE", "/v1beta/interactions/{id}"),

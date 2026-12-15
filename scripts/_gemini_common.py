@@ -195,7 +195,11 @@ def normalize_google_path(path: str) -> tuple[str, list[dict[str, str]]]:
 _METHOD_PATH_RE = re.compile(
     r"`(?P<method>GET|POST|PUT|PATCH|DELETE)`.*?`(?:https://generativelanguage\.googleapis\.com)?(?P<path>/[^`\s]+)`"
 )
-_TABLE_LINK_RE = re.compile(r"^\s*\*\s+\[(?P<title>[^\]]+)\]\((?P<href>[^)\s]+)\)\s*$")
+# A method title link on its own line. Markdoc tables prefix it with `* `;
+# HTML tables (served since December 2026) put it bare inside a <td>/<th>.
+_TABLE_LINK_RE = re.compile(r"^\s*(?:\*\s+)?\[(?P<title>[^\]]+)\]\((?P<href>[^)\s]+)\)\s*$")
+# Structural lines of an HTML table that carry no cell content.
+_HTML_TABLE_TAG_RE = re.compile(r"^\s*</?(?:table|thead|tbody|tr|td|th)>\s*$")
 _MARKDOC_TAG_RE = re.compile(r"\{%.*?%\}")
 _MARKDOWN_LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 _LAST_UPDATED_RE = re.compile(r"Last updated \d{4}-\d{2}-\d{2} UTC\.")
@@ -230,11 +234,13 @@ def _derive_method_name(href: str, title: str) -> str:
 
 
 def parse_all_methods_markdown(markdown: str) -> list[DocOperation]:
-    """Parse the Markdoc all-methods page served by aistudio.google.com.
+    """Parse the all-methods page served by aistudio.google.com.
 
-    Each method is a table row: a `* [Title](/api-reference/...)` line, then a
-    line carrying the HTTP method and path in backticks, then a description
-    that runs until the `---` row separator or the end of the table.
+    Each method is a table row: a `[Title](/api-reference/...)` line, then a
+    line carrying the HTTP method and path in backticks, then a description.
+    Two table syntaxes are accepted. Markdoc rows (`* [Title](...)`) end at the
+    `---` separator or `{% /table %}`. HTML rows put each cell in `<td>`/`<th>`
+    and the description ends at the closing cell tag.
     """
     lines = markdown.splitlines()
     operations: list[DocOperation] = []
@@ -247,7 +253,10 @@ def parse_all_methods_markdown(markdown: str) -> list[DocOperation]:
             index += 1
             continue
         probe = index + 1
-        while probe < len(lines) and not lines[probe].strip():
+        # Skip blank lines and, in HTML tables, the `</td>` `<td>` between cells.
+        while probe < len(lines) and (
+            not lines[probe].strip() or _HTML_TABLE_TAG_RE.match(lines[probe])
+        ):
             probe += 1
         match = _METHOD_PATH_RE.search(lines[probe]) if probe < len(lines) else None
         if not match:
@@ -258,8 +267,11 @@ def parse_all_methods_markdown(markdown: str) -> list[DocOperation]:
         cursor = probe + 1
         while cursor < len(lines):
             stripped = lines[cursor].strip()
-            if stripped == "---" or stripped.startswith("{% /table") or _TABLE_LINK_RE.match(
-                lines[cursor]
+            if (
+                stripped == "---"
+                or stripped.startswith("{% /table")
+                or _HTML_TABLE_TAG_RE.match(stripped)
+                or _TABLE_LINK_RE.match(lines[cursor])
             ):
                 break
             description_lines.append(stripped)

@@ -287,6 +287,39 @@ KNOWN_DOC_OPERATION_IDENTITIES: dict[tuple[str, str], tuple[str, str, str]] = {
         "DeleteAgent",
         "/v1beta/agents/{id}",
     ),
+    # Agent update and agent templates, added in December 2026. The page lists
+    # them as `{agentsId}` / `{templatesId}`; map them to `{id}` so PATCH shares
+    # the `/v1beta/agents/{id}` path item with GET and DELETE.
+    ("PATCH", "/v1beta/agents/{}"): (
+        "v1beta.agents",
+        "UpdateAgent",
+        "/v1beta/agents/{id}",
+    ),
+    ("POST", "/v1beta/agents/templates"): (
+        "v1beta.agents",
+        "CreateAgentTemplate",
+        "/v1beta/agents/templates",
+    ),
+    ("GET", "/v1beta/agents/templates"): (
+        "v1beta.agents",
+        "ListAgentTemplates",
+        "/v1beta/agents/templates",
+    ),
+    ("GET", "/v1beta/agents/templates/{}"): (
+        "v1beta.agents",
+        "GetAgentTemplate",
+        "/v1beta/agents/templates/{id}",
+    ),
+    ("PATCH", "/v1beta/agents/templates/{}"): (
+        "v1beta.agents",
+        "UpdateAgentTemplate",
+        "/v1beta/agents/templates/{id}",
+    ),
+    ("DELETE", "/v1beta/agents/templates/{}"): (
+        "v1beta.agents",
+        "DeleteAgentTemplate",
+        "/v1beta/agents/templates/{id}",
+    ),
     ("POST", "/v1beta/webhooks"): (
         "v1beta.webhooks",
         "CreateWebhook",

@@ -111,6 +111,71 @@ class TestParseAllMethodsMarkdown:
         assert parse_all_methods_markdown("# All methods\n\nNothing here.") == []
 
 
+def _html_row(title: str, href: str, method: str, path: str, description: str, cell: str = "td") -> str:
+    return (
+        "<tr>\n"
+        f"<{cell}>\n\n[{title}]({href})\n\n</{cell}>\n"
+        f"<{cell}>\n\n`{method}` `{path}`\n\n{description}\n\n</{cell}>\n"
+        "</tr>\n"
+    )
+
+
+def _html_table(*rows: str) -> str:
+    return (
+        "## Section {#section}\n\n<table>\n<thead>\n<tr>\n<th>\n\nMethod\n\n</th>\n<th>\n\n"
+        "HTTP request\n\n</th>\n</tr>\n</thead>\n<tbody>\n"
+        + "".join(rows)
+        + "</tbody>\n</table>\n"
+    )
+
+
+class TestParseAllMethodsHtmlTable:
+    """The docs site switched from Markdoc tables to HTML tables in December 2026."""
+
+    def test_parses_rows_including_th_cells(self):
+        md = _html_table(
+            _html_row(
+                "Creating an interaction",
+                "/api-reference/interactions-api/create-interaction",
+                "POST",
+                "/v1beta/interactions",
+                "Creates a new interaction.",
+                cell="th",
+            ),
+            _html_row(
+                "Getting an interaction",
+                "/api-reference/interactions-api/get-interaction-by-id",
+                "GET",
+                "/v1beta/interactions/{id}",
+                "Retrieves the full details of a single interaction based on its `Interaction.id`.",
+            ),
+        )
+        create, get = parse_all_methods_markdown(md)
+        assert (create.method, create.raw_path, create.description) == (
+            "POST",
+            "/v1beta/interactions",
+            "Creates a new interaction.",
+        )
+        assert get.method == "GET"
+        # The description stops at the closing cell tag; no HTML leaks in.
+        assert get.description == "Retrieves the full details of a single interaction based on its Interaction.id."
+
+    def test_header_row_is_not_an_operation(self):
+        assert parse_all_methods_markdown(_html_table()) == []
+
+    def test_matches_markdoc_output(self):
+        args = (
+            "Async batch embedding",
+            "/api-reference/embeddings/async-batch-embed-content",
+            "POST",
+            "/v1beta/models/{model}:asyncBatchEmbedContent",
+            "Enqueues a batch.",
+        )
+        assert parse_all_methods_markdown(_html_table(_html_row(*args))) == parse_all_methods_markdown(
+            _table(_row(*args))
+        )
+
+
 class TestParseFilesGuideMarkdown:
     def test_detects_upload_alias(self):
         md = '  curl "https://generativelanguage.googleapis.com/upload/v1beta/files" \\\n'

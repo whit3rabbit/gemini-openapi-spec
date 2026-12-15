@@ -8,137 +8,180 @@
 
 The File Search API provides a hosted question answering service for building Retrieval Augmented Generation (RAG) systems using Google's infrastructure.
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Creating a file search store](/api-reference/file-search/file-search-stores/create-file-search-store)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/fileSearchStores`
+</th>
+<th>
 
-    Creates an empty [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Creating a file search store](/api-reference/file-search/file-search-stores/create-file-search-store)
 
-  * [Deleting a file search store](/api-reference/file-search/file-search-stores/delete-file-search-store)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}`
+</th>
+<th>
 
-    Deletes a [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
+`POST` `/v1beta/fileSearchStores`
 
+Creates an empty [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Getting a file search store](/api-reference/file-search/file-search-stores/get-file-search-store)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}`
+[Deleting a file search store](/api-reference/file-search/file-search-stores/delete-file-search-store)
 
-    Gets information about a specific [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
+</td>
+<td>
 
+`DELETE` `/v1beta/fileSearchStores/{fileSearchStore}`
 
-  ---
+Deletes a [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
 
-  * [Listing file search stores](/api-reference/file-search/file-search-stores/list-file-search-stores)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores`
+</td>
+</tr>
+<tr>
+<td>
 
-    Lists all `FileSearchStores` owned by the user.
+[Getting a file search store](/api-reference/file-search/file-search-stores/get-file-search-store)
 
+</td>
+<td>
 
-  ---
+`GET` `/v1beta/fileSearchStores/{fileSearchStore}`
 
-  * [Importing a file](/api-reference/file-search/file-search-stores/import-file)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}:importFile`
+Gets information about a specific [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
 
-    Imports a `File` from File Service to a [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
+</td>
+</tr>
+<tr>
+<td>
 
+[Listing file search stores](/api-reference/file-search/file-search-stores/list-file-search-stores)
 
-  ---
+</td>
+<td>
 
-  * [Getting an operation](/api-reference/file-search/file-search-stores/get-file-search-store-operation)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}/operations/{operation}`
+`GET` `/v1beta/fileSearchStores`
 
-    Gets the latest state of a long-running operation.
+Lists all `FileSearchStores` owned by the user.
 
+</td>
+</tr>
+<tr>
+<td>
 
-  ---
+[Importing a file](/api-reference/file-search/file-search-stores/import-file)
 
-  * [Getting an upload operation](/api-reference/file-search/file-search-stores/get-file-search-store-upload-operation)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStoresId}/upload/operations/{operationsId}`
+</td>
+<td>
 
-    Gets the latest state of a long-running operation.
+`POST` `/v1beta/fileSearchStores/{fileSearchStore}:importFile`
 
+Imports a `File` from File Service to a [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * [Uploading to a file search store](/api-reference/file-search/file-search-stores/upload-to-file-search-store)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore`
+[Getting an operation](/api-reference/file-search/file-search-stores/get-file-search-store-operation)
 
-    Uploads data to a FileSearchStore, preprocesses and chunks before storing it in a FileSearchStore Document.
+</td>
+<td>
 
-{% /table %}
+`GET` `/v1beta/fileSearchStores/{fileSearchStore}/operations/{operation}`
 
-## Resources  {% id="resources" %}
+Gets the latest state of a long-running operation.
 
-### FileSearchStore  {% id="Resource:FileSearchStore" %}
+</td>
+</tr>
+<tr>
+<td>
+
+[Getting an upload operation](/api-reference/file-search/file-search-stores/get-file-search-store-upload-operation)
+
+</td>
+<td>
+
+`GET` `/v1beta/fileSearchStores/{fileSearchStoresId}/upload/operations/{operationsId}`
+
+Gets the latest state of a long-running operation.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Uploading to a file search store](/api-reference/file-search/file-search-stores/upload-to-file-search-store)
+
+</td>
+<td>
+
+`POST` `/v1beta/fileSearchStores/{fileSearchStore}:uploadToFileSearchStore`
+
+Uploads data to a FileSearchStore, preprocesses and chunks before storing it in a FileSearchStore Document.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Resources {#resources}
+
+### FileSearchStore {#Resource:FileSearchStore}
 
 A [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) is a collection of `Document`s.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **name**: `string`
+**name**: `string`
 
-  Output only. Immutable. Identifier. The [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) resource name. It is an ID (name excluding the "fileSearchStores/" prefix) that can contain up to 40 characters that are lowercase alphanumeric or dashes (-). It is output only. The unique name will be derived from `display_name` along with a 12 character random suffix. Example: `fileSearchStores/my-awesome-file-search-store-123a456b789c` If `display_name` is not provided, the name will be randomly generated.
+Output only. Immutable. Identifier. The [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) resource name. It is an ID (name excluding the "fileSearchStores/" prefix) that can contain up to 40 characters that are lowercase alphanumeric or dashes (-). It is output only. The unique name will be derived from `display_name` along with a 12 character random suffix. Example: `fileSearchStores/my-awesome-file-search-store-123a456b789c` If `display_name` is not provided, the name will be randomly generated.
 
-  {% hr /%}
+**displayName**: `string`
 
-  **displayName**: `string`
+Optional. The human-readable display name for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The display name must be no more than 512 characters in length, including spaces. Example: "Docs on Semantic Retriever"
 
-  Optional. The human-readable display name for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The display name must be no more than 512 characters in length, including spaces. Example: "Docs on Semantic Retriever"
+**createTime**: `string`
 
-  {% hr /%}
+Output only. The Timestamp of when the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) was created.
 
-  **createTime**: `string`
+**updateTime**: `string`
 
-  Output only. The Timestamp of when the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) was created.
+Output only. The Timestamp of when the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) was last updated.
 
-  {% hr /%}
+**activeDocumentsCount**: `string`
 
-  **updateTime**: `string`
+Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that are active and ready for retrieval.
 
-  Output only. The Timestamp of when the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) was last updated.
+**pendingDocumentsCount**: `string`
 
-  {% hr /%}
+Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that are being processed.
 
-  **activeDocumentsCount**: `string`
+**failedDocumentsCount**: `string`
 
-  Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that are active and ready for retrieval.
+Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that have failed processing.
 
-  {% hr /%}
+**sizeBytes**: `string`
 
-  **pendingDocumentsCount**: `string`
+Output only. The size of raw bytes ingested into the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). This is the total size of all the documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
 
-  Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that are being processed.
+**embeddingModel**: `string`
 
-  {% hr /%}
-
-  **failedDocumentsCount**: `string`
-
-  Output only. The number of documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore) that have failed processing.
-
-  {% hr /%}
-
-  **sizeBytes**: `string`
-
-  Output only. The size of raw bytes ingested into the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). This is the total size of all the documents in the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore).
-
-  {% hr /%}
-
-  **embeddingModel**: `string`
-
-  Optional. The embedding model to use for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The model's resource name. This serves as an ID for the Model to use. Format: `models/{model}`. If not specified, the default embedding model will be used.
-
-{% /section %}
+Optional. The embedding model to use for the [`FileSearchStore`](/api-reference/file-search/file-search-stores#Resource:FileSearchStore). The model's resource name. This serves as an ID for the Model to use. Format: `models/{model}`. If not specified, the default embedding model will be used.
 

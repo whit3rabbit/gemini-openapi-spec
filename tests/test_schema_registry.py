@@ -81,3 +81,72 @@ class TestSelectedNativeOperationKeys:
         valid_methods = {"GET", "POST", "PATCH", "DELETE", "PUT"}
         for method, path in selected_native_operation_keys():
             assert method in valid_methods, f"Invalid method {method} in key"
+
+
+class TestAgentTemplateOperations:
+    """Agent templates and agent update, added to the all-methods index in December 2026."""
+
+    NEW_OPERATIONS = [
+        ("POST", "/v1beta/agents/templates", "CreateAgentTemplate", "/v1beta/agents/templates"),
+        ("GET", "/v1beta/agents/templates", "ListAgentTemplates", "/v1beta/agents/templates"),
+        ("GET", "/v1beta/agents/templates/{templatesId}", "GetAgentTemplate", "/v1beta/agents/templates/{id}"),
+        ("PATCH", "/v1beta/agents/templates/{templatesId}", "UpdateAgentTemplate", "/v1beta/agents/templates/{id}"),
+        ("DELETE", "/v1beta/agents/templates/{templatesId}", "DeleteAgentTemplate", "/v1beta/agents/templates/{id}"),
+        ("PATCH", "/v1beta/agents/{agentsId}", "UpdateAgent", "/v1beta/agents/{id}"),
+    ]
+
+    def test_identities_share_agent_path_parameter_name(self):
+        # PATCH must land on the same `/v1beta/agents/{id}` path item as GET and
+        # DELETE; a second `{agentsId}` path item fails Redocly no-identical-paths.
+        from _gemini_common import path_shape
+        from doc_operation_identities import KNOWN_DOC_OPERATION_IDENTITIES
+
+        for method, documented, name, raw_path in self.NEW_OPERATIONS:
+            assert KNOWN_DOC_OPERATION_IDENTITIES[(method, path_shape(documented))] == (
+                "v1beta.agents",
+                name,
+                raw_path,
+            )
+
+    def test_overrides_assign_concrete_schemas(self):
+        from types import SimpleNamespace
+
+        from native_schema_registry import apply_native_operation_overrides
+
+        components = build_native_components()
+        for method, _documented, name, raw_path in self.NEW_OPERATIONS:
+            operation = SimpleNamespace(resource="v1beta.agents", name=name, method=method, raw_path=raw_path)
+            path_item, _ = apply_native_operation_overrides(operation, {"parameters": []})
+            response = path_item["responses"]["200"]["content"]["application/json"]["schema"]["$ref"]
+            assert not response.endswith("/GenericJsonObject"), name
+            assert response.rsplit("/", 1)[-1] in components, name
+            if method in {"POST", "PATCH"}:
+                request = path_item["requestBody"]["content"]["application/json"]["schema"]["$ref"]
+                assert request.rsplit("/", 1)[-1] in components, name
+
+    def test_selected_keys_include_new_operations(self):
+        keys = selected_native_operation_keys()
+        for method, _documented, _name, raw_path in self.NEW_OPERATIONS:
+            assert (method, raw_path) in keys
+
+    def test_agent_schema_has_sdk_3_9_fields(self):
+        agent = build_native_components()["Agent"]["properties"]
+        for field in ("environment", "environment_id", "template"):
+            assert field in agent
+
+
+class TestInteractionCacheControl:
+    """Request-level `cache_control`, added in python-genai 3.9.0."""
+
+    def test_model_interaction_and_interaction_accept_cache_control(self):
+        components = build_native_components()
+        ref = {"$ref": "#/components/schemas/InteractionCacheControl"}
+        assert components["CreateModelInteraction"]["properties"]["cache_control"] == ref
+        assert components["Interaction"]["properties"]["cache_control"] == ref
+
+    def test_cache_control_accepts_object_or_shorthand(self):
+        schema = build_native_components()["InteractionCacheControl"]
+        obj, shorthand = schema["oneOf"]
+        assert obj["required"] == ["mode"]
+        assert obj["properties"]["mode"]["enum"] == ["off"]
+        assert shorthand == {"type": "string", "enum": ["off"]}

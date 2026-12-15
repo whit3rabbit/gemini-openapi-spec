@@ -216,10 +216,10 @@
   },
   "docs_vs_discovery": {
     "discovery_exact_operation_count": 23,
-    "discovery_revision": "20261207",
+    "discovery_revision": "20261214",
     "discovery_version": "v1beta3",
     "discovery_version_normalized_operation_count": 23,
-    "doc_operation_count": 75,
+    "doc_operation_count": 81,
     "extra_in_discovery_after_version_normalization": [
       "DELETE /v1beta/corpora/{corpus}/permissions/{permission}",
       "DELETE /v1beta/tunedModels/{tunedModel}",
@@ -244,6 +244,7 @@
       "POST /v1beta/tunedModels/{tunedModel}:transferOwnership"
     ],
     "missing_from_discovery_after_version_normalization": [
+      "DELETE /v1beta/agents/templates/{id}",
       "DELETE /v1beta/agents/{id}",
       "DELETE /v1beta/batches/{batch}",
       "DELETE /v1beta/cachedContents/{cachedContent}",
@@ -257,6 +258,8 @@
       "DELETE /v1beta/voices/{voicesId}",
       "DELETE /v1beta/webhooks/{id}",
       "GET /v1beta/agents",
+      "GET /v1beta/agents/templates",
+      "GET /v1beta/agents/templates/{id}",
       "GET /v1beta/agents/{id}",
       "GET /v1beta/batches",
       "GET /v1beta/batches/{batch}",
@@ -283,6 +286,8 @@
       "GET /v1beta/voices/{voicesId}",
       "GET /v1beta/webhooks",
       "GET /v1beta/webhooks/{id}",
+      "PATCH /v1beta/agents/templates/{id}",
+      "PATCH /v1beta/agents/{id}",
       "PATCH /v1beta/batches/{batch}:updateEmbedContentBatch",
       "PATCH /v1beta/batches/{batch}:updateGenerateContentBatch",
       "PATCH /v1beta/cachedContents/{cachedContent}",
@@ -290,6 +295,7 @@
       "PATCH /v1beta/triggers/{id}",
       "PATCH /v1beta/webhooks/{id}",
       "POST /v1beta/agents",
+      "POST /v1beta/agents/templates",
       "POST /v1beta/auth_tokens",
       "POST /v1beta/batches/{batch}:cancel",
       "POST /v1beta/cachedContents",
@@ -339,6 +345,8 @@
     "docs_paths_missing_from_sdk_high_confidence": [
       "/upload/v1beta/environments/{environment}/files/{path}",
       "/v1beta/agents",
+      "/v1beta/agents/templates",
+      "/v1beta/agents/templates/{id}",
       "/v1beta/agents/{id}",
       "/v1beta/auth_tokens",
       "/v1beta/batches/{batch}:updateEmbedContentBatch",
