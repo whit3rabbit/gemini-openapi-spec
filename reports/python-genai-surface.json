@@ -826,14 +826,14 @@
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "_list",
-        "line": 1186,
+        "line": 1229,
         "path_fragment": "fileSearchStores"
       },
       {
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "_list",
-        "line": 1188,
+        "line": 1231,
         "path_fragment": "fileSearchStores"
       },
       {
@@ -847,7 +847,7 @@
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "_upload_to_file_search_store",
-        "line": 1264,
+        "line": 1307,
         "path_fragment": "upload/{api_version}/{file_search_store_name}:uploadToFileSearchStore"
       },
       {
@@ -861,7 +861,7 @@
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "_upload_to_file_search_store",
-        "line": 1260,
+        "line": 1303,
         "path_fragment": "upload/{{api_version}}/{file_search_store_name}:uploadToFileSearchStore"
       },
       {
@@ -882,14 +882,14 @@
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "create",
-        "line": 983,
+        "line": 1026,
         "path_fragment": "fileSearchStores"
       },
       {
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "create",
-        "line": 985,
+        "line": 1028,
         "path_fragment": "fileSearchStores"
       },
       {
@@ -910,28 +910,28 @@
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "delete",
-        "line": 1145,
+        "line": 1188,
         "path_fragment": "{name}"
       },
       {
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "delete",
-        "line": 1147,
+        "line": 1190,
         "path_fragment": "{name}"
       },
       {
         "branch": "shared",
         "classification": "shared_helper",
         "function": "download_media",
-        "line": 898,
+        "line": 941,
         "path_fragment": "{clean_id}?alt=media"
       },
       {
         "branch": "shared",
         "classification": "shared_helper",
         "function": "download_media",
-        "line": 1526,
+        "line": 1563,
         "path_fragment": "{clean_id}?alt=media"
       },
       {
@@ -952,14 +952,14 @@
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "get",
-        "line": 1064,
+        "line": 1107,
         "path_fragment": "{name}"
       },
       {
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "get",
-        "line": 1066,
+        "line": 1109,
         "path_fragment": "{name}"
       },
       {
@@ -980,14 +980,14 @@
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "import_file",
-        "line": 1364,
+        "line": 1407,
         "path_fragment": "{file_search_store_name}:importFile"
       },
       {
         "branch": "developer_api",
         "classification": "developer_api_only",
         "function": "import_file",
-        "line": 1368,
+        "line": 1411,
         "path_fragment": "{file_search_store_name}:importFile"
       }
     ],
