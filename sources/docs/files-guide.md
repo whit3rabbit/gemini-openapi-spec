@@ -39,7 +39,7 @@ client = genai.Client()
 myfile = client.files.upload(file="path/to/sample.mp3")
 
 interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
+    model="gemini-helium",
     input=[
         {"type": "text", "text": "Describe this audio clip"},
         {"type": "audio", "uri": myfile.uri, "mime_type": myfile.mime_type}
@@ -63,7 +63,7 @@ async function main() {
   });
 
   const interaction = await client.interactions.create({
-    model: "gemini-4-hydrogen",
+    model: "gemini-helium",
     input: [
       { type: "text", text: "Describe this audio clip" },
       { type: "audio", uri: myfile.uri, mime_type: myfile.mimeType }
@@ -111,7 +111,7 @@ List<Content> contents = Arrays.asList(textContent, audioContent);
 
 CreateModelInteraction params =
     CreateModelInteraction.builder()
-        .model(Model.of("gemini-4-hydrogen"))
+        .model(Model.of("gemini-helium"))
         .input(InteractionsInput.ofContent(contents))
         .build();
 
@@ -152,7 +152,7 @@ func main() {
 
     res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
         Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-            Model: interactions.Model("gemini-4-hydrogen"),
+            Model: interactions.Model("gemini-helium"),
             Input: interactions.NewInteractionsInput([]interactions.Content{
                 interactions.NewContent(interactions.TextContent{
                     Text: "Describe this audio clip",
@@ -171,6 +171,36 @@ func main() {
         fmt.Println(*res.Interaction.OutputText)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Interactions.Models.Interactions;
+
+var client = new Client();
+
+var myFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new Google.GenAI.Types.UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+var response = await client.Interactions.CreateAsync(new CreateModelInteraction
+{
+    Model = "gemini-helium",
+    Input = InteractionsInput.CreateArrayOfContent(new List<Content>
+    {
+        Content.CreateText(new TextContent { Text = "Describe this audio clip" }),
+        Content.CreateAudio(new AudioContent
+        {
+            Uri = myFile.Uri,
+            MimeType = AudioContentMimeType.Of(myFile.MimeType ?? "audio/mp3"),
+        }),
+    }),
+});
+
+Console.WriteLine(response.Interaction?.OutputText);
 ```
 
 REST
@@ -214,7 +244,7 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-4-hydrogen",
+      "model": "gemini-helium",
       "input": [
         {"type": "text", "text": "Describe this audio clip"},
         {"type": "audio", "uri": '$file_uri', "mime_type": "'${MIME_TYPE}'"}
@@ -231,7 +261,7 @@ CLI
 
 ```bash
 FILE=$(gemini-api files upload path/to/sample.mp3 --wait)
-gemini-api generate "Describe this audio clip" -m gemini-4-hydrogen -i "$FILE"
+gemini-api generate "Describe this audio clip" -m gemini-helium -i "$FILE"
 ```
 
 ## Get metadata for a file {#get-metadata}
@@ -327,6 +357,24 @@ func main() {
     }
     fmt.Println(fileMetadata)
 }
+```
+
+C#
+
+```csharp
+using System.Text.Json;
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+var myFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+var fileMetadata = await client.Files.GetAsync(myFile.Name!);
+Console.WriteLine(JsonSerializer.Serialize(fileMetadata));
 ```
 
 REST
@@ -430,6 +478,20 @@ func main() {
 }
 ```
 
+C#
+
+```csharp
+using Google.GenAI;
+
+var client = new Client();
+
+Console.WriteLine("My files:");
+await foreach (var file in await client.Files.ListAsync())
+{
+    Console.WriteLine($"  {file.Name}");
+}
+```
+
 REST
 
 ```shell
@@ -530,6 +592,22 @@ func main() {
         log.Fatal(err)
     }
 }
+```
+
+C#
+
+```csharp
+using Google.GenAI;
+using Google.GenAI.Types;
+
+var client = new Client();
+
+var myFile = await client.Files.UploadAsync(
+    "path/to/sample.mp3",
+    new UploadFileConfig { MimeType = "audio/mp3" }
+);
+
+await client.Files.DeleteAsync(myFile.Name!);
 ```
 
 REST
